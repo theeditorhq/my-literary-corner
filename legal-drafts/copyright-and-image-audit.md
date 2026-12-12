@@ -20,12 +20,13 @@ The unused screenshot file is still present in the repository unless separately 
 - Licence: [Creative Commons Attribution 2.0 (CC BY 2.0)](https://creativecommons.org/licenses/by/2.0/)
 - The draft page credits Blogtrepreneur, links to the Commons file and links directly to the licence. The displayed file is a resized Wikimedia thumbnail.
 
-### Favicon — origin recorded
+### Favicon — source not verified
 
 - File: `favicon.svg`
-- The SVG code was created by ChatGPT for My Literary Corner in response to the user's design requests.
-- A Vecteezy image was used as visual inspiration for the direction, but the SVG was drawn as a separate design rather than copied or traced from that illustration.
-- OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use/) state that, as between OpenAI and the user and to the extent permitted by law, the user owns generated Output. This does not grant rights to any third-party reference artwork, so the favicon should remain a distinct design and not reproduce that artwork.
+- The SVG is present in the repository, but the available history does not establish who authored the actual SVG or whether any third-party reference artwork was used.
+- Do not claim that it is original or ChatGPT-generated until its creation history is confirmed.
+
+**Action:** Keep the favicon only if its creator/source can be confirmed as original or properly licensed. Otherwise replace it with a simple text-based favicon made from the site's initials.
 
 ### Other artwork and assets
 
