@@ -8,16 +8,16 @@ My Literary Corner is a small, independent literary website hosted with GitHub P
 
 The site does not currently offer visitor accounts, a newsletter, a contact form, payments or its own analytics dashboard.
 
-- **Hosting:** GitHub says it logs visitors' IP addresses when they visit GitHub Pages sites for security purposes. GitHub may process other technical information under its [Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-- **Comments:** Some pages embed Giscus, which connects comments to GitHub Discussions. Comments are public, and using the feature involves GitHub and Giscus. Do not post private information. See [Giscus](https://giscus.app/) and [GitHub's Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-- **Other embedded resources:** The site loads Giscus and a stylesheet through jsDelivr, and uses an image hosted by Wikimedia Commons. A visitor's browser may send technical request information, such as an IP address, to providers when loading their resources.
+- **Hosting:** GitHub says it logs visitors' IP addresses when they visit GitHub Pages sites for security purposes. See [GitHub's GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) and [Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- **Comments:** Some pages embed Giscus, which displays comments stored through GitHub Discussions. Giscus describes its service as having no tracking and no ads. Comments are public and may be associated with a visitor's GitHub account when they choose to participate. See [Giscus](https://giscus.app/), [Giscus privacy policy](https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md) and [GitHub's Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- **Other embedded resources:** The site loads Giscus and a stylesheet through jsDelivr, and uses a gavel photograph hosted by Wikimedia Commons. A visitor's browser may send technical request information, such as an IP address, to those providers when loading their resources.
 - **Google Search Console:** The homepage contains a Google site-verification tag. This is not a Google Analytics tracking script. A review of the repository's HTML on 12 December 2026 did not find Google Analytics or Google Tag Manager code.
 
 ## Cookies and analytics
 
-No Google Analytics or advertising tracker was identified in the reviewed site HTML. Third-party services may use their own cookies or similar technologies; the site owner does not claim that no third-party storage is ever used.
+No Google Analytics or advertising tracker was identified in the reviewed site HTML. Giscus states that it does not use tracking or ads. Other third-party providers may process technical request information when their resources load. This notice does not guarantee that a visitor's browser or third-party services never use cookies or local storage.
 
-If analytics, advertising or other optional tracking is added later, this notice and any applicable consent arrangements must be reviewed first.
+If analytics, advertising or other optional tracking is added later, this notice and any applicable consent arrangements should be reviewed first.
 
 ## Comments and privacy
 
@@ -31,7 +31,7 @@ The site does not ask visitors to provide their age or submit personal informati
 
 ## Contact and requests
 
-There is currently no dedicated private contact address published for My Literary Corner. A parent or guardian should decide whether to set up a separate, supervised contact method before the site publishes one. Do not publish a student's personal email, phone number, school or home address.
+There is currently no dedicated private contact address published for My Literary Corner, and the site does not offer a site-owned contact form. A parent or guardian should decide whether to set up and supervise a separate project contact method before one is published. Do not publish a student's personal email, phone number, school or home address.
 
 For data handled by GitHub, Giscus, Google or another provider, the provider's own privacy process may be the appropriate route.
 
