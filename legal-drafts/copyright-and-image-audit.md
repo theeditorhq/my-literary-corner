@@ -2,22 +2,15 @@
 
 **Repository reviewed:** `theeditorhq/my-literary-corner`  
 **Review date:** 12 December 2026  
-**Scope:** Preliminary review of the repository's `main` branch. This is not a legal ruling.
+**Scope:** Preliminary review of the repository's `main` branch and proposed changes on `legal-safeguards-draft`. This is a practical checklist, not a legal ruling.
 
 ## Images and artwork
 
-### Half of a Yellow Sun cover
+### Half of a Yellow Sun cover — resolved for this draft
 
-- File: `Screenshot 2026-12-05 144115.png`
-- Page: `half-of-a-yellow-sun.html`
-- The image was described as a screenshot found through Google Images, but the original source and licence have not been established.
-- Google Images is a search tool, not a licence. The image may be protected cover artwork.
+The original screenshot's source and licence could not be verified. To avoid relying on an unverified book-cover image, the draft version of `half-of-a-yellow-sun.html` replaces it with a text-only title card naming the novel and author. The original image is no longer displayed in that draft page.
 
-Nigeria's Copyright Act 2022, section 20(1)(d), recognises fair dealing for criticism or review, with acknowledgement of the work's title and author where practicable. Fairness depends on factors including purpose, nature, amount used and effect on the market. This is not automatic permission, and it is not possible to guarantee that this particular use qualifies.
-
-**Action:** The article should identify the book and author beside the cover. Keep the cover associated with the genuine review, not as unrelated decoration. The source/permission question remains unresolved; if the original source cannot be established, consider replacing it with a properly licensed image or a text-only title treatment.
-
-Official source: [Nigerian Copyright Act 2022 — Nigerian Copyright Commission](https://www.copyright.gov.ng/CopyrightAct/CopyrightAct2023FinalPublication1.pdf).
+The unused screenshot file is still present in the repository unless separately removed; it should not be re-used on the live site without confirming its source and permission. The text-only title treatment avoids needing a cover image.
 
 ### Literary Debates gavel photograph
 
@@ -25,43 +18,32 @@ Official source: [Nigerian Copyright Act 2022 — Nigerian Copyright Commission]
 - Creator: Blogtrepreneur
 - Source: Wikimedia Commons
 - Licence: [Creative Commons Attribution 2.0 (CC BY 2.0)](https://creativecommons.org/licenses/by/2.0/)
-- The page already credits Blogtrepreneur and links to the Commons file. The credit should link directly to the licence as well. The displayed file is a resized Wikimedia thumbnail.
+- The draft page credits Blogtrepreneur, links to the Commons file and links directly to the licence. The displayed file is a resized Wikimedia thumbnail.
 
-### Favicon
+### Favicon — origin recorded
 
 - File: `favicon.svg`
-- It is an SVG drawing stored in the repository.
-- The repository alone does not establish who originally created it or whether any parts were adapted from another source.
+- The SVG code was created by ChatGPT for My Literary Corner in response to the user's design requests.
+- A Vecteezy image was used as visual inspiration for the direction, but the SVG was drawn as a separate design rather than copied or traced from that illustration.
+- OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use/) state that, as between OpenAI and the user and to the extent permitted by law, the user owns generated Output. This does not grant rights to any third-party reference artwork, so the favicon should remain a distinct design and not reproduce that artwork.
 
-**Action:** Confirm it was made specifically for this site or record the original source and licence. Do not claim authorship until confirmed.
+### Other artwork and assets
 
-### HTML/CSS illustrations, fonts and icons
+The site also contains HTML/CSS styling and external resources. This review did not individually trace every font, icon, script or code snippet. For future third-party assets, keep a simple record of creator, source, licence, date checked and any modifications.
 
-The site contains custom-looking HTML/CSS artwork. The review did not establish the origin of every design detail, font or icon. Keep a record for any third-party assets or copied code snippets.
+## Simple image rule
 
-## Simple rule for future images
-
-Before using an image, record:
-- creator;
-- original source page;
-- licence or written permission;
-- date checked;
-- required credit;
-- whether it was cropped, resized or changed.
-
-Do not rely on a Google Images result alone.
+Before using a third-party image, record its creator, original source, licence or permission, date checked, required credit and any edits. A Google Images result alone is not permission.
 
 ## Technical notes
 
 - A Google Search Console verification meta tag was found on the homepage.
 - No Google Analytics or Google Tag Manager tracking code was found in the reviewed HTML.
 - Giscus appears on the Half of a Yellow Sun article, Community Board, Literary Debates and Ugwu character-study page.
-- GitHub says GitHub Pages visitor IP addresses are logged for security purposes. See [GitHub's documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
+- GitHub says GitHub Pages visitor IP addresses are logged for security purposes. See [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
 
-## Still to confirm
+## Remaining human check
 
-1. Original source or permission for the book-cover screenshot.
-2. Whether the favicon is original or appropriately licensed.
-3. Parent/guardian approval of any public contact method.
+A parent or guardian should review the privacy notice and public contact arrangements before anything is published. This repository check cannot provide legal approval.
 
-*This is a practical preliminary check, not legal advice. The unresolved items are deliberately identified rather than guessed.*
+*This is a preliminary practical check, not legal advice.*
