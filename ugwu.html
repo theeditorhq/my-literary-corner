@@ -15,6 +15,14 @@
 .ugwu-article h1{margin:10px 0 5px;color:#6b302e;font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,6vw,65px);line-height:1.08;letter-spacing:-2px;text-transform:none}
 .ugwu-meta{margin:0 0 30px;color:#786b5c;font-size:11px;font-weight:800;letter-spacing:1.2px}
 .ugwu-rule{height:1px;margin:25px 0;background:#dfd3c2;border:0}
+.ugwu-art{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(150px,.85fr);align-items:center;gap:clamp(12px,3vw,28px);margin:28px 0 32px;padding:clamp(12px,3vw,24px);overflow:hidden;background:#e9dfcd;border:1px solid #cbb99e;border-radius:5px}
+.ugwu-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(77,54,36,.035) 6px);pointer-events:none}
+.ugwu-art svg{position:relative;display:block;width:100%;height:auto;max-height:310px}
+.ugwu-art figcaption{position:relative;color:#514237;font-family:Georgia,serif}
+.ugwu-art .art-label{display:block;margin-bottom:10px;color:#71805d;font:900 9px/1.4 Arial,sans-serif;letter-spacing:2px}
+.ugwu-art .art-quote{display:block;font-size:clamp(18px,2.6vw,27px);line-height:1.35;font-style:italic}
+.ugwu-art .art-credit{display:block;margin-top:16px;color:#786b5c;font:800 9px/1.5 Arial,sans-serif;letter-spacing:1.3px}
+@media(max-width:520px){.ugwu-art{grid-template-columns:1fr;gap:4px}.ugwu-art svg{max-height:250px;width:min(100%,330px);margin:auto}.ugwu-art figcaption{padding:5px 8px 12px}.ugwu-art .art-quote{font-size:22px}}
 .ugwu-article h2{margin:32px 0 12px;color:#6b302e;font-family:Georgia,serif;font-size:clamp(23px,4vw,30px)}
 .ugwu-article p{color:#403a33;font-size:16px;line-height:1.85;margin:0 0 17px}
 .ugwu-article .opening{font-family:Georgia,serif;font-size:19px;line-height:1.8;color:#51433a}
@@ -32,6 +40,35 @@
 <h1>Ugwu</h1>
 <p class="ugwu-meta"><em>Half of a Yellow Sun</em> · CHIMAMANDA NGOZI ADICHIE</p>
 <hr class="ugwu-rule">
+<figure class="ugwu-art" aria-label="Illustrated silhouette representing Ugwu">
+<svg viewBox="0 0 520 340" role="img" aria-labelledby="ugwu-art-title">
+<title id="ugwu-art-title">A young person's silhouette against an archival sun</title>
+<defs>
+  <clipPath id="paperCircle"><circle cx="205" cy="165" r="137"/></clipPath>
+  <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".7" fill="#6b5843" opacity=".22"/><circle cx="7" cy="7" r=".55" fill="#6b5843" opacity=".16"/></pattern>
+</defs>
+<path d="M18 25H495V315H18Z" fill="#ded0b8"/>
+<circle cx="205" cy="165" r="139" fill="#f5ecd9"/>
+<g clip-path="url(#paperCircle)">
+  <path d="M55 54L345 0 420 130 90 260Z" fill="#b8a789" opacity=".36"/>
+  <path d="M60 260Q130 222 205 252T365 238V340H45Z" fill="#9a896d" opacity=".4"/>
+  <path d="M75 95Q160 20 310 63" fill="none" stroke="#71805d" stroke-width="2" opacity=".6"/>
+  <path d="M90 115Q160 42 300 82" fill="none" stroke="#71805d" stroke-width="1" opacity=".45"/>
+  <path d="M170 296Q167 249 184 220L194 196Q177 181 178 153Q180 115 210 105Q241 95 258 124Q270 145 255 171L247 186Q252 202 269 214Q301 235 316 296Z" fill="#29231f"/>
+  <path d="M203 110Q218 96 238 111Q254 122 254 145L246 157L252 165L241 173Q239 189 222 194L202 188Q187 173 184 151Q181 126 203 110Z" fill="#171513"/>
+  <path d="M186 211Q212 230 250 211L273 230Q295 249 301 300H128Q143 246 186 211Z" fill="#29231f"/>
+  <path d="M185 218Q214 237 252 218" fill="none" stroke="#b69e7a" stroke-width="2" opacity=".8"/>
+</g>
+<circle cx="205" cy="165" r="137" fill="url(#grain)" opacity=".7"/>
+<path d="M365 48V292" stroke="#8b3e38" stroke-width="3"/>
+<path d="M383 72H478M383 84H453" stroke="#8b3e38" stroke-width="2" opacity=".75"/>
+<text x="384" y="120" fill="#6b302e" font-family="Georgia,serif" font-size="15" font-style="italic">a life</text>
+<text x="384" y="140" fill="#6b302e" font-family="Georgia,serif" font-size="15" font-style="italic">in</text>
+<text x="384" y="160" fill="#6b302e" font-family="Georgia,serif" font-size="15" font-style="italic">motion</text>
+<text x="384" y="278" fill="#71805d" font-family="Arial,sans-serif" font-size="10" font-weight="bold" letter-spacing="2">FILE 001</text>
+</svg>
+<figcaption><span class="art-label">A CHARACTER IN TRANSFORMATION</span><span class="art-quote">“The boy who listened eventually found a voice of his own.”</span><span class="art-credit">UGWU · HALF OF A YELLOW SUN</span></figcaption>
+</figure>
 <p class="opening">Of all the characters in <em>Half of a Yellow Sun</em>, Ugwu is perhaps the one who surprises me the most. Few characters undergo such a remarkable transformation, and even fewer leave us with such conflicting feelings. At the beginning, he is a curious village boy, eager to discover the world beyond his own. By the end, he has lived through experiences that seem almost impossible to reconcile with the boy we first encountered.</p>
 <p>And that is what makes Ugwu so fascinating.</p>
 
