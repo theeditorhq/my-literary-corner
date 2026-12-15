@@ -540,3 +540,32 @@ h1, h2, h3 { overflow-wrap: normal; word-break: normal; }
   .mag-header .mag-nav { gap: 15px; }
   .mag-header .mag-nav a { font-size: 9px; letter-spacing: .6px; padding-inline: 8px; }
 }
+
+
+/* Higher-specificity mobile overrides keep every page's navigation compact. */
+@media (max-width: 760px) {
+  body.home-page .mag-header .mag-nav,
+  body.department-page .mag-header .mag-nav,
+  body.community-page .community-header .community-nav,
+  body.reading-room-page .room-nav {
+    display:flex; flex-wrap:nowrap; justify-content:flex-start; align-items:center;
+    gap:17px; min-height:0; margin:0; padding:10px 2% 12px;
+    overflow-x:auto; overflow-y:hidden; white-space:nowrap;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none;
+    scroll-snap-type:x proximity;
+  }
+  body.home-page .mag-header .mag-nav::-webkit-scrollbar,
+  body.department-page .mag-header .mag-nav::-webkit-scrollbar,
+  body.community-page .community-header .community-nav::-webkit-scrollbar,
+  body.reading-room-page .room-nav::-webkit-scrollbar { display:none; }
+  body.home-page .mag-header .mag-nav a,
+  body.department-page .mag-header .mag-nav a,
+  body.community-page .community-header .community-nav a,
+  body.reading-room-page .room-nav a {
+    flex:0 0 auto; display:inline-flex; align-items:center; min-height:30px;
+    padding:5px 0; font-size:9px; line-height:1; letter-spacing:.7px;
+    white-space:nowrap; scroll-snap-align:start;
+  }
+  body.home-page .mag-header .mag-nav .nav-note,
+  body.department-page .mag-header .mag-nav .nav-note { display:none; }
+}
