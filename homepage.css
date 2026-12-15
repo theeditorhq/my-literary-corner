@@ -1272,3 +1272,98 @@
     .latest-card { min-height:175px; padding:20px; }
     .latest-card h3 { font-size:27px; }
 }
+
+
+/* MLC MOBILE FIX — force the dispatches to render as three separate editorial cards.
+   These scoped rules intentionally outrank the site's broad typography/link defaults. */
+.home-page .latest-section {
+    padding: 42px 4% 50px !important;
+}
+.home-page .latest-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+}
+.home-page .latest-grid > a.latest-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 0 !important;
+    box-sizing: border-box;
+    padding: 23px 21px 21px !important;
+    margin: 0 !important;
+    overflow: hidden;
+    background: #fffaf0 !important;
+    border: 1px solid #b9aa94 !important;
+    border-radius: 3px !important;
+    box-shadow: 5px 6px 0 rgba(72, 32, 31, .12) !important;
+    color: #29251f !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    white-space: normal !important;
+    gap: 0 !important;
+}
+.home-page .latest-grid > a.latest-card.latest-card-accent {
+    background: #f1d17b !important;
+    border-color: #9b7733 !important;
+}
+.home-page .latest-grid > a.latest-card > span {
+    display: block !important;
+    margin: 0 0 14px !important;
+    color: #8b3936 !important;
+    font-size: 9px !important;
+    line-height: 1.5 !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.25px !important;
+    text-transform: uppercase !important;
+}
+.home-page .latest-grid > a.latest-card > h3 {
+    display: block !important;
+    margin: 0 0 10px !important;
+    color: #29251f !important;
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: clamp(25px, 7vw, 32px) !important;
+    font-weight: 700 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.5px !important;
+    text-align: left !important;
+    text-transform: none !important;
+}
+.home-page .latest-grid > a.latest-card > p {
+    display: block !important;
+    margin: 0 0 20px !important;
+    color: #51483f !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+    text-align: left !important;
+}
+.home-page .latest-grid > a.latest-card > b {
+    display: block !important;
+    margin: auto 0 0 !important;
+    padding-top: 5px;
+    color: #74312f !important;
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+    font-weight: 900 !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+}
+.home-page .latest-grid > a.latest-card:focus-visible {
+    outline: 3px solid #65704b;
+    outline-offset: 4px;
+}
+@media (min-width: 761px) {
+    .home-page .latest-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 15px !important;
+    }
+    .home-page .latest-grid > a.latest-card {
+        min-height: 250px !important;
+        padding: 25px !important;
+    }
+}
