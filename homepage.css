@@ -1141,3 +1141,59 @@
   .department-title { font-size: clamp(25px, 7vw, 32px); line-height: 1.18; }
   .department-description { line-height: 1.7; }
 }
+
+
+/* MLC 2.0 — compact, usable homepage navigation */
+@media (max-width: 760px) {
+    .home-page .mag-nav {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 18px;
+        min-height: 0;
+        margin: 0;
+        padding: 9px 2% 11px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+    }
+
+    .home-page .mag-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .home-page .mag-nav a {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 5px 0;
+        font-size: 9px;
+        line-height: 1;
+        letter-spacing: .75px;
+        white-space: nowrap;
+        scroll-snap-align: start;
+    }
+
+    .home-page .mag-nav a::after {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+    }
+}
+
+/* Keep the full editorial menu balanced on medium screens */
+@media (min-width: 761px) and (max-width: 1050px) {
+    .home-page .mag-nav {
+        gap: 16px;
+    }
+    .home-page .mag-nav a {
+        font-size: 9px;
+        letter-spacing: .65px;
+    }
+}
