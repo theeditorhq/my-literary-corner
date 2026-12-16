@@ -59,13 +59,16 @@
 @media(max-width:600px){.review-facts{grid-template-columns:1fr}.review-facts div{display:flex;justify-content:space-between;gap:12px}.review-post-card article p{font-size:15px;line-height:1.85}.review-pullquote{padding:18px}}
 
 
-.related-character-study{max-width:900px;margin:38px auto 52px;padding:clamp(22px,4vw,34px);display:grid;grid-template-columns:105px 1fr;gap:22px;align-items:center;background:#405B45;color:#FFF8EC;border:2px solid #261F1D;box-shadow:7px 8px 0 #D6A34A}
-.related-study-art{display:grid;place-items:center;aspect-ratio:1;background:#762B3D;color:#D6A34A;font:italic 42px Georgia,serif;border:1px solid #D6A34A}
-.related-study-copy>span{font:900 9px Arial,sans-serif;letter-spacing:1.8px;color:#E7C17A}
-.related-study-copy h2{margin:8px 0;color:#FFF8EC;font: bold clamp(23px,4vw,34px) Georgia,serif}
-.related-study-copy p{margin:0 0 15px;line-height:1.65;color:#F3E8D8}
-.related-study-copy a{display:inline-block;padding:11px 15px;background:#D6A34A;color:#261F1D;text-decoration:none;font:900 10px Arial,sans-serif;letter-spacing:1px}
-@media(max-width:560px){.related-character-study{grid-template-columns:1fr;gap:14px}.related-study-art{max-width:76px}}
+
+
+.related-character-study{max-width:900px;margin:28px auto 38px;padding:18px 22px;border-top:1px solid #d9c9ad;border-bottom:1px solid #d9c9ad;background:transparent}
+.related-studies-label{display:block;margin-bottom:10px;color:#762B3D;font:900 9px Arial,sans-serif;letter-spacing:1.6px}
+.related-study-link{display:flex;align-items:center;gap:12px;text-decoration:none;color:#403a33}
+.related-study-link>span{color:#a68a5d;font:italic 15px Georgia,serif}
+.related-study-link strong{font: bold 18px Georgia,serif;color:#762B3D}
+.related-study-link small{margin-left:auto;color:#756858;font:900 8px Arial,sans-serif;letter-spacing:1px}
+.related-study-link:hover strong{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:520px){.related-character-study{margin:24px 12px;padding:15px 4px}.related-study-link{flex-wrap:wrap}.related-study-link small{margin-left:auto}}
 </style>
 </head>
 
@@ -119,14 +122,9 @@
         </main>
 
 
-        <section class="related-character-study" aria-label="Related character study">
-            <div class="related-study-art" aria-hidden="true">001</div>
-            <div class="related-study-copy">
-                <span>FROM THE CHARACTER FILES</span>
-                <h2>Meet Ugwu, beyond the pages.</h2>
-                <p>His transformation is one of the novel’s most fascinating—and unsettling—journeys. Step into his character file.</p>
-                <a href="ugwu.html">READ THE UGWU CHARACTER STUDY ↗</a>
-            </div>
+        <section class="related-character-study" aria-label="Related character studies">
+            <span class="related-studies-label">RELATED CHARACTER STUDIES</span>
+            <a class="related-study-link" href="ugwu.html"><span>01</span><strong>Ugwu</strong><small>READ CHARACTER STUDY ↗</small></a>
         </section>
 
         <section class="article-discovery" aria-labelledby="discovery-title">
