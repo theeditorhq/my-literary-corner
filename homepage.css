@@ -1589,3 +1589,71 @@
   .home-page .department-card { border-width:2px; }
   .home-page .reading-room-promo { border:2px solid #261F1D; }
 }
+
+
+/* ONE GOLD, NOT TWO — consistent homepage accent */
+.home-page {
+  --yellow:#D6A34A;
+}
+.home-page .manifesto-section em,
+.home-page .manifesto-doodle,
+.home-page .promo-copy .section-overline,
+.home-page .promo-copy h2 em,
+.home-page .promo-big em,
+.home-page .promo-spark,
+.home-page .star-two { color:#D6A34A; }
+.home-page .latest-grid > a.latest-card.latest-card-accent { background:#D6A34A !important; }
+.home-page .department-card-featured { background:#D6A34A; }
+.home-page .art-paper-one,
+.home-page .ticker-label,
+.home-page .archive-badge,
+.home-page .promo-button,
+.home-page .promo-sticker { background-color:#D6A34A; }
+.home-page .promo-art { background:#762B3D; }
+
+/* Latest posts — pinned editorial clippings */
+.home-page .latest-grid > a.latest-card {
+  position:relative;
+  overflow:visible;
+  border:2px solid #261F1D !important;
+  box-shadow:7px 8px 0 rgba(75,31,45,.2) !important;
+  transform:rotate(-.4deg);
+}
+.home-page .latest-grid > a.latest-card:nth-child(2) { transform:rotate(.5deg); }
+.home-page .latest-grid > a.latest-card:nth-child(3) { transform:rotate(-.25deg); }
+.home-page .latest-grid > a.latest-card::before {
+  content:"";
+  position:absolute;
+  top:-9px;
+  left:34px;
+  width:58px;
+  height:17px;
+  background:#D6A34A;
+  border:1px solid #261F1D;
+  transform:rotate(-4deg);
+}
+.home-page .latest-grid > a.latest-card::after {
+  content:"✳";
+  position:absolute;
+  right:15px;
+  top:14px;
+  color:#762B3D;
+  font-size:22px;
+}
+.home-page .latest-grid > a.latest-card > span { padding-right:25px; }
+.home-page .latest-grid > a.latest-card > h3 {
+  border-bottom:2px solid #762B3D;
+  padding-bottom:10px;
+  max-width:95%;
+}
+.home-page .latest-grid > a.latest-card > b {
+  display:inline-block !important;
+  width:max-content;
+  padding:8px 10px 7px;
+  background:#762B3D;
+  color:#FFF8EC !important;
+  box-shadow:3px 3px 0 #D6A34A;
+}
+.home-page .latest-grid > a.latest-card:hover {
+  transform:translateY(-5px) rotate(0deg);
+}
