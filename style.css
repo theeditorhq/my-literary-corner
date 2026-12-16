@@ -569,3 +569,32 @@ h1, h2, h3 { overflow-wrap: normal; word-break: normal; }
   body.home-page .mag-header .mag-nav .nav-note,
   body.department-page .mag-header .mag-nav .nav-note { display:none; }
 }
+
+
+/* MLC VISUAL REFINEMENT — quieter palette, cleaner editorial finish */
+:root {
+  --cream: #f3eee5;
+  --paper: #fbf8f1;
+  --burgundy: #65383a;
+  --burgundy-dark: #43292b;
+  --olive: #737d68;
+  --beige: #e7dfd2;
+  --gold: #b99a6a;
+  --ink: #292522;
+  --muted: #81776c;
+  --line: #d4c9b9;
+  --red: #805052;
+  --yellow: #e5dac5;
+  --shadow: 0 12px 30px rgba(48, 37, 32, .08);
+}
+body {
+  background-color: var(--cream);
+  background-image: radial-gradient(rgba(115,125,104,.12) .65px, transparent .65px);
+  background-size: 18px 18px;
+}
+button { border-radius: 2px; box-shadow: 3px 3px 0 rgba(41,37,34,.75); }
+button:hover { background: var(--beige); color: var(--ink); }
+.book, .welcome, #about { box-shadow: var(--shadow); }
+.book { border-color: var(--line); }
+a { text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; }
