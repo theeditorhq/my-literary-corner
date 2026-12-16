@@ -149,3 +149,21 @@
   .archive-page .archive-hero h1 { font-size:clamp(54px,15vw,76px); }
   .archive-page .archive-card { min-height:230px; padding:27px 20px 23px; }
 }
+
+
+/* ARCHIVE WORDMARK — remove the stray link underline and align it with the editorial masthead */
+.archive-page .masthead-name,
+.archive-page .masthead-name:link,
+.archive-page .masthead-name:visited {
+  display:inline-block;
+  color:#261F1D;
+  text-decoration:none !important;
+  text-decoration-thickness:0 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  background:none !important;
+}
+.archive-page .masthead-name em {
+  color:#762B3D;
+  text-decoration:none !important;
+}
