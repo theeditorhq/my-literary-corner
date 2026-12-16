@@ -12,17 +12,18 @@
 <link rel="stylesheet" href="section-details.css">
 <link rel="stylesheet" href="article-comments.css">
 <style>
-.debate-case{margin:54px auto 42px;max-width:980px;padding:clamp(24px,5vw,48px);background:#fffaf2;border:1px solid #d7c5a8;box-shadow:8px 9px 0 rgba(67,43,34,.12);position:relative}
-.debate-case::before{content:"CASE Nº 001";display:inline-block;padding:7px 12px;background:#7b3030;color:#fff8ed;font:800 10px/1.2 Georgia,serif;letter-spacing:2px;transform:rotate(-2deg)}
-.debate-case .case-kicker{margin:22px 0 8px;color:#8c673d;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
-.debate-case h2{margin:0 0 18px;color:#432d29;font:clamp(29px,5vw,48px)/1.12 Georgia,serif}
-.debate-case p{max-width:760px;line-height:1.8;color:#51423a}
-.debate-case .case-question{margin:26px 0 12px;padding:20px 22px;border-left:4px solid #8b3737;background:#f3e9d9;color:#572f2d;font:italic clamp(19px,3vw,25px)/1.5 Georgia,serif}
-.debate-case .case-invitation{margin-top:25px;padding-top:18px;border-top:1px solid #d9cbb7;font-weight:700}
+.debate-case{isolation:isolate;margin:58px auto 46px;max-width:930px;padding:clamp(28px,5.5vw,58px);background:#FFF8EC;border:2px solid #261F1D;box-shadow:10px 11px 0 #D6A34A,16px 17px 0 rgba(38,31,29,.10);position:relative;transform:rotate(-.25deg)}
+.debate-case::before{content:"CASE Nº 001";display:inline-block;padding:9px 15px;background:#762B3D;color:#FFF8EC;border:1px solid #261F1D;font:900 10px/1.2 Georgia,serif;letter-spacing:2px;transform:rotate(-2deg);box-shadow:3px 3px 0 #D6A34A}
+.debate-case::after{content:"THE COURTROOM";position:absolute;top:20px;right:22px;padding:7px 10px;border:1px solid #D6A34A;color:#762B3D;font:900 9px 'DM Sans',sans-serif;letter-spacing:1.6px;transform:rotate(2deg)}
+.debate-case .case-kicker{margin:25px 0 9px;color:#762B3D;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.debate-case h2{max-width:760px;margin:0 0 20px;padding-bottom:18px;border-bottom:3px double #762B3D;color:#261F1D;font:clamp(30px,5.2vw,52px)/1.08 Georgia,serif;letter-spacing:-1.2px}
+.debate-case p{max-width:760px;line-height:1.85;color:#51453D}
+.debate-case .case-question{margin:28px 0 14px;padding:22px 24px;border-left:5px solid #762B3D;background:#E7D4B8;color:#4B1F2D;font:italic clamp(20px,3vw,27px)/1.45 Georgia,serif;box-shadow:4px 4px 0 rgba(75,31,45,.12)}
+.debate-case .case-invitation{margin-top:25px;padding-top:18px;border-top:3px double #D6A34A;font-weight:800;color:#4B1F2D}
 .debate-aside{background:#e9e5d4;border:1px solid #c9c5ac;padding:22px;color:#414333}
 .debate-aside h3{margin:0 0 10px;font:700 18px Georgia,serif}
 .debate-aside p{line-height:1.7;margin:0}
-@media(max-width:650px){.debate-case{margin:32px 12px;padding:23px 19px}.debate-case .case-question{padding:16px}}
+@media(max-width:650px){.debate-case{margin:34px 12px 38px;padding:30px 20px 25px;transform:none;box-shadow:6px 7px 0 #D6A34A}.debate-case::after{top:15px;right:12px;font-size:8px}.debate-case .case-question{padding:16px}.debate-case h2{font-size:clamp(28px,8vw,39px)}}
 </style>
 <link rel="icon" type="image/svg+xml" href="https://theeditorhq.github.io/my-literary-corner/favicon.svg?v=4">
 </head>
