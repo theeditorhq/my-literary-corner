@@ -43,6 +43,17 @@
 .ugwu-article .ugwu-back{margin-top:20px;padding:12px 16px;background:#6b302e;color:#fffdf7}
 @media(max-width:600px){.ugwu-article{margin:26px 12px 38px;padding:23px 19px;box-shadow:6px 7px 0 #71805d}.ugwu-article h2{font-size:24px;padding-left:38px}.ugwu-article .opening{padding:16px}}
 
+
+/* CHARACTER FILE — clearer visual rhythm throughout the article */
+.ugwu-article{border:2px solid #29231f;border-radius:0;box-shadow:9px 10px 0 #71805d}
+.ugwu-article:before{content:"THE CHARACTER FILES  /  INVESTIGATION Nº 001";display:block;margin:0 0 24px;padding-bottom:12px;border-bottom:3px double #8b3e38;color:#71805d;font:900 9px Arial,sans-serif;letter-spacing:1.6px}
+.ugwu-article{counter-reset:ugwu-section}
+.ugwu-article h2{counter-increment:ugwu-section;position:relative;margin:38px 0 13px;padding:0 0 12px 42px;border-bottom:1px solid #cbb99e;color:#6b302e;font-family:'Playfair Display',Georgia,serif}
+.ugwu-article h2:before{content:"0" counter(ugwu-section);position:absolute;left:0;top:5px;color:#71805d;font:900 10px Arial,sans-serif;letter-spacing:1px}
+.ugwu-article .opening{padding:20px 22px;background:#eee5d5;border-left:4px solid #8b3e38}
+.ugwu-article .ugwu-art{border:1px solid #8b795f;box-shadow:5px 6px 0 #71805d}
+@media(max-width:600px){.ugwu-article{box-shadow:6px 7px 0 #71805d}.ugwu-article h2{padding-left:36px}.ugwu-article .opening{padding:16px}}
+
 </style>
 </head>
 <body>
