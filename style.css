@@ -598,3 +598,28 @@ button:hover { background: var(--beige); color: var(--ink); }
 .book { border-color: var(--line); }
 a { text-underline-offset: 4px; }
 :focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; }
+
+
+/* MLC PALETTE RESET — rich scrapbook colour, controlled harmony */
+:root {
+  --cream: #F3E8D8;
+  --paper: #FFF8EC;
+  --burgundy: #762B3D;
+  --burgundy-dark: #4B1F2D;
+  --olive: #405B45;
+  --beige: #E7D4B8;
+  --gold: #D6A34A;
+  --ink: #261F1D;
+  --muted: #75665D;
+  --line: #BDA98F;
+  --red: #762B3D;
+  --yellow: #D6A34A;
+  --shadow: 7px 8px 0 rgba(75,31,45,.2);
+}
+body {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(rgba(75,31,45,.13) .75px, transparent .75px),
+    linear-gradient(90deg, transparent 49.8%, rgba(64,91,69,.035) 50%, transparent 50.2%);
+  background-size: 14px 14px, 100% 100%;
+}
