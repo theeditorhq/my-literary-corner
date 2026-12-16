@@ -27,6 +27,24 @@
 .discovery-departments{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .discovery-departments a{padding:8px 12px;border:1px solid #c9bba7;border-radius:999px;text-decoration:none;font-size:10px;font-weight:800}
 @media(max-width:600px){.article-discovery{margin:35px 12px;padding:22px}}
+
+/* Editorial reading experience: book review */
+.review-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:28px 0 8px}
+.review-facts div{min-height:70px;padding:13px;background:#eee2ce;border-top:4px solid #762B3D}
+.review-facts b,.review-facts span{display:block}
+.review-facts b{margin-bottom:7px;color:#762B3D;font:900 8px Arial,sans-serif;letter-spacing:1.4px}
+.review-facts span{color:#51453d;font:13px/1.4 Georgia,serif}
+.review-post-card article h2{margin:38px 0 13px;padding:0 0 11px;border-bottom:1px solid #dfc9a5;color:#762B3D;font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,4vw,32px)}
+.review-post-card article h2:first-of-type{margin-top:24px}
+.review-post-card article p{color:#403a33;font-size:16px;line-height:1.9}
+.review-post-card article p:first-of-type:first-letter{float:left;margin:7px 9px 0 0;color:#762B3D;font: bold 55px/.75 Georgia,serif}
+.review-pullquote{position:relative;margin:34px 0;padding:23px 25px;background:#eee2ce;border-left:5px solid #D6A34A;color:#4B1F2D;font:italic clamp(20px,3.4vw,28px)/1.45 Georgia,serif}
+.review-post-card .culture-corner{margin:38px 0 8px;padding:23px;background:#e9dfcd;border:1px solid #cbb99e;box-shadow:5px 5px 0 #D6A34A}
+.review-post-card .culture-corner h2{margin:0 0 12px;border:0;padding:0}
+.review-post-card .culture-corner p:first-letter{float:none;margin:0;font:inherit}
+.review-post-card .culture-corner button{margin:5px 6px 5px 0;padding:10px 14px;border:0;background:#762B3D;color:#FFF8EC;font-weight:800;cursor:pointer}
+@media(max-width:600px){.review-facts{grid-template-columns:1fr}.review-facts div{min-height:0;display:flex;justify-content:space-between;align-items:center;gap:12px}.review-post-card article p{font-size:15px;line-height:1.85}.review-pullquote{padding:18px}}
+
 </style>
 </head>
 
@@ -37,6 +55,7 @@
         <h1>Half of a Yellow Sun</h1>
         <p class="article-meta">A BOOK REVIEW · CHIMAMANDA NGOZI ADICHIE</p>
         <img src="Screenshot 2026-12-05 144115.png" alt="Book cover" width="250">
+        <div class="review-facts" aria-label="Review notes"><div><b>SETTING</b><span>Nigeria · Civil War</span></div><div><b>THREAD</b><span>Love, loss &amp; belonging</span></div><div><b>AFTERTASTE</b><span>Beautifully unsettling</span></div></div>
         <hr>
 
         <article>
@@ -46,6 +65,7 @@
 
             <p>The novel explores several profound themes. Richard struggles to find a sense of belonging in a foreign land. We watch Ugwu's innocence gradually disappear as the war progresses. However, at the end of the book, it is also seen that he becomes more literate and intellectually developed. Olanna and Kainene struggle to maintain their sisterly bond, while Master's intelligence, for all its depth, proves largely theoretical. When war arrives, he struggles to translate his intellectual understanding into practical action, and the experience leaves him devastated.</p>
 
+            <blockquote class="review-pullquote">Not every story gets a happy ending, and not every loss comes with closure.</blockquote>
             <h2>Love in the Midst of War</h2>
 
             <p>Yet, perhaps the most prominent theme in this book is love.</p>
