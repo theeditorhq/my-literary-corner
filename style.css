@@ -9,16 +9,16 @@
 :root {
     --cream: #F5F0E6;
     --paper: #FFFDF7;
-    --burgundy: #6B302E;
-    --burgundy-dark: #48201F;
-    --olive: #53634A;
+    --burgundy: #702C3B;
+    --burgundy-dark: #4B1F2D;
+    --olive: #65704B;
     --beige: #E8DFD0;
-    --gold: #D69B54;
+    --gold: #E9BD55;
     --ink: #29251F;
     --muted: #807568;
     --line: #C9BBA7;
-    --red: #C44739;
-    --yellow: #F0C75E;
+    --red: #702C3B;
+    --yellow: #E9BD55;
     --shadow: 6px 7px 0 rgba(72,32,31,.16);
 }
 
