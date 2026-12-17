@@ -54,13 +54,13 @@
 .character-studies-page { --cs-red:#702C3B; --cs-ink:#242321; --cs-paper:#eee8dc; --cs-muted:#b9ad9b; background:#d8d1c6; background-image:radial-gradient(#b9b0a4 .7px,transparent .7px); background-size:12px 12px; }
 .character-studies-page .container { max-width:1240px; }
 .character-studies-page .department-hero { min-height:430px; margin-top:34px; padding:clamp(32px,6vw,70px); color:#eee8dc; background:#292a29; border:1px solid #171817; box-shadow:10px 12px 0 rgba(36,35,33,.18); }
-.character-studies-page .department-hero::before { content:"ARCHIVE / PERSONS OF INTEREST"; position:absolute; top:24px; right:28px; padding:8px 12px; border:1px solid #702C3B; color:#d99a8d; font:800 9px 'DM Sans',sans-serif; letter-spacing:2px; transform:rotate(3deg); }
+.character-studies-page .department-hero::before { content:"ARCHIVE / PERSONS OF INTEREST"; position:absolute; top:24px; right:28px; padding:8px 12px; border:1px solid #702C3B; color:#702C3B; font:800 9px 'DM Sans',sans-serif; letter-spacing:2px; transform:rotate(3deg); }
 .character-studies-page .department-hero::after { content:""; right:5%; top:20%; width:220px; height:220px; border:1px solid rgba(210,190,160,.4); border-radius:50%; background:radial-gradient(circle at center,transparent 0 35%,rgba(210,190,160,.12) 36% 37%,transparent 38%); }
-.character-studies-page .department-kicker { color:#d99a8d; }
+.character-studies-page .department-kicker { color:#702C3B; }
 .character-studies-page .department-hero h1 { color:#f2eee6; }
-.character-studies-page .department-hero h1 em { color:#c77b70; }
+.character-studies-page .department-hero h1 em { color:#702C3B; }
 .character-studies-page .department-hero p { color:#d6d0c6; }
-.character-studies-page .department-hero .investigation-stamp { position:absolute; right:9%; bottom:16%; z-index:2; width:118px; height:118px; display:grid; place-content:center; border:2px solid #702C3B; border-radius:50%; color:#d98b7f; font:900 10px/1.5 'DM Sans',sans-serif; letter-spacing:2px; text-align:center; transform:rotate(-13deg); animation:stampPulse 4s ease-in-out infinite; }
+.character-studies-page .department-hero .investigation-stamp { position:absolute; right:9%; bottom:16%; z-index:2; width:118px; height:118px; display:grid; place-content:center; border:2px solid #702C3B; border-radius:50%; color:#702C3B; font:900 10px/1.5 'DM Sans',sans-serif; letter-spacing:2px; text-align:center; transform:rotate(-13deg); animation:stampPulse 4s ease-in-out infinite; }
 .character-studies-page .department-content { grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr); gap:36px; }
 .character-studies-page .department-content h2 { color:#292a29; }
 .character-studies-page .department-content h2::after { color:#702C3B; }
@@ -69,8 +69,8 @@
 .character-studies-page .empty-note::after { content:""; position:absolute; top:45px; right:35px; width:65px; height:65px; border:1px solid rgba(143,48,45,.45); border-radius:50%; box-shadow:0 0 0 8px rgba(143,48,45,.06),0 0 0 16px rgba(143,48,45,.04); }
 .character-studies-page .empty-note .hand-note { color:#702C3B; font-size:25px; }
 .character-studies-page .department-aside { position:relative; padding:25px; color:#eee8dc; background:#343533; border:1px solid #171817; border-radius:0; transform:rotate(1deg); box-shadow:6px 7px 0 #702C3B; }
-.character-studies-page .department-aside::before { content:"CASE FILE"; display:block; margin-bottom:18px; padding:7px 9px; border:1px solid #702C3B; color:#d99a8d; font-size:9px; font-weight:900; letter-spacing:2px; }
-.character-studies-page .department-aside span { color:#d99a8d; }
+.character-studies-page .department-aside::before { content:"CASE FILE"; display:block; margin-bottom:18px; padding:7px 9px; border:1px solid #702C3B; color:#702C3B; font-size:9px; font-weight:900; letter-spacing:2px; }
+.character-studies-page .department-aside span { color:#702C3B; }
 .character-studies-page .department-aside p { color:#eee8dc; }
 .character-studies-page .department-back { color:#702C3B; }
 .character-studies-page .department-footer { border-color:#292a29; }
@@ -85,7 +85,7 @@
   position:absolute; z-index:2; top:50%; right:clamp(28px,5vw,66px);
   width:clamp(260px,35vw,420px); margin:0; padding:12px;
   transform:translateY(-43%) rotate(1.5deg);
-  background:#eee3d0; border:1px solid #c2a878;
+  background:#eee3d0; border:1px solid #E9BD55;
   box-shadow:0 15px 32px rgba(0,0,0,.32),0 0 0 7px rgba(177,138,80,.13);
 }
 .literary-debates-page .court-gavel img { display:block; width:100%; height:auto; aspect-ratio:1.32; object-fit:cover; object-position:center; filter:sepia(.12) contrast(1.04); }
