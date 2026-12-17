@@ -22,10 +22,10 @@
 .community-masthead h1 em,.community-welcome h2 em,
 .discussion-heading h2 em { color:#ffd9d1; }
 .community-welcome { background:#fff8f3; border-color:#dfbcb2; }
-.community-welcome::before { content:"A LITTLE LOVE NOTE TO OUR READERS ♡"; background:#f2d4cb; color:#783c43; border-color:#E9BD55; }
+.community-welcome::before { content:"A LITTLE LOVE NOTE TO OUR READERS ♡"; background:#f2d4cb; color:#702C3B; border-color:#E9BD55; }
 .community-label,.community-eyebrow { color:#702C3B; }
 .community-masthead .community-eyebrow { color:#ffe1d9; }
-.community-welcome h2,.discussion-heading h2 { color:#713d43; }
+.community-welcome h2,.discussion-heading h2 { color:#702C3B; }
 .community-welcome h2::after {
   content:"♡"; display:inline-block; margin-left:12px; color:#702C3B;
   font:30px Georgia,serif; transform:rotate(12deg);
@@ -40,11 +40,11 @@
 }
 .prompt-card:nth-child(2) { background:#f8e4dc; }
 .prompt-card:nth-child(3) { background:#f3e9df; color:#49312f; }
-.prompt-card:nth-child(3) h3 { color:#713d43; }
+.prompt-card:nth-child(3) h3 { color:#702C3B; }
 .prompt-card span { color:#702C3B; }
-.prompt-card h3 { color:#713d43; }
+.prompt-card h3 { color:#702C3B; }
 .community-comments { background:#fff8f3; border-color:#dfbcb2; border-radius:16px; }
-.comments-heading { color:#713d43; border-color:#e5c9c0; }
+.comments-heading { color:#702C3B; border-color:#e5c9c0; }
 .community-closing { background:#702C3B; border-color:#702C3B; border-radius:18px; box-shadow:8px 9px 0 #e5c4b9; }
 .community-closing::before { content:"A SOCIETY OF STORY LOVERS ♡"; border-color:#f2c9c0; color:#ffe1d9; }
 .community-closing h2 em { color:#ffd9d1; }
@@ -70,7 +70,7 @@
   font:800 8px 'DM Sans',sans-serif; letter-spacing:1.5px;
 }
 .character-studies-page .evidence-thread {
-  position:absolute; z-index:1; height:2px; background:#a92f32;
+  position:absolute; z-index:1; height:2px; background:#702C3B;
   transform-origin:left center; box-shadow:0 0 2px rgba(75,0,0,.5);
 }
 .character-studies-page .thread-one { width:230px; left:49px; top:105px; transform:rotate(25deg); }
@@ -85,10 +85,10 @@
 }
 .character-studies-page .clue-card::before {
   content:""; position:absolute; top:-6px; left:calc(50% - 5px);
-  width:10px; height:10px; border-radius:50%; background:#a92f32;
+  width:10px; height:10px; border-radius:50%; background:#702C3B;
   box-shadow:0 1px 2px rgba(0,0,0,.4);
 }
-.character-studies-page .clue-card span { display:block; margin-top:7px; color:#a33b39; font:italic 11px Georgia,serif; letter-spacing:0; }
+.character-studies-page .clue-card span { display:block; margin-top:7px; color:#702C3B; font:italic 11px Georgia,serif; letter-spacing:0; }
 .character-studies-page .clue-one { top:65px; left:22px; transform:rotate(-5deg); }
 .character-studies-page .clue-two { top:180px; right:20px; transform:rotate(4deg); }
 .character-studies-page .clue-three { bottom:18px; left:70px; transform:rotate(-2deg); }
