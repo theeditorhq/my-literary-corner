@@ -7,13 +7,13 @@
     --color-canvas-inset: #F5F0E6;
     --color-fg-default: #29251F;
     --color-fg-muted: #807568;
-    --color-accent-fg: #6B302E;
+    --color-accent-fg: #702C3B;
     --color-border-default: #C9BBA7;
 
     --color-btn-bg: #FFFDF7;
     --color-btn-border: #C9BBA7;
-    --color-btn-text: #6B302E;
-    --color-btn-primary-bg: #6B302E;
+    --color-btn-text: #702C3B;
+    --color-btn-primary-bg: #702C3B;
     --color-btn-primary-text: #FFFDF7;
 }
 
@@ -64,7 +64,7 @@ button,
 /* Keep links and accents in the site's burgundy */
 a,
 .color-fg-accent {
-    color: #6B302E !important;
+    color: #702C3B !important;
 }
 
 /* Make nested replies feel like part of the same conversation */
