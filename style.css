@@ -604,7 +604,7 @@ a { text-underline-offset: 4px; }
 :root {
   --cream: #F3E8D8;
   --paper: #FFF8EC;
-  --burgundy: #762B3D;
+  --burgundy: #702C3B;
   --burgundy-dark: #4B1F2D;
   --olive: #65704B;
   --beige: #E7D4B8;
@@ -612,7 +612,7 @@ a { text-underline-offset: 4px; }
   --ink: #261F1D;
   --muted: #75665D;
   --line: #BDA98F;
-  --red: #762B3D;
+  --red: #702C3B;
   --yellow: #E9BD55;
   --shadow: 7px 8px 0 rgba(75,31,45,.2);
 }
