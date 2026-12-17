@@ -575,11 +575,11 @@ h1, h2, h3 { overflow-wrap: normal; word-break: normal; }
 :root {
   --cream: #f3eee5;
   --paper: #fbf8f1;
-  --burgundy: #65383a;
-  --burgundy-dark: #43292b;
-  --olive: #737d68;
+  --burgundy: #4B1F2D;
+  --burgundy-dark: #4B1F2D;
+  --olive: #65704B;
   --beige: #e7dfd2;
-  --gold: #b99a6a;
+  --gold: #E9BD55;
   --ink: #292522;
   --muted: #81776c;
   --line: #d4c9b9;
@@ -606,14 +606,14 @@ a { text-underline-offset: 4px; }
   --paper: #FFF8EC;
   --burgundy: #762B3D;
   --burgundy-dark: #4B1F2D;
-  --olive: #405B45;
+  --olive: #65704B;
   --beige: #E7D4B8;
-  --gold: #D6A34A;
+  --gold: #E9BD55;
   --ink: #261F1D;
   --muted: #75665D;
   --line: #BDA98F;
   --red: #762B3D;
-  --yellow: #D6A34A;
+  --yellow: #E9BD55;
   --shadow: 7px 8px 0 rgba(75,31,45,.2);
 }
 body {
