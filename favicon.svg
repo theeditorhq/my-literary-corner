@@ -3,12 +3,12 @@
   <rect width="64" height="64" rx="11" fill="#65704b"/>
 
   <!-- Books -->
-  <g transform="translate(4 5) scale(.88)" stroke="#642629" stroke-width="1.1">
+  <g transform="translate(4 5) scale(.88)" stroke="#4B1F2D" stroke-width="1.1">
     <rect x="9" y="48" width="46" height="7" rx="1.5" fill="#F5EFE3"/>
     <rect x="13" y="40" width="42" height="7" rx="1.5" fill="#E9BD55"/>
     <rect x="8" y="32" width="42" height="7" rx="1.5" fill="#F5EFE3"/>
   </g>
-  <g transform="translate(4 5) scale(.88)" stroke="#642629" stroke-width="1.2" opacity=".65">
+  <g transform="translate(4 5) scale(.88)" stroke="#4B1F2D" stroke-width="1.2" opacity=".65">
     <path d="M14 50 H49"/>
     <path d="M18 42 H49"/>
     <path d="M13 34 H46"/>
@@ -16,7 +16,7 @@
 
   <!-- Handle -->
   <path d="M34 23 L54 3" fill="none" stroke="#321D19" stroke-width="5.8" stroke-linecap="round"/>
-  <path d="M34 23 L54 3" fill="none" stroke="#A52D32" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M34 23 L54 3" fill="none" stroke="#702C3B" stroke-width="3.8" stroke-linecap="round"/>
   <path d="M37 20 L52 5" fill="none" stroke="#C66A70" stroke-width="1" stroke-linecap="round"/>
   <circle cx="54" cy="3" r="2.5" fill="#8F3038" stroke="#321D19" stroke-width="1.1"/>
 
@@ -29,7 +29,7 @@
   <g transform="translate(6.64 10.08) scale(.76)"
      stroke="#321D19" stroke-width="2.2" stroke-linejoin="round">
     <g transform="rotate(-45 36 17)">
-      <path d="M26 8 Q26 5 30 5 H40 Q44 5 44 9 V26 Q44 30 40 30 H30 Q26 30 26 26Z" fill="#A52D32"/>
+      <path d="M26 8 Q26 5 30 5 H40 Q44 5 44 9 V26 Q44 30 40 30 H30 Q26 30 26 26Z" fill="#702C3B"/>
       <path d="M24 7 Q24 2 29 2 H41 Q47 2 47 7 V9 Q47 12 42 12 H29 Q24 12 24 9Z" fill="#8F3038"/>
       <path d="M24 25 Q24 21 29 21 H42 Q47 21 47 25 V28 Q47 33 41 33 H29 Q24 33 24 28Z" fill="#8F3038"/>
       <path d="M29 6 Q31 4 36 5" fill="none" stroke="#E9BD55" stroke-width="1.6" stroke-linecap="round"/>
