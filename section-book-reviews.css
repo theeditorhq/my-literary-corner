@@ -2,14 +2,14 @@
    A restrained palette: oxblood, dusty rose, warm paper and antique gold. */
 .book-reviews-page {
     --review-ink:#302326;
-    --review-wine:#642d3b;
-    --review-wine-dark:#48202d;
+    --review-wine:#702C3B;
+    --review-wine-dark:#4B1F2D;
     --review-rose:#c58d91;
     --review-rose-pale:#ead5d1;
     --review-paper:#f7f0e6;
     --review-card:#fffaf3;
-    --review-gold:#b89455;
-    --review-green:#526b59;
+    --review-gold:#E9BD55;
+    --review-green:#65704B;
     --review-muted:#75666a;
 }
 .book-reviews-page .department-hero {
