@@ -12,25 +12,25 @@
 <link rel="stylesheet" href="section-details.css">
 <link rel="stylesheet" href="article-comments.css">
 <style>
-.debate-case{isolation:isolate;margin:58px auto 46px;max-width:930px;padding:clamp(28px,5.5vw,58px);background:#FFF8EC;border:2px solid #261F1D;box-shadow:10px 11px 0 #D6A34A,16px 17px 0 rgba(38,31,29,.10);position:relative;transform:rotate(-.25deg)}
-.debate-case::before{content:"CASE Nº 001";display:inline-block;padding:9px 15px;background:#762B3D;color:#FFF8EC;border:1px solid #261F1D;font:900 10px/1.2 Georgia,serif;letter-spacing:2px;transform:rotate(-2deg);box-shadow:3px 3px 0 #D6A34A}
-.debate-case::after{content:"THE COURTROOM";position:absolute;top:20px;right:22px;padding:7px 10px;border:1px solid #D6A34A;color:#762B3D;font:900 9px 'DM Sans',sans-serif;letter-spacing:1.6px;transform:rotate(2deg)}
-.debate-case .case-kicker{margin:25px 0 9px;color:#762B3D;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
-.debate-case h2{max-width:760px;margin:0 0 20px;padding-bottom:18px;border-bottom:3px double #762B3D;color:#261F1D;font:clamp(30px,5.2vw,52px)/1.08 Georgia,serif;letter-spacing:-1.2px}
+.debate-case{isolation:isolate;margin:58px auto 46px;max-width:930px;padding:clamp(28px,5.5vw,58px);background:#FFF8EC;border:2px solid #261F1D;box-shadow:10px 11px 0 #E9BD55,16px 17px 0 rgba(38,31,29,.10);position:relative;transform:rotate(-.25deg)}
+.debate-case::before{content:"CASE Nº 001";display:inline-block;padding:9px 15px;background:#702C3B;color:#FFF8EC;border:1px solid #261F1D;font:900 10px/1.2 Georgia,serif;letter-spacing:2px;transform:rotate(-2deg);box-shadow:3px 3px 0 #E9BD55}
+.debate-case::after{content:"THE COURTROOM";position:absolute;top:20px;right:22px;padding:7px 10px;border:1px solid #E9BD55;color:#702C3B;font:900 9px 'DM Sans',sans-serif;letter-spacing:1.6px;transform:rotate(2deg)}
+.debate-case .case-kicker{margin:25px 0 9px;color:#702C3B;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.debate-case h2{max-width:760px;margin:0 0 20px;padding-bottom:18px;border-bottom:3px double #702C3B;color:#261F1D;font:clamp(30px,5.2vw,52px)/1.08 Georgia,serif;letter-spacing:-1.2px}
 .debate-case p{max-width:760px;line-height:1.85;color:#51453D}
-.debate-case .case-question{margin:28px 0 14px;padding:22px 24px;border-left:5px solid #762B3D;background:#E7D4B8;color:#4B1F2D;font:italic clamp(20px,3vw,27px)/1.45 Georgia,serif;box-shadow:4px 4px 0 rgba(75,31,45,.12)}
-.debate-case .case-invitation{margin-top:25px;padding-top:18px;border-top:3px double #D6A34A;font-weight:800;color:#4B1F2D}
+.debate-case .case-question{margin:28px 0 14px;padding:22px 24px;border-left:5px solid #702C3B;background:#E7D4B8;color:#4B1F2D;font:italic clamp(20px,3vw,27px)/1.45 Georgia,serif;box-shadow:4px 4px 0 rgba(75,31,45,.12)}
+.debate-case .case-invitation{margin-top:25px;padding-top:18px;border-top:3px double #E9BD55;font-weight:800;color:#4B1F2D}
 .debate-aside{background:#e9e5d4;border:1px solid #c9c5ac;padding:22px;color:#414333}
 .debate-aside h3{margin:0 0 10px;font:700 18px Georgia,serif}
 .debate-aside p{line-height:1.7;margin:0}
-@media(max-width:650px){.debate-case{margin:34px 12px 38px;padding:30px 20px 25px;transform:none;box-shadow:6px 7px 0 #D6A34A}.debate-case::after{top:15px;right:12px;font-size:8px}.debate-case .case-question{padding:16px}.debate-case h2{font-size:clamp(28px,8vw,39px)}}
+@media(max-width:650px){.debate-case{margin:34px 12px 38px;padding:30px 20px 25px;transform:none;box-shadow:6px 7px 0 #E9BD55}.debate-case::after{top:15px;right:12px;font-size:8px}.debate-case .case-question{padding:16px}.debate-case h2{font-size:clamp(28px,8vw,39px)}}
 
 /* Courtroom post index: each debate is a linked editorial card */
 .debate-listing{max-width:1020px;margin:58px auto 62px;padding:0 clamp(10px,2vw,20px)}
-.debate-listing-top{display:flex;justify-content:space-between;gap:12px;padding:0 0 12px;border-bottom:2px solid #241c1b;color:#672b2d;font:900 9px 'DM Sans',sans-serif;letter-spacing:2px}
-.debate-post-card{display:grid;grid-template-columns:minmax(180px,.72fr) minmax(0,1.5fr);margin:25px 0 0;color:inherit;text-decoration:none;background:#FFF8EC;border:2px solid #241c1b;box-shadow:9px 10px 0 #b18a50;transition:transform .2s,box-shadow .2s}
-.debate-post-card:hover{transform:translate(-3px,-3px);box-shadow:13px 14px 0 #b18a50}
-.debate-card-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:270px;overflow:hidden;background:linear-gradient(145deg,#241c1b,#672b2d);color:#d7b77f}
+.debate-listing-top{display:flex;justify-content:space-between;gap:12px;padding:0 0 12px;border-bottom:2px solid #241c1b;color:#702C3B;font:900 9px 'DM Sans',sans-serif;letter-spacing:2px}
+.debate-post-card{display:grid;grid-template-columns:minmax(180px,.72fr) minmax(0,1.5fr);margin:25px 0 0;color:inherit;text-decoration:none;background:#FFF8EC;border:2px solid #241c1b;box-shadow:9px 10px 0 #E9BD55;transition:transform .2s,box-shadow .2s}
+.debate-post-card:hover{transform:translate(-3px,-3px);box-shadow:13px 14px 0 #E9BD55}
+.debate-card-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:270px;overflow:hidden;background:linear-gradient(145deg,#241c1b,#702C3B);color:#E9BD55}
 .debate-card-art:before,.debate-card-art:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(215,183,127,.35);border-radius:50%}
 .debate-card-art:after{width:155px;height:155px}
 .card-seal{position:absolute;top:14px;left:18px;font:italic 40px Georgia,serif;opacity:.6}
@@ -40,9 +40,9 @@
 .debate-card-kicker{color:#8b673e;font:900 9px 'DM Sans',sans-serif;letter-spacing:1.8px}
 .debate-card-copy h2{margin:15px 0;color:#241c1b;font:clamp(28px,4.3vw,47px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-1px}
 .debate-card-copy p{max-width:560px;color:#51453D;font:16px/1.75 Georgia,serif}
-.debate-card-action{display:inline-flex;gap:20px;align-items:center;margin-top:15px;padding:11px 15px;background:#672b2d;color:#f2eadb;font:900 9px 'DM Sans',sans-serif;letter-spacing:1.5px}
-.debate-card-action b{font-size:16px;color:#d7b77f}
-.debate-listing-note{margin:22px 0 0;color:#672b2d;font:italic 17px 'Playfair Display',Georgia,serif;text-align:right}
+.debate-card-action{display:inline-flex;gap:20px;align-items:center;margin-top:15px;padding:11px 15px;background:#702C3B;color:#f2eadb;font:900 9px 'DM Sans',sans-serif;letter-spacing:1.5px}
+.debate-card-action b{font-size:16px;color:#E9BD55}
+.debate-listing-note{margin:22px 0 0;color:#702C3B;font:italic 17px 'Playfair Display',Georgia,serif;text-align:right}
 @media(max-width:650px){.debate-listing{margin:34px auto 42px}.debate-post-card{grid-template-columns:1fr}.debate-card-art{min-height:155px}.card-gavel{font-size:75px}.debate-card-copy{padding:24px 20px}.debate-card-copy h2{font-size:32px}.debate-card-copy p{font-size:14px}.debate-listing-note{text-align:left}}
 
 </style>
