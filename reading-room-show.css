@@ -7,8 +7,8 @@
 .reading-room-page {
     --rr-red: #702C3B;
     --rr-dark-red: #4B1F2D;
-    --rr-yellow: #e9bd55;
-    --rr-olive: #65704b;
+    --rr-yellow: #E9BD55;
+    --rr-olive: #65704B;
     --rr-paper: #f5efe3;
     --rr-white: #fffaf0;
     --rr-ink: #211d1a;
@@ -1029,7 +1029,7 @@
     font-size: clamp(1.7rem, 4vw, 2.8rem);
     line-height: 1.15;
     font-weight: 700;
-    color: #321c22;
+    color: #4B1F2D;
 }
 
 .clue,
@@ -1054,10 +1054,10 @@
 .choice-btn,
 .quiz-option {
     padding: 13px 20px;
-    border: 1px solid #513039;
+    border: 1px solid #4B1F2D;
     border-radius: 3px;
     background: transparent;
-    color: #513039;
+    color: #4B1F2D;
     font-family: 'DM Sans', sans-serif;
     font-size: 0.78rem;
     font-weight: 800;
@@ -1069,7 +1069,7 @@
 
 .choice-btn:hover,
 .quiz-option:hover:not(:disabled) {
-    background: #513039;
+    background: #4B1F2D;
     color: #fff8ed;
     transform: translateY(-3px) rotate(-1deg);
     box-shadow: 4px 4px 0 #c9a77b;
@@ -1086,7 +1086,7 @@
     padding: 20px;
     border: 1px dashed #702C3B;
     background: #f4eadb;
-    color: #321c22;
+    color: #4B1F2D;
     font-family: 'DM Sans', sans-serif;
     line-height: 1.7;
 }
@@ -1119,7 +1119,7 @@
     margin-top: 20px;
     padding: 14px 24px;
     border: none;
-    background: #513039;
+    background: #4B1F2D;
     color: #fff8ed;
     font-family: 'DM Sans', sans-serif;
     font-size: 0.78rem;
