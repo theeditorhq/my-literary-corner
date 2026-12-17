@@ -2,15 +2,15 @@
 /* VISUAL DETAILS REQUESTED: hearts, evidence-board threads, judge's gavel */
 .community-page {
   --cb-paper:#fff5ee; --cb-white:#fffaf7; --cb-ink:#49312f;
-  --cb-red:#b94f59; --cb-dark-red:#873943; --cb-yellow:#f1d5c9;
-  --cb-olive:#68745c;
+  --cb-red:#702C3B; --cb-dark-red:#702C3B; --cb-yellow:#f1d5c9;
+  --cb-olive:#65704B;
   background:#f5e8e0;
   background-image:radial-gradient(rgba(185,79,89,.10) .8px,transparent .8px);
   background-size:13px 13px;
 }
 .community-header {
-  background:linear-gradient(135deg,#7f424b,#a95760 60%,#b96c70);
-  border-color:#71353d;
+  background:linear-gradient(135deg,#702C3B,#702C3B 60%,#702C3B);
+  border-color:#702C3B;
 }
 .community-header::before { border-color:rgba(255,231,222,.55); }
 .community-masthead::after {
@@ -22,12 +22,12 @@
 .community-masthead h1 em,.community-welcome h2 em,
 .discussion-heading h2 em { color:#ffd9d1; }
 .community-welcome { background:#fff8f3; border-color:#dfbcb2; }
-.community-welcome::before { content:"A LITTLE LOVE NOTE TO OUR READERS ♡"; background:#f2d4cb; color:#783c43; border-color:#d7a8a0; }
-.community-label,.community-eyebrow { color:#a34b55; }
+.community-welcome::before { content:"A LITTLE LOVE NOTE TO OUR READERS ♡"; background:#f2d4cb; color:#783c43; border-color:#E9BD55; }
+.community-label,.community-eyebrow { color:#702C3B; }
 .community-masthead .community-eyebrow { color:#ffe1d9; }
 .community-welcome h2,.discussion-heading h2 { color:#713d43; }
 .community-welcome h2::after {
-  content:"♡"; display:inline-block; margin-left:12px; color:#c65d68;
+  content:"♡"; display:inline-block; margin-left:12px; color:#702C3B;
   font:30px Georgia,serif; transform:rotate(12deg);
 }
 .prompt-card {
@@ -36,20 +36,20 @@
 }
 .prompt-card::before {
   content:"♥"; top:9px; left:auto; right:15px; width:auto; height:auto;
-  background:none; color:#c65d68; font:18px Georgia,serif; box-shadow:none;
+  background:none; color:#702C3B; font:18px Georgia,serif; box-shadow:none;
 }
 .prompt-card:nth-child(2) { background:#f8e4dc; }
 .prompt-card:nth-child(3) { background:#f3e9df; color:#49312f; }
 .prompt-card:nth-child(3) h3 { color:#713d43; }
-.prompt-card span { color:#a34b55; }
+.prompt-card span { color:#702C3B; }
 .prompt-card h3 { color:#713d43; }
 .community-comments { background:#fff8f3; border-color:#dfbcb2; border-radius:16px; }
 .comments-heading { color:#713d43; border-color:#e5c9c0; }
-.community-closing { background:#85434c; border-color:#71353d; border-radius:18px; box-shadow:8px 9px 0 #e5c4b9; }
+.community-closing { background:#702C3B; border-color:#702C3B; border-radius:18px; box-shadow:8px 9px 0 #e5c4b9; }
 .community-closing::before { content:"A SOCIETY OF STORY LOVERS ♡"; border-color:#f2c9c0; color:#ffe1d9; }
 .community-closing h2 em { color:#ffd9d1; }
 .community-closing a { border-color:#ffd9d1; }
-.community-footer { border-color:#a65c63; }
+.community-footer { border-color:#702C3B; }
 @keyframes heartFloat { 0%,100%{transform:translateY(0) rotate(9deg)} 50%{transform:translateY(-8px) rotate(5deg)} }
 
 .character-studies-page .department-hero {
@@ -60,7 +60,7 @@
 .character-studies-page .evidence-board {
   position:absolute; z-index:2; top:75px; right:4%; width:min(36%,390px);
   min-width:250px; height:360px; padding:18px;
-  background:linear-gradient(135deg,#a97850,#80583f);
+  background:linear-gradient(135deg,#E9BD55,#80583f);
   border:9px solid #553b2e; box-shadow:inset 0 0 0 2px rgba(255,226,190,.25),0 9px 22px rgba(0,0,0,.35);
   transform:rotate(1deg);
 }
