@@ -1,5 +1,5 @@
 /* Editorial department landing pages */
-.department-page { --red:#a52d32; --ink:#211d1a; --paper:#fffaf0; --olive:#65704b; --yellow:#e9bd55; }
+.department-page { --red:#702C3B; --ink:#211d1a; --paper:#fffaf0; --olive:#65704B; --yellow:#E9BD55; }
 .department-page .container { width:min(1240px,94%); max-width:1240px; margin:auto; padding:0 0 50px; }
 .department-page .mag-header { border-bottom:2px solid var(--ink); }
 .department-page .topline { display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid #b7aa98; font-size:9px; font-weight:800; letter-spacing:1.5px; }
