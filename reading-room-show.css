@@ -5,8 +5,8 @@
 ========================================== */
 
 .reading-room-page {
-    --rr-red: #a52d32;
-    --rr-dark-red: #642629;
+    --rr-red: #702C3B;
+    --rr-dark-red: #4B1F2D;
     --rr-yellow: #e9bd55;
     --rr-olive: #65704b;
     --rr-paper: #f5efe3;
@@ -1005,7 +1005,7 @@
     height: 100%;
     width: 0;
     border-radius: inherit;
-    background: #a33b50;
+    background: #702C3B;
     transition: width 0.4s ease;
 }
 
@@ -1013,7 +1013,7 @@
     display: inline-block;
     margin: 12px 0;
     padding: 7px 12px;
-    background: #a33b50;
+    background: #702C3B;
     color: #fff8ed;
     font-family: 'DM Sans', sans-serif;
     font-size: 0.68rem;
@@ -1036,7 +1036,7 @@
 .mystery-hint {
     margin: 16px 0;
     padding: 18px 20px;
-    border-left: 4px solid #a33b50;
+    border-left: 4px solid #702C3B;
     background: #f0e6d6;
     color: #51413b;
     font-family: 'DM Sans', sans-serif;
@@ -1084,7 +1084,7 @@
 .game-result {
     margin-top: 22px;
     padding: 20px;
-    border: 1px dashed #a33b50;
+    border: 1px dashed #702C3B;
     background: #f4eadb;
     color: #321c22;
     font-family: 'DM Sans', sans-serif;
@@ -1111,7 +1111,7 @@
     font-family: 'Playfair Display', serif;
     font-size: clamp(2.5rem, 7vw, 5rem);
     font-weight: 800;
-    color: #a33b50;
+    color: #702C3B;
     line-height: 1;
 }
 
@@ -1131,7 +1131,7 @@
 }
 
 .replay-button:hover {
-    background: #a33b50;
+    background: #702C3B;
     transform: translateY(-3px);
     box-shadow: 5px 5px 0 #c9a77b;
 }
