@@ -1,7 +1,7 @@
 /* SECTION WORLDS — one magazine identity, three distinct editorial spaces */
 :root { --mlc-ink:#211d1a; --mlc-paper:#fffaf0; }
 .reading-room-page {
-  --rr-forest:#263d32; --rr-deep:#172820; --rr-brass:#b58a4c; --rr-paper:#f3ead8;
+  --rr-forest:#65704B; --rr-deep:#4B5638; --rr-brass:#E9BD55; --rr-paper:#f3ead8;
   background-color:#e8dfcf;
   background-image:linear-gradient(rgba(38,61,50,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(38,61,50,.035) 1px,transparent 1px);
   background-size:28px 28px;
@@ -19,62 +19,62 @@
 .reading-room-page .rr-header-note p { color:#e7ddca; }
 .reading-room-page .room-nav { border-color:rgba(213,180,119,.45); }
 .reading-room-page .room-nav a { color:#f3ead8; }
-.reading-room-page .room-nav a:hover { background:#d5b477; color:#172820; transform:translateY(-2px); }
+.reading-room-page .room-nav a:hover { background:#d5b477; color:#4B5638; transform:translateY(-2px); }
 .reading-room-page .rr-opening { margin:30px 0 0; padding:clamp(28px,5vw,58px); background:#f4eddf; border:1px solid #c9b99e; box-shadow:0 10px 26px rgba(46,39,28,.08); }
-.reading-room-page .rr-opening-copy h2 { color:#263d32; }
-.reading-room-page .rr-opening-copy h2 em { color:#9a7440; }
+.reading-room-page .rr-opening-copy h2 { color:#65704B; }
+.reading-room-page .rr-opening-copy h2 em { color:#E9BD55; }
 .reading-room-page .rr-opening-art { background:#d9c9aa; border:1px solid #9b8869; }
 .reading-room-page .rr-art-block { box-shadow:8px 10px 0 rgba(38,61,50,.18); }
-.reading-room-page .rr-art-red { background:#263d32; color:#f4eddf; }
-.reading-room-page .rr-art-yellow { background:#e6d6b8; color:#263d32; }
-.reading-room-page .rr-art-circle { background:#b58a4c; color:#172820; animation:librarySeal 12s linear infinite; }
-.reading-room-page .rr-marquee { background:#263d32; color:#f4eddf; }
+.reading-room-page .rr-art-red { background:#65704B; color:#f4eddf; }
+.reading-room-page .rr-art-yellow { background:#e6d6b8; color:#65704B; }
+.reading-room-page .rr-art-circle { background:#E9BD55; color:#4B5638; animation:librarySeal 12s linear infinite; }
+.reading-room-page .rr-marquee { background:#65704B; color:#f4eddf; }
 .reading-room-page .rr-games-section { padding-top:68px; }
-.reading-room-page .rr-section-heading h2, .reading-room-page .rr-zone-heading h2 { color:#263d32; }
+.reading-room-page .rr-section-heading h2, .reading-room-page .rr-zone-heading h2 { color:#65704B; }
 .reading-room-page .game-card { background:#f4eddf; border:1px solid #bcae95; box-shadow:5px 6px 0 #b9a783; border-radius:2px; }
 .reading-room-page .game-card:nth-child(odd), .reading-room-page .game-card:nth-child(even) { transform:none; }
 .reading-room-page .game-card:hover { background:#e5d7bd; transform:translateY(-6px); box-shadow:7px 10px 0 #b9a783; }
-.reading-room-page .featured-game { background:#263d32; color:#f4eddf; box-shadow:5px 6px 0 #b58a4c; }
-.reading-room-page .featured-game:hover { background:#344f40; color:#fffaf0; }
-.reading-room-page .game-symbol, .reading-room-page .game-action { color:#98713d; }
+.reading-room-page .featured-game { background:#65704B; color:#f4eddf; box-shadow:5px 6px 0 #E9BD55; }
+.reading-room-page .featured-game:hover { background:#65704B; color:#fffaf0; }
+.reading-room-page .game-symbol, .reading-room-page .game-action { color:#E9BD55; }
 .reading-room-page .featured-game .game-symbol, .reading-room-page .featured-game .game-action { color:#dfc18a; }
 .reading-room-page .rr-game-panel { padding:clamp(24px,4vw,42px); background:#f4eddf; border:1px solid #c7b99f; box-shadow:0 9px 22px rgba(38,61,50,.08); }
-.reading-room-page .rr-game-panel h2 { color:#263d32; }
+.reading-room-page .rr-game-panel h2 { color:#65704B; }
 .reading-room-page .paper-panel, .reading-room-page .mystery-card { border-color:#8c795a; box-shadow:7px 8px 0 rgba(38,61,50,.17); }
 .reading-room-page .paper-panel::before { background:#d8c49d; }
-.reading-room-page .case-label { background:#263d32; }
-.reading-room-page .question { color:#263d32; }
-.reading-room-page button { background:#263d32; border-color:#172820; box-shadow:3px 3px 0 #172820; }
-.reading-room-page button:hover { background:#b58a4c; color:#172820; }
-.reading-room-page .community-section { background:#e5d7bd; border-color:#263d32; border-left-color:#b58a4c; box-shadow:7px 7px 0 #263d32; transform:none; }
-.reading-room-page .room-footer { border-color:#263d32; }
+.reading-room-page .case-label { background:#65704B; }
+.reading-room-page .question { color:#65704B; }
+.reading-room-page button { background:#65704B; border-color:#4B5638; box-shadow:3px 3px 0 #4B5638; }
+.reading-room-page button:hover { background:#E9BD55; color:#4B5638; }
+.reading-room-page .community-section { background:#e5d7bd; border-color:#65704B; border-left-color:#E9BD55; box-shadow:7px 7px 0 #65704B; transform:none; }
+.reading-room-page .room-footer { border-color:#65704B; }
 @keyframes librarySeal { to { transform:rotate(360deg); } }
 
 /* CHARACTER STUDIES — the literary investigation room */
-.character-studies-page { --cs-red:#8f302d; --cs-ink:#242321; --cs-paper:#eee8dc; --cs-muted:#b9ad9b; background:#d8d1c6; background-image:radial-gradient(#b9b0a4 .7px,transparent .7px); background-size:12px 12px; }
+.character-studies-page { --cs-red:#702C3B; --cs-ink:#242321; --cs-paper:#eee8dc; --cs-muted:#b9ad9b; background:#d8d1c6; background-image:radial-gradient(#b9b0a4 .7px,transparent .7px); background-size:12px 12px; }
 .character-studies-page .container { max-width:1240px; }
 .character-studies-page .department-hero { min-height:430px; margin-top:34px; padding:clamp(32px,6vw,70px); color:#eee8dc; background:#292a29; border:1px solid #171817; box-shadow:10px 12px 0 rgba(36,35,33,.18); }
-.character-studies-page .department-hero::before { content:"ARCHIVE / PERSONS OF INTEREST"; position:absolute; top:24px; right:28px; padding:8px 12px; border:1px solid #a94a43; color:#d99a8d; font:800 9px 'DM Sans',sans-serif; letter-spacing:2px; transform:rotate(3deg); }
+.character-studies-page .department-hero::before { content:"ARCHIVE / PERSONS OF INTEREST"; position:absolute; top:24px; right:28px; padding:8px 12px; border:1px solid #702C3B; color:#d99a8d; font:800 9px 'DM Sans',sans-serif; letter-spacing:2px; transform:rotate(3deg); }
 .character-studies-page .department-hero::after { content:""; right:5%; top:20%; width:220px; height:220px; border:1px solid rgba(210,190,160,.4); border-radius:50%; background:radial-gradient(circle at center,transparent 0 35%,rgba(210,190,160,.12) 36% 37%,transparent 38%); }
 .character-studies-page .department-kicker { color:#d99a8d; }
 .character-studies-page .department-hero h1 { color:#f2eee6; }
 .character-studies-page .department-hero h1 em { color:#c77b70; }
 .character-studies-page .department-hero p { color:#d6d0c6; }
-.character-studies-page .department-hero .investigation-stamp { position:absolute; right:9%; bottom:16%; z-index:2; width:118px; height:118px; display:grid; place-content:center; border:2px solid #b85c50; border-radius:50%; color:#d98b7f; font:900 10px/1.5 'DM Sans',sans-serif; letter-spacing:2px; text-align:center; transform:rotate(-13deg); animation:stampPulse 4s ease-in-out infinite; }
+.character-studies-page .department-hero .investigation-stamp { position:absolute; right:9%; bottom:16%; z-index:2; width:118px; height:118px; display:grid; place-content:center; border:2px solid #702C3B; border-radius:50%; color:#d98b7f; font:900 10px/1.5 'DM Sans',sans-serif; letter-spacing:2px; text-align:center; transform:rotate(-13deg); animation:stampPulse 4s ease-in-out infinite; }
 .character-studies-page .department-content { grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr); gap:36px; }
 .character-studies-page .department-content h2 { color:#292a29; }
-.character-studies-page .department-content h2::after { color:#a4473e; }
+.character-studies-page .department-content h2::after { color:#702C3B; }
 .character-studies-page .empty-note { position:relative; overflow:hidden; padding:30px; background:#eee8dc; border:1px solid #aaa092; border-radius:0; box-shadow:7px 7px 0 #aaa092; }
-.character-studies-page .empty-note::before { content:"EVIDENCE LOG 001   /   UNOPENED"; display:block; margin-bottom:22px; padding-bottom:10px; border-bottom:1px dashed #9d9183; color:#8f302d; font:900 9px 'DM Sans',sans-serif; letter-spacing:2px; }
+.character-studies-page .empty-note::before { content:"EVIDENCE LOG 001   /   UNOPENED"; display:block; margin-bottom:22px; padding-bottom:10px; border-bottom:1px dashed #9d9183; color:#702C3B; font:900 9px 'DM Sans',sans-serif; letter-spacing:2px; }
 .character-studies-page .empty-note::after { content:""; position:absolute; top:45px; right:35px; width:65px; height:65px; border:1px solid rgba(143,48,45,.45); border-radius:50%; box-shadow:0 0 0 8px rgba(143,48,45,.06),0 0 0 16px rgba(143,48,45,.04); }
-.character-studies-page .empty-note .hand-note { color:#8f302d; font-size:25px; }
-.character-studies-page .department-aside { position:relative; padding:25px; color:#eee8dc; background:#343533; border:1px solid #171817; border-radius:0; transform:rotate(1deg); box-shadow:6px 7px 0 #8f302d; }
-.character-studies-page .department-aside::before { content:"CASE FILE"; display:block; margin-bottom:18px; padding:7px 9px; border:1px solid #b85c50; color:#d99a8d; font-size:9px; font-weight:900; letter-spacing:2px; }
+.character-studies-page .empty-note .hand-note { color:#702C3B; font-size:25px; }
+.character-studies-page .department-aside { position:relative; padding:25px; color:#eee8dc; background:#343533; border:1px solid #171817; border-radius:0; transform:rotate(1deg); box-shadow:6px 7px 0 #702C3B; }
+.character-studies-page .department-aside::before { content:"CASE FILE"; display:block; margin-bottom:18px; padding:7px 9px; border:1px solid #702C3B; color:#d99a8d; font-size:9px; font-weight:900; letter-spacing:2px; }
 .character-studies-page .department-aside span { color:#d99a8d; }
 .character-studies-page .department-aside p { color:#eee8dc; }
-.character-studies-page .department-back { color:#8f302d; }
+.character-studies-page .department-back { color:#702C3B; }
 .character-studies-page .department-footer { border-color:#292a29; }
-.character-studies-page .department-footer a { color:#8f302d; }
+.character-studies-page .department-footer a { color:#702C3B; }
 @keyframes stampPulse { 0%,100% { transform:rotate(-13deg) scale(1); } 50% { transform:rotate(-9deg) scale(1.04); } }
 
 /* LITERARY DEBATES — the editorial courtroom */
@@ -96,23 +96,23 @@
  .literary-debates-page .court-gavel { top:auto; right:auto; bottom:24px; left:50%; width:min(76%,330px); transform:translateX(-50%) rotate(1deg); }
 }
 
-.literary-debates-page { --court-wine:#672b2d; --court-dark:#241c1b; --court-brass:#b18a50; --court-paper:#f2eadb; background:#e7dfd2; background-image:linear-gradient(rgba(103,43,45,.035) 1px,transparent 1px); background-size:100% 22px; }
+.literary-debates-page { --court-wine:#672b2d; --court-dark:#241c1b; --court-brass:#E9BD55; --court-paper:#f2eadb; background:#e7dfd2; background-image:linear-gradient(rgba(103,43,45,.035) 1px,transparent 1px); background-size:100% 22px; }
 .literary-debates-page .container { max-width:1240px; }
 .literary-debates-page .department-hero { position:relative; min-height:430px; margin-top:34px; padding:clamp(32px,6vw,70px); color:var(--court-paper); background:linear-gradient(110deg,#241c1b 0%,#3a2422 62%,#672b2d 100%); border:1px solid #1b1514; box-shadow:10px 12px 0 rgba(36,28,27,.18); }
-.literary-debates-page .department-hero::before { content:"IN THE MATTER OF LITERATURE"; position:absolute; top:24px; right:28px; padding:8px 12px; border:1px solid #b18a50; color:#d7b77f; font:800 9px 'DM Sans',sans-serif; letter-spacing:2px; }
+.literary-debates-page .department-hero::before { content:"IN THE MATTER OF LITERATURE"; position:absolute; top:24px; right:28px; padding:8px 12px; border:1px solid #E9BD55; color:#E9BD55; font:800 9px 'DM Sans',sans-serif; letter-spacing:2px; }
 .literary-debates-page .department-hero::after { content:"§"; position:absolute; right:8%; top:17%; color:rgba(215,183,127,.18); font:clamp(190px,28vw,330px)/1 Georgia,serif; transform:rotate(-8deg); }
-.literary-debates-page .department-kicker { color:#d7b77f; }
+.literary-debates-page .department-kicker { color:#E9BD55; }
 .literary-debates-page .department-hero h1 { color:#f2eadb; }
-.literary-debates-page .department-hero h1 em { color:#d7b77f; }
+.literary-debates-page .department-hero h1 em { color:#E9BD55; }
 .literary-debates-page .department-hero p { color:#e1d6c5; }
 .literary-debates-page .department-content { grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr); gap:36px; }
 .literary-debates-page .department-content h2 { color:#352725; }
 .literary-debates-page .empty-note { padding:30px; background:#f2eadb; border:1px solid #bba98e; border-radius:0; box-shadow:7px 7px 0 #c9b99f; }
 .literary-debates-page .empty-note::before { content:"DOCKET NO. 001     •     OPENING SESSION"; display:block; margin-bottom:22px; padding-bottom:10px; border-bottom:3px double #9c815b; color:#672b2d; font:900 9px 'DM Sans',sans-serif; letter-spacing:2px; }
 .literary-debates-page .empty-note .hand-note { color:#672b2d; font-size:25px; }
-.literary-debates-page .department-aside { position:relative; padding:26px; color:#f2eadb; background:#672b2d; border:1px solid #241c1b; border-radius:0; transform:none; box-shadow:7px 7px 0 #b18a50; }
-.literary-debates-page .department-aside::before { content:"THE COURT IS IN SESSION"; display:block; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid rgba(215,183,127,.55); color:#d7b77f; font-size:9px; font-weight:900; letter-spacing:2px; }
-.literary-debates-page .department-aside span { color:#d7b77f; }
+.literary-debates-page .department-aside { position:relative; padding:26px; color:#f2eadb; background:#672b2d; border:1px solid #241c1b; border-radius:0; transform:none; box-shadow:7px 7px 0 #E9BD55; }
+.literary-debates-page .department-aside::before { content:"THE COURT IS IN SESSION"; display:block; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid rgba(215,183,127,.55); color:#E9BD55; font-size:9px; font-weight:900; letter-spacing:2px; }
+.literary-debates-page .department-aside span { color:#E9BD55; }
 .literary-debates-page .department-aside p { color:#f2eadb; }
 .literary-debates-page .department-back, .literary-debates-page .department-footer a { color:#672b2d; }
 .literary-debates-page .department-footer { border-color:#352725; }
@@ -140,23 +140,23 @@
   color: #e2c58f;
 }
 .reading-room-page .case-label {
-  background: #263d32;
+  background: #65704B;
   color: #f4eddf;
 }
 .reading-room-page .rr-game-zone .choice-btn,
 .reading-room-page .rr-game-zone .quiz-option,
 .reading-room-page .rr-game-zone #blind-yes,
 .reading-room-page .rr-game-zone #blind-no {
-  background: #263d32;
+  background: #65704B;
   color: #f4eddf;
-  border-color: #172820;
+  border-color: #4B5638;
 }
 .reading-room-page .rr-game-zone .choice-btn:hover,
 .reading-room-page .rr-game-zone .quiz-option:hover,
 .reading-room-page .rr-game-zone #blind-yes:hover,
 .reading-room-page .rr-game-zone #blind-no:hover {
-  background: #b58a4c;
-  color: #172820;
+  background: #E9BD55;
+  color: #4B5638;
 }
 
 
