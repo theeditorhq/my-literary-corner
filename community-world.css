@@ -1,6 +1,6 @@
 /* COMMUNITY BOARD — the literary society noticeboard */
 .community-page {
-  --cb-red:#702C3B; --cb-dark-red:#4B1F2D; --cb-yellow:#d6b879;
+  --cb-red:#702C3B; --cb-dark-red:#4B1F2D; --cb-yellow:#E9BD55;
   --cb-olive:#65704B; --cb-paper:#f1e8d8; --cb-white:#fffaf0; --cb-ink:#28241f;
   background:#ded3c1;
   background-image:radial-gradient(rgba(78,62,43,.12) .7px,transparent .7px);
@@ -20,7 +20,7 @@
 .community-topline a,.community-nav a { color:#f4ecdc; }
 .community-topline a:hover,.community-nav a:hover { color:#e0bd7d; }
 .community-masthead { max-width:900px; padding:clamp(48px,8vw,90px) 3% 55px; }
-.community-eyebrow,.community-label { color:#9a493e; }
+.community-eyebrow,.community-label { color:#702C3B; }
 .community-masthead .community-eyebrow { color:#dfc18b; }
 .community-masthead h1 { color:#f4ecdc; }
 .community-masthead h1 em { color:#dfc18b; }
@@ -29,7 +29,7 @@
 .community-welcome { position:relative; margin:36px 0 0; padding:65px 5%; background:#f4ecdc; border:1px solid #c5b69d; box-shadow:7px 8px 0 rgba(75,61,43,.13); }
 .community-welcome::before {
   content:"A NOTE FROM THE EDITORS"; position:absolute; top:-12px; left:28px;
-  padding:6px 12px; background:#d6b879; color:#28241f;
+  padding:6px 12px; background:#E9BD55; color:#28241f;
   border:1px solid #8c795b; font-size:9px; font-weight:900; letter-spacing:1.6px; transform:rotate(-2deg);
 }
 .community-welcome h2 { color:#65704B; }
@@ -67,7 +67,7 @@
 }
 .community-closing::before {
   content:"THE LITERARY SOCIETY"; display:block; width:max-content; max-width:90%;
-  margin:0 auto 18px; padding:7px 13px; border:1px solid #d6b879;
+  margin:0 auto 18px; padding:7px 13px; border:1px solid #E9BD55;
   color:#dfc18b; font-size:9px; font-weight:900; letter-spacing:2px;
 }
 .community-closing h2 em { color:#dfc18b; }
