@@ -81,3 +81,38 @@
   }
   .reading-room-page .rr-theatre-icon { margin-left: 4px; }
 }
+
+/* A little travel sketch beside The Detour masthead */
+.reading-room-page .rr-title-wrap { position: relative; }
+.reading-room-page .rr-travel-doodle {
+  position: absolute;
+  z-index: 2;
+  top: 17%;
+  right: 1%;
+  display: block;
+  width: clamp(76px, 10vw, 132px);
+  height: auto;
+  transform: rotate(7deg);
+  pointer-events: none;
+}
+.reading-room-page .rr-travel-doodle svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(2px 3px 0 rgba(112,44,59,.08));
+}
+@media (max-width: 760px) {
+  .reading-room-page .rr-travel-doodle {
+    top: 7%;
+    right: 0;
+    width: clamp(64px, 17vw, 88px);
+  }
+}
+@media (max-width: 390px) {
+  .reading-room-page .rr-travel-doodle {
+    top: 4%;
+    right: -3px;
+    width: 62px;
+  }
+}
