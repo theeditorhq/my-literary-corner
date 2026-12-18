@@ -1657,3 +1657,95 @@
 .home-page .latest-grid > a.latest-card:hover {
   transform:translateY(-5px) rotate(0deg);
 }
+
+
+/* MOBILE EDITORIAL AUDIT — keep headings, labels and cards inside their layouts */
+@media (max-width: 760px) {
+  .home-page .topline {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .home-page .masthead {
+    min-height: 0;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .home-page .masthead-name {
+    font-size: clamp(48px, 13vw, 76px);
+    letter-spacing: -3px;
+    line-height: .88;
+  }
+  .home-page .masthead-side {
+    max-width: 46%;
+  }
+  .home-page .masthead-side p {
+    font-size: 13px;
+  }
+  .home-page .hero-kicker,
+  .home-page .hero-bottomline,
+  .home-page .section-heading,
+  .home-page .latest-heading {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: 10px;
+  }
+  .home-page .hero-copy h1 {
+    font-size: clamp(58px, 15vw, 100px);
+    line-height: .9;
+    letter-spacing: -3px;
+  }
+  .home-page .hero-description { font-size: 16px; }
+  .home-page .section-heading h2,
+  .home-page .latest-heading h2 {
+    font-size: clamp(34px, 9vw, 54px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+  }
+  .home-page .section-heading .scribble {
+    max-width: 100%;
+    font-size: 18px;
+  }
+  .home-page .feature-copy h3 {
+    font-size: clamp(23px, 7vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -.5px;
+  }
+  .home-page .department-title,
+  .home-page .latest-card h3 {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    line-height: 1.2;
+  }
+  .home-page .department-description,
+  .home-page .latest-card p {
+    line-height: 1.65;
+  }
+  .home-page .latest-card > span {
+    display: block;
+    max-width: 100%;
+    line-height: 1.5;
+    letter-spacing: .7px;
+  }
+  .home-page .reading-room-promo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .home-page .promo-copy h2 {
+    font-size: clamp(38px, 10vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -1px;
+  }
+}
+@media (max-width: 390px) {
+  .home-page .masthead { flex-direction: column; }
+  .home-page .masthead-side {
+    align-self: flex-end;
+    max-width: 78%;
+  }
+  .home-page .hero-art { min-height: 310px; }
+  .home-page .art-paper-one { width: 72%; }
+  .home-page .art-paper-two { width: 43%; }
+  .home-page .art-caption { max-width: 75%; line-height: 1.4; }
+}
