@@ -243,32 +243,3 @@
 }
 
 
-
-/* CHARACTER STUDIES — separate the review stamp from the evidence board on phones */
-@media (max-width:760px) {
-  .character-studies-page .department-hero {
-    min-height:0;
-    padding:30px 22px 405px;
-  }
-  .character-studies-page .department-hero .investigation-stamp {
-    position:relative;
-    inset:auto;
-    display:grid;
-    place-content:center;
-    width:76px;
-    height:76px;
-    margin:22px 4px 0 auto;
-    font-size:7px;
-    line-height:1.45;
-    z-index:3;
-    animation:none;
-  }
-  .character-studies-page .evidence-board {
-    bottom:24px;
-    height:330px;
-  }
-}
-@media (max-width:390px) {
-  .character-studies-page .department-hero { padding-left:18px; padding-right:18px; padding-bottom:385px; }
-  .character-studies-page .evidence-board { width:90%; height:315px; }
-}
