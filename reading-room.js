@@ -398,12 +398,12 @@ const GAME_DATA = {
       ]
     },
     {
-      prompt: "Which setting appeals to you most?",
+      prompt: "Which kind of story-world would you most like to enter?",
       options: [
-        { label: "Present-day life, with all its complications.", tags: ["contemporary", "character", "social"] },
-        { label: "Another period in history.", tags: ["historical", "emotional", "social"] },
-        { label: "An imagined world I can disappear into.", tags: ["fantasy", "adventure"] },
-        { label: "Any setting, as long as the people are unforgettable.", tags: ["character", "emotional"] }
+        { label: "A recognisable modern world with complicated lives and relationships.", tags: ["contemporary", "character", "social"] },
+        { label: "A family story stretching across generations and history.", tags: ["historical", "emotional", "social", "reflective"] },
+        { label: "A modern world where ancient mythology and the extraordinary are real.", tags: ["fantasy", "adventure", "fast"] },
+        { label: "Any setting, as long as the characters stay with me.", tags: ["character", "emotional"] }
       ]
     },
     {
@@ -2175,11 +2175,11 @@ const TBR_RECOMMENDATIONS = [
     note: "An ambitious, multi-generational novel about family, memory and the legacy of slavery; contains difficult historical and mature themes."
   },
   {
-    title: "The Lightning Thief",
+    title: "Percy Jackson",
     author: "Rick Riordan",
-    description: "Percy Jackson discovers that the Greek gods are real, that his life is connected to them, and that he has been drawn into a dangerous quest.",
+    description: "Percy Jackson discovers that the world of Greek mythology is real and finds himself at the centre of a series of quests involving gods, monsters, friendship and identity.",
     tags: ["fantasy", "adventure", "fast", "character"],
-    note: "The lively first Percy Jackson adventure, full of mythology, humour, friendship and momentum."
+    note: "A witty, fast-moving fantasy series that brings classical mythology into the modern world. The first book is The Lightning Thief."
   },
   {
     title: "It Ends with Us",
