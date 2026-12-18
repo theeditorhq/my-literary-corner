@@ -159,3 +159,87 @@
     font-size: 13px;
   }
 }
+
+
+/* TBR TEST — personalised recommendation results */
+.reading-room-page .tbr-answer-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+.reading-room-page .tbr-answer-options .quiz-option {
+  min-height: 64px;
+  text-align: left;
+  line-height: 1.5;
+  padding: 14px 16px;
+}
+.reading-room-page .tbr-profile-summary {
+  font-family: Georgia, serif;
+  font-size: 19px !important;
+  line-height: 1.6 !important;
+  margin: 10px 0 24px !important;
+}
+.reading-room-page .tbr-results-intro {
+  font-size: 10px !important;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: var(--burgundy, #6d2638);
+  margin: 22px 0 12px !important;
+}
+.reading-room-page .tbr-recommendation-list {
+  display: grid;
+  gap: 13px;
+  margin: 14px 0 20px;
+}
+.reading-room-page .tbr-recommendation-card {
+  position: relative;
+  padding: 20px 22px;
+  border: 1px solid rgba(91, 76, 47, .28);
+  background: rgba(255,255,255,.48);
+}
+.reading-room-page .tbr-rec-number {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--burgundy, #6d2638);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.reading-room-page .tbr-recommendation-card h4 {
+  margin: 0 0 4px;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  color: var(--olive, #555b37);
+}
+.reading-room-page .tbr-recommendation-card .tbr-rec-author {
+  font-size: 9px !important;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  margin: 0 0 12px !important;
+}
+.reading-room-page .tbr-recommendation-card p {
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  margin: 8px 0 !important;
+}
+.reading-room-page .tbr-recommendation-card .tbr-rec-reason {
+  border-left: 2px solid var(--burgundy, #6d2638);
+  padding-left: 10px;
+  font-size: 11px !important;
+}
+.reading-room-page .tbr-recommendation-card .tbr-rec-note {
+  opacity: .8;
+  font-size: 11px !important;
+}
+.reading-room-page .tbr-editor-note {
+  font-size: 11px !important;
+  opacity: .75;
+  line-height: 1.6 !important;
+}
+@media (max-width: 600px) {
+  .reading-room-page .tbr-answer-options { grid-template-columns: 1fr; gap: 9px; }
+  .reading-room-page .tbr-answer-options .quiz-option { min-height: 48px; }
+  .reading-room-page .tbr-recommendation-card { padding: 17px 15px; }
+  .reading-room-page .tbr-recommendation-card h4 { font-size: 21px; }
+}
