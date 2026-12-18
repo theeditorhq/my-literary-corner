@@ -2090,6 +2090,49 @@ const TBR_RECOMMENDATIONS = [
     tags: ["fantasy", "adventure", "character", "fast"],
     note: "A science-fantasy adventure about courage, family and individuality."
   }
+  ,
+  {
+    title: "When You Reach Me",
+    author: "Rebecca Stead",
+    description: "Miranda's ordinary New York life begins to shift when she receives mysterious notes that seem to know things before they happen.",
+    tags: ["mystery", "contemporary", "reflective", "character"],
+    note: "A compact, clever mystery about friendship, time and the details that connect a life."
+  },
+  {
+    title: "The Mysterious Benedict Society",
+    author: "Trenton Lee Stewart",
+    description: "Four gifted children answer an unusual advertisement and are sent undercover to investigate a strange school.",
+    tags: ["mystery", "fast", "adventure", "character"],
+    note: "A playful puzzle-filled adventure with teamwork, eccentric characters and plenty to solve."
+  },
+  {
+    title: "The Parker Inheritance",
+    author: "Varian Johnson",
+    description: "A girl discovers a puzzling letter in her grandmother's house and follows clues into a buried piece of her town's history.",
+    tags: ["mystery", "historical", "social", "character", "reflective"],
+    note: "A layered mystery connecting family, friendship and the history of racial injustice."
+  },
+  {
+    title: "The Last Cuentista",
+    author: "Donna Barba Higuera",
+    description: "After Earth is lost, Petra wakes on a new planet with the memories of old stories that may be the key to her people's future.",
+    tags: ["fantasy", "adventure", "social", "fast", "emotional"],
+    note: "An imaginative science-fiction adventure about memory, storytelling and protecting culture."
+  },
+  {
+    title: "The First Rule of Punk",
+    author: "Celia C. Pérez",
+    description: "Malú starts a band and finds her own voice while adjusting to a new school and expectations about who she should be.",
+    tags: ["contemporary", "character", "social", "emotional"],
+    note: "A lively coming-of-age story about identity, creativity, friendship and belonging."
+  },
+  {
+    title: "The Wild Robot",
+    author: "Peter Brown",
+    description: "A robot named Roz finds herself alone in the wilderness and gradually learns how to live among the island's animals.",
+    tags: ["adventure", "emotional", "character", "fantasy"],
+    note: "A warm, accessible adventure about nature, adaptation, kindness and unexpected family."
+  }
 ];
 
 const TBR_TAG_LABELS = {
@@ -2108,7 +2151,9 @@ const TBR_TAG_LABELS = {
 function getTBRMatches() {
   const preferences = gameStates.tbr.preferences;
   const ranked = TBR_RECOMMENDATIONS.map(book => {
-    const matchedTags = book.tags.filter(tag => preferences[tag]);
+    const matchedTags = book.tags
+      .filter(tag => preferences[tag])
+      .sort((a, b) => preferences[b] - preferences[a]);
     const score = matchedTags.reduce((total, tag) => total + preferences[tag], 0);
     return { ...book, score, matchedTags };
   }).filter(book => book.score > 0);
@@ -2119,47 +2164,103 @@ function getTBRMatches() {
 }
 
 function renderTBRFinal(panel) {
-  const preferences = gameStates.tbr.preferences;
-  const leadingTags = Object.entries(preferences)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3)
-    .map(([tag]) => TBR_TAG_LABELS[tag]);
+  const state = gameStates.tbr;
+  const preferences = state.preferences;
+  const rankedTags = Object.entries(preferences)
+    .sort((a, b) => b[1] - a[1]);
+  const leadingTags = rankedTags.slice(0, 3).map(([tag]) => tag);
+  const labels = leadingTags.map(tag => TBR_TAG_LABELS[tag]);
+  const topTag = leadingTags[0];
+  const secondTag = leadingTags[1];
+
+  const profileNames = {
+    character: "THE CHARACTER COLLECTOR",
+    emotional: "THE FEELING SEEKER",
+    mystery: "THE CLUE CHASER",
+    fast: "THE PAGE-TURNER",
+    historical: "THE TIME TRAVELLER",
+    social: "THE BIG-PICTURE READER",
+    fantasy: "THE WORLD EXPLORER",
+    adventure: "THE ADVENTURE SEEKER",
+    contemporary: "THE EVERYDAY OBSERVER",
+    reflective: "THE THOUGHTFUL READER"
+  };
+
+  const profileDetails = {
+    character: "You want people who feel complicated, convincing and impossible to forget.",
+    emotional: "You want a story that makes you care. Strong feelings and meaningful relationships matter.",
+    mystery: "You enjoy questions, hidden connections and the satisfaction of a reveal that clicks.",
+    fast: "You like momentum: chapters that pull you forward and make stopping difficult.",
+    historical: "You are drawn to stories that open a window onto another period and the people who lived through it.",
+    social: "You like fiction with something to say about people, communities and the world around them.",
+    fantasy: "You enjoy stepping outside the familiar and discovering worlds with their own rules.",
+    adventure: "You want movement, discovery and characters who are changed by the journey.",
+    contemporary: "You connect with recognisable lives, modern dilemmas and everyday details that matter.",
+    reflective: "You enjoy stories that leave questions behind and give you something to turn over afterwards."
+  };
 
   panel.appendChild(makeElement("span", "case-label", "YOUR READING PROFILE"));
-  panel.appendChild(makeElement("h3", "", "A shelf with your name on it."));
   panel.appendChild(makeElement(
-    "p",
-    "tbr-profile-summary",
-    leadingTags.length
-      ? `Your answers lean towards ${leadingTags.join(", ")}.`
-      : "Your reading taste is still a mystery — let's try again."
+    "h3",
+    "",
+    topTag ? (profileNames[topTag] || "YOUR KIND OF READER") : "A shelf with your name on it."
   ));
-  panel.appendChild(makeElement("p", "tbr-results-intro", "THREE BOOKS TO PUT ON YOUR RADAR"));
+
+  const summary = topTag
+    ? profileDetails[topTag]
+    : "Your reading taste is still taking shape. Try another round and see what rises to the surface.";
+  panel.appendChild(makeElement("p", "tbr-profile-summary", summary));
+
+  if (labels.length) {
+    panel.appendChild(makeElement(
+      "p",
+      "tbr-profile-summary",
+      secondTag
+        ? "YOUR OTHER READING PULLS: " + labels.slice(1).join(" · ") + "."
+        : "YOUR READING PULL: " + labels[0] + "."
+    ));
+  }
 
   const matches = getTBRMatches();
-  const list = makeElement("div", "tbr-recommendation-list");
+  panel.appendChild(makeElement(
+    "p",
+    "tbr-results-intro",
+    matches.length ? "THREE BOOKS TO PUT ON YOUR RADAR" : "YOUR NEXT READING DISCOVERY"
+  ));
 
+  const list = makeElement("div", "tbr-recommendation-list");
   matches.forEach((book, index) => {
     const card = makeElement("article", "tbr-recommendation-card");
-    const number = makeElement("span", "tbr-rec-number", `MATCH 0${index + 1}`);
+    const number = makeElement("span", "tbr-rec-number", `MATCH 0${index + 1} · ${book.score} POINTS`);
     const heading = makeElement("h4", "", book.title);
     const author = makeElement("p", "tbr-rec-author", `BY ${book.author.toUpperCase()}`);
     const description = makeElement("p", "tbr-rec-description", book.description);
     const reason = makeElement(
       "p",
       "tbr-rec-reason",
-      `WHY IT MAY SUIT YOU: ${book.matchedTags.slice(0, 2).map(tag => TBR_TAG_LABELS[tag]).join(" + ")}.`
+      `WHY IT MAY SUIT YOU: ${book.matchedTags.slice(0, 3).map(tag => TBR_TAG_LABELS[tag]).join(" + ")}.`
     );
     const note = makeElement("p", "tbr-rec-note", book.note);
     card.append(number, heading, author, description, reason, note);
     list.appendChild(card);
   });
 
+  if (!matches.length) {
+    list.appendChild(makeElement("p", "tbr-rec-description", "Try the test again to build a more detailed reading profile."));
+  }
   panel.appendChild(list);
+
+  const recap = makeElement("div", "game-answer-recap");
+  recap.appendChild(makeElement("span", "case-label", "THE CHOICES THAT BUILT YOUR PROFILE"));
+  state.answers.forEach((answer, index) => {
+    recap.appendChild(makeElement("p", "", `${index + 1}. ${answer.choice}`));
+  });
+  panel.appendChild(recap);
+
   panel.appendChild(makeElement(
     "p",
     "tbr-editor-note",
-    "These are curated suggestions, not guarantees. Check the book's themes and age guidance before choosing."
+    "Your matches are ranked from the preferences you selected in this session. They are suggestions, not guarantees; check each book's themes and age guidance before choosing."
   ));
 }
 
