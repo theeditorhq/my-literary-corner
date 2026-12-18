@@ -2229,13 +2229,6 @@ function renderTBRFinal(panel) {
   }
   panel.appendChild(list);
 
-  const recap = makeElement("div", "game-answer-recap");
-  recap.appendChild(makeElement("span", "case-label", "THE CHOICES THAT BUILT YOUR PROFILE"));
-  state.answers.forEach((answer, index) => {
-    recap.appendChild(makeElement("p", "", `${index + 1}. ${answer.choice}`));
-  });
-  panel.appendChild(recap);
-
   panel.appendChild(makeElement(
     "p",
     "tbr-editor-note",
@@ -2752,7 +2745,7 @@ function showFinalResult(gameId) {
 
   panel.appendChild(makeElement(
     "h3",
-    "",
+    "result-headline",
     gameId === "verdict" ? "THE JURY HAS REACHED A VERDICT."
       : gameId === "blind" ? "YOUR READING INSTINCTS, REVEALED."
       : gameId === "hot" ? "THE DESK HAS YOUR OPINION."
@@ -2765,7 +2758,7 @@ function showFinalResult(gameId) {
     const percentage = total ? Math.round((state.score / total) * 100) : 0;
     panel.appendChild(makeElement(
       "p",
-      "final-score",
+      "final-score result-score-card",
       `YOUR SCORE: ${state.score} / ${total} · ${percentage}%`
     ));
 
@@ -2848,17 +2841,6 @@ function showFinalResult(gameId) {
     }
 
     panel.appendChild(summary);
-
-    const recap = makeElement("div", "game-answer-recap");
-    recap.appendChild(makeElement("span", "case-label", "YOUR SESSION RECORD"));
-    answers.forEach((answer, index) => {
-      recap.appendChild(makeElement(
-        "p",
-        "",
-        `${index + 1}. ${answer.prompt} — ${answer.choice}`
-      ));
-    });
-    panel.appendChild(recap);
   }
 
   const replay = makeElement("button", "replay-button", "PLAY AGAIN ↻");
