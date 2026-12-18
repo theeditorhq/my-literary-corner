@@ -434,12 +434,12 @@ const GAME_DATA = {
       ]
     },
     {
-      prompt: "What would you most enjoy discussing after finishing a novel?",
+      prompt: "What would you most enjoy unpacking after finishing a novel?",
       options: [
-        { label: "The characters' choices and what drove them.", tags: ["character", "reflective"] },
-        { label: "The clues I missed and the reveal at the end.", tags: ["mystery", "fast"] },
-        { label: "The historical events and social questions behind it.", tags: ["historical", "social"] },
-        { label: "The world, its rules and everything beyond the ending.", tags: ["fantasy", "adventure"] }
+        { label: "How identity, migration or belonging shaped a character's life.", tags: ["contemporary", "character", "social", "reflective"] },
+        { label: "How family history echoes across generations.", tags: ["historical", "character", "emotional", "reflective"] },
+        { label: "How mythology, legends or a hidden world shape the adventure.", tags: ["fantasy", "adventure", "fast"] },
+        { label: "How love, loyalty and difficult relationships shape people's choices.", tags: ["character", "emotional", "contemporary"] }
       ]
     },
     {
@@ -452,12 +452,12 @@ const GAME_DATA = {
       ]
     },
     {
-      prompt: "Which kind of main character interests you most?",
+      prompt: "Whose journey would you be most interested in following?",
       options: [
-        { label: "Someone flawed who feels startlingly real.", tags: ["character", "emotional"] },
-        { label: "Someone clever trying to solve a difficult puzzle.", tags: ["mystery", "fast"] },
-        { label: "Someone finding their place in a changing society.", tags: ["social", "historical", "contemporary"] },
-        { label: "Someone discovering they are capable of the extraordinary.", tags: ["fantasy", "adventure"] }
+        { label: "Someone negotiating identity, love and the pull of home.", tags: ["contemporary", "character", "social", "emotional"] },
+        { label: "Someone uncovering the secrets and consequences of their family's past.", tags: ["historical", "mystery", "character", "reflective"] },
+        { label: "Someone discovering an extraordinary heritage and being drawn into a quest.", tags: ["fantasy", "adventure", "fast", "character"] },
+        { label: "Someone navigating a complicated relationship and learning where to draw the line.", tags: ["contemporary", "character", "emotional", "reflective"] }
       ]
     },
     {
@@ -804,37 +804,12 @@ const GAME_DATA = {
       ]
     },
     {
-      "prompt": "Which theme would you explore?",
+      "prompt": "Which set of themes sounds most compelling?",
       "options": [
-        {
-          "label": "Family, loyalty and belonging.",
-          "tags": [
-            "character",
-            "emotional"
-          ]
-        },
-        {
-          "label": "Truth, deception and memory.",
-          "tags": [
-            "mystery",
-            "fast",
-            "reflective"
-          ]
-        },
-        {
-          "label": "Power, identity and social change.",
-          "tags": [
-            "social",
-            "historical"
-          ]
-        },
-        {
-          "label": "Courage, discovery and possibility.",
-          "tags": [
-            "fantasy",
-            "adventure"
-          ]
-        }
+        { "label": "Migration, race, identity and the meaning of home.", "tags": ["contemporary", "character", "social", "reflective"] },
+        { "label": "Generational memory, family legacy and the weight of history.", "tags": ["historical", "emotional", "social", "reflective"] },
+        { "label": "Mythology, destiny, friendship and finding where you belong.", "tags": ["fantasy", "adventure", "character"] },
+        { "label": "Love, family patterns, personal boundaries and difficult choices.", "tags": ["contemporary", "character", "emotional", "reflective"] }
       ]
     },
     {
@@ -937,36 +912,12 @@ const GAME_DATA = {
       ]
     },
     {
-      "prompt": "Which relationship interests you most?",
+      "prompt": "Which relationship dynamic would keep you turning pages?",
       "options": [
-        {
-          "label": "Siblings with a complicated history.",
-          "tags": [
-            "character",
-            "emotional"
-          ]
-        },
-        {
-          "label": "Rivals who know more than they admit.",
-          "tags": [
-            "mystery",
-            "fast"
-          ]
-        },
-        {
-          "label": "People united by a shared struggle.",
-          "tags": [
-            "social",
-            "historical"
-          ]
-        },
-        {
-          "label": "An unlikely team on a dangerous journey.",
-          "tags": [
-            "fantasy",
-            "adventure"
-          ]
-        }
+        { "label": "A family bond shaped by secrets, history and old wounds.", "tags": ["character", "emotional", "historical"] },
+        { "label": "Two people separated by distance, circumstance or changing identities.", "tags": ["contemporary", "character", "emotional", "social"] },
+        { "label": "Friends who become an unlikely team on an extraordinary quest.", "tags": ["fantasy", "adventure", "character", "fast"] },
+        { "label": "A complicated romance where affection and personal boundaries collide.", "tags": ["contemporary", "character", "emotional", "reflective"] }
       ]
     },
     {
@@ -2159,7 +2110,7 @@ const TBR_RECOMMENDATIONS = [
     description: "A man looks back on the friendships, setbacks and choices that shaped his unusual life.",
     tags: ["character", "emotional", "reflective", "contemporary"],
     note: "A character-led modern novel about belonging and resilience; written for an adult readership."
-  }
+  },
   {
     title: "Americanah",
     author: "Chimamanda Ngozi Adichie",
