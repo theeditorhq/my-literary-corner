@@ -2028,6 +2028,13 @@ const TBR_RECOMMENDATIONS = [
     note: "Historical fiction about books, family and humanity during wartime. It deals with the Holocaust and war."
   },
   {
+    title: "Half of a Yellow Sun",
+    author: "Chimamanda Ngozi Adichie",
+    description: "Set during the Nigerian-Biafran War, the novel follows Ugwu, Olanna, Kainene and the people around them as their lives are reshaped by love, loyalty and conflict.",
+    tags: ["historical", "emotional", "character", "social", "reflective"],
+    note: "Rich, character-driven Nigerian historical fiction with layered relationships and a powerful sense of history. It includes war, violence and other mature themes."
+  },
+  {
     title: "Refugee",
     author: "Alan Gratz",
     description: "Three young people in different historical periods flee danger in Germany, Cuba and Syria, in stories that connect across time.",
