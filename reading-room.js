@@ -2128,7 +2128,12 @@ function getTBRMatches() {
     const matchedTags = book.tags
       .filter(tag => preferences[tag])
       .sort((a, b) => preferences[b] - preferences[a]);
-    const score = matchedTags.reduce((total, tag) => total + preferences[tag], 0);
+    const rawScore = matchedTags.reduce((total, tag) => total + preferences[tag], 0);
+    // Normalise against the book's full tag set and the five-question maximum,
+    // so broadly tagged books do not win simply because they have more tags.
+    const score = book.tags.length
+      ? Math.round((rawScore / (book.tags.length * 5)) * 100)
+      : 0;
     return { ...book, score, matchedTags };
   }).filter(book => book.score > 0);
 
@@ -2205,7 +2210,7 @@ function renderTBRFinal(panel) {
   const list = makeElement("div", "tbr-recommendation-list");
   matches.forEach((book, index) => {
     const card = makeElement("article", "tbr-recommendation-card");
-    const number = makeElement("span", "tbr-rec-number", `MATCH 0${index + 1} · ${book.score} POINTS`);
+    const number = makeElement("span", "tbr-rec-number", `MATCH 0${index + 1} · ${book.score}% FIT`);
     const heading = makeElement("h4", "", book.title);
     const author = makeElement("p", "tbr-rec-author", `BY ${book.author.toUpperCase()}`);
     const description = makeElement("p", "tbr-rec-description", book.description);
