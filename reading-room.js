@@ -2655,81 +2655,137 @@ function showFinalResult(gameId) {
   const panel = getPanel(config.section);
 
   panel.replaceChildren();
+  panel.appendChild(makeElement("span", "case-label", "SESSION COMPLETE"));
 
-  panel.appendChild(
-    makeElement("span", "case-label", "SESSION COMPLETE")
-  );
+  const answers = state.answers;
+  const firstChoiceCount = answers.filter(answer =>
+    answer.choice === (answer.choice && answer.choice.toUpperCase())
+  ).length;
 
-  panel.appendChild(
-    makeElement("h3", "", "THAT'S A WRAP!")
-  );
+  panel.appendChild(makeElement(
+    "h3",
+    "",
+    gameId === "verdict" ? "THE JURY HAS REACHED A VERDICT."
+      : gameId === "blind" ? "YOUR READING INSTINCTS, REVEALED."
+      : gameId === "hot" ? "THE DESK HAS YOUR OPINION."
+      : gameId === "character" ? "THE CHARACTER FILES ARE CLOSED."
+      : "THAT'S A WRAP!"
+  ));
 
   if (config.type === "quiz") {
-    panel.appendChild(
-      makeElement(
-        "p",
-        "final-score",
-        `YOUR SCORE: ${state.score} / ${state.rounds.length}`
-      )
-    );
+    const total = state.rounds.length;
+    const percentage = total ? Math.round((state.score / total) * 100) : 0;
+    panel.appendChild(makeElement(
+      "p",
+      "final-score",
+      `YOUR SCORE: ${state.score} / ${total} · ${percentage}%`
+    ));
 
     let comment;
-
-    if (state.score === 5) {
-      comment = "A literary mastermind. The library is proud.";
-    } else if (state.score >= 3) {
-      comment = "A solid performance. Your literary knowledge is growing.";
+    if (percentage === 100) {
+      comment = "A literary mastermind. Not a single question slipped past you.";
+    } else if (percentage >= 80) {
+      comment = "Excellent work. Your literary knowledge is in fine form.";
+    } else if (percentage >= 60) {
+      comment = "A strong showing. You know your way around a bookshelf.";
+    } else if (percentage >= 40) {
+      comment = "Some familiar titles, some surprises. Your next reading rabbit-hole awaits.";
     } else {
-      comment = "A few surprises! Time to revisit your bookshelves.";
+      comment = "A few tricky ones in there. Consider this your excuse to explore the shelves.";
+    }
+    panel.appendChild(makeElement("p", "", comment));
+  } else {
+    panel.appendChild(makeElement(
+      "p",
+      "",
+      `You completed all ${state.rounds.length} rounds. Here's what your choices say about this session.`
+    ));
+
+    const summary = makeElement("div", "game-result visible game-session-summary");
+
+    if (gameId === "blind") {
+      const yes = answers.filter(a => a.choice === "I'D TAKE THE CHANCE").length;
+      const no = answers.length - yes;
+      const title = yes > no ? "THE ADVENTUROUS READER"
+        : no > yes ? "THE SELECTIVE READER"
+        : "THE CAUTIOUS-BUT-CURIOUS READER";
+      const detail = yes > no
+        ? "You were more willing to take a chance on an unfamiliar story. Curiosity is clearly part of your reading style."
+        : no > yes
+        ? "You prefer a stronger sense of what you're getting into before committing. Your TBR deserves a little quality control."
+        : "You balanced curiosity with caution. Some mysteries earned a chance; others needed a better pitch.";
+      summary.append(
+        makeElement("strong", "", title),
+        makeElement("p", "", `You took a chance on ${yes} of ${answers.length} mystery pitches and passed on ${no}.`),
+        makeElement("p", "", detail)
+      );
+    } else if (gameId === "hot") {
+      const agree = answers.filter(a => a.choice === "VALID TAKE").length;
+      const disagree = answers.length - agree;
+      const title = agree > disagree ? "THE LITERARY DEFENDER"
+        : disagree > agree ? "THE PROFESSIONAL CONTRARIAN"
+        : "THE INDEPENDENT THINKER";
+      const detail = agree > disagree
+        ? "You found more wisdom than nonsense in today's literary hot takes."
+        : disagree > agree
+        ? "You weren't easily convinced. You prefer to challenge a claim before accepting it."
+        : "You gave the takes a fair hearing and refused to agree just for the sake of it.";
+      summary.append(
+        makeElement("strong", "", title),
+        makeElement("p", "", `You accepted ${agree} takes and rejected ${disagree}.`),
+        makeElement("p", "", detail)
+      );
+    } else {
+      const first = answers.filter(a => {
+        const round = state.rounds.find(r => r.title === a.prompt);
+        return round && a.choice === round.options[0];
+      }).length;
+      const second = answers.length - first;
+      const isVerdict = gameId === "verdict";
+      const title = first > second
+        ? (isVerdict ? "THE PROSECUTION-LEANING JUROR" : "THE INSTINCTIVE CHARACTER JUDGE")
+        : second > first
+        ? (isVerdict ? "THE DEFENCE-LEANING JUROR" : "THE CONTEXT-FIRST CHARACTER JUDGE")
+        : "THE BALANCED JUROR";
+      const detail = first > second
+        ? "You tended to favour the first argument presented. Your decisions leaned towards firm judgement."
+        : second > first
+        ? "You tended to favour the alternative argument. You were more inclined to leave room for context."
+        : "You split your decisions evenly, suggesting you weighed each case on its own merits.";
+      summary.append(
+        makeElement("strong", "", title),
+        makeElement("p", "", `Your choices split ${first} to ${second} across the two positions.`),
+        makeElement("p", "", detail)
+      );
     }
 
-    panel.appendChild(makeElement("p", "", comment));
+    panel.appendChild(summary);
 
-  } else {
-    panel.appendChild(
-      makeElement(
+    const recap = makeElement("div", "game-answer-recap");
+    recap.appendChild(makeElement("span", "case-label", "YOUR SESSION RECORD"));
+    answers.forEach((answer, index) => {
+      recap.appendChild(makeElement(
         "p",
         "",
-        `You completed all ${state.rounds.length} rounds.`
-      )
-    );
-
-    panel.appendChild(
-      makeElement(
-        "p",
-        "",
-        "Your choices are included in this session's result. The debate continues!"
-      )
-    );
+        `${index + 1}. ${answer.prompt} — ${answer.choice}`
+      ));
+    });
+    panel.appendChild(recap);
   }
 
-  const replay = makeElement(
-    "button",
-    "replay-button",
-    "PLAY AGAIN ↻"
-  );
-
+  const replay = makeElement("button", "replay-button", "PLAY AGAIN ↻");
   replay.type = "button";
   replay.addEventListener("click", () => startGame(gameId));
 
-  const share = makeElement(
-    "button",
-    "replay-button game-share-button",
-    "SHARE MY RESULT ↗"
-  );
-
+  const share = makeElement("button", "replay-button game-share-button", "SHARE MY RESULT ↗");
   share.type = "button";
 
   const status = makeElement("span", "share-status");
   status.setAttribute("aria-live", "polite");
 
-  share.addEventListener("click", () => {
-    shareGameResult(gameId, share, status);
-  });
-
+  share.addEventListener("click", () => shareGameResult(gameId, share, status));
   panel.append(replay, share, status);
 }
-
 
 /* ==========================================
    INITIALISE ALL SIX GAMES
