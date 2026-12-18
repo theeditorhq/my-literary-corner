@@ -2679,7 +2679,7 @@ function buildShareText(gameId) {
     `${window.location.origin}${window.location.pathname}#${config.section}`;
 
   const lines = [
-    `I just played ${config.title} on My Literary Corner!`
+    `I just played ${config.title} at The Detour on My Literary Corner!`
   ];
 
   if (config.type === "quiz") {
@@ -2711,7 +2711,7 @@ async function shareGameResult(gameId, button, status) {
   const text = buildShareText(gameId);
 
   const shareData = {
-    title: "My Literary Corner",
+    title: "The Detour | My Literary Corner",
     text,
     url: window.location.href.split("#")[0] +
       `#${GAME_CONFIG[gameId].section}`
