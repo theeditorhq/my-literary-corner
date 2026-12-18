@@ -2188,17 +2188,18 @@ function renderTBRFinal(panel) {
   const summary = topTag
     ? profileDetails[topTag]
     : "Your reading taste is still taking shape. Try another round and see what rises to the surface.";
-  panel.appendChild(makeElement("p", "tbr-profile-summary", summary));
+  const profileCard = makeElement("div", "tbr-profile-card");
+  profileCard.appendChild(makeElement("span", "tbr-profile-kicker", "THE EDITORIAL PROFILE"));
+  profileCard.appendChild(makeElement("p", "tbr-profile-summary", summary));
 
   if (labels.length) {
-    panel.appendChild(makeElement(
+    profileCard.appendChild(makeElement(
       "p",
-      "tbr-profile-summary",
-      secondTag
-        ? "YOUR OTHER READING PULLS: " + labels.slice(1).join(" · ") + "."
-        : "YOUR READING PULL: " + labels[0] + "."
+      "tbr-profile-tags",
+      secondTag ? labels.slice(1).join("  /  ") : labels[0]
     ));
   }
+  panel.appendChild(profileCard);
 
   const matches = getTBRMatches();
   panel.appendChild(makeElement(
