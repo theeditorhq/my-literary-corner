@@ -134,7 +134,96 @@ const GAME_DATA = {
         { label: "One that makes me wish I could stay in that world.", tags: ["fantasy", "adventure"] }
       ]
     }
-  ],
+    ,{
+      prompt: "A book has room for only one of these. What would you choose?",
+      options: [
+        { label: "A complicated family with years of history.", tags: ["character", "emotional", "contemporary"] },
+        { label: "A secret that changes how every earlier scene feels.", tags: ["mystery", "fast"] },
+        { label: "A vivid portrait of a place and its people.", tags: ["historical", "social", "reflective"] },
+        { label: "A world I have never encountered before.", tags: ["fantasy", "adventure"] }
+      ]
+    },
+    {
+      prompt: "Which opening would pull you in fastest?",
+      options: [
+        { label: "A letter arrives that should never have existed.", tags: ["mystery", "fast"] },
+        { label: "A family gathers, and old tensions surface.", tags: ["character", "emotional"] },
+        { label: "A new world is introduced with strange rules.", tags: ["fantasy", "adventure"] },
+        { label: "A young person faces a life-changing decision.", tags: ["contemporary", "social", "character"] }
+      ]
+    },
+    {
+      prompt: "What would you most enjoy discussing after finishing a novel?",
+      options: [
+        { label: "The characters' choices and what drove them.", tags: ["character", "reflective"] },
+        { label: "The clues I missed and the reveal at the end.", tags: ["mystery", "fast"] },
+        { label: "The historical events and social questions behind it.", tags: ["historical", "social"] },
+        { label: "The world, its rules and everything beyond the ending.", tags: ["fantasy", "adventure"] }
+      ]
+    },
+    {
+      prompt: "Pick the kind of atmosphere you want from your next read.",
+      options: [
+        { label: "Intimate, emotional and full of complicated relationships.", tags: ["emotional", "character"] },
+        { label: "Tense, intriguing and full of unanswered questions.", tags: ["mystery", "fast"] },
+        { label: "Richly detailed, with a strong sense of time and place.", tags: ["historical", "reflective"] },
+        { label: "Wonder-filled, adventurous and far from ordinary life.", tags: ["fantasy", "adventure"] }
+      ]
+    },
+    {
+      prompt: "Which kind of main character interests you most?",
+      options: [
+        { label: "Someone flawed who feels startlingly real.", tags: ["character", "emotional"] },
+        { label: "Someone clever trying to solve a difficult puzzle.", tags: ["mystery", "fast"] },
+        { label: "Someone finding their place in a changing society.", tags: ["social", "historical", "contemporary"] },
+        { label: "Someone discovering they are capable of the extraordinary.", tags: ["fantasy", "adventure"] }
+      ]
+    },
+    {
+      prompt: "How do you feel about a book that raises difficult questions?",
+      options: [
+        { label: "Love it. Give me something to think about.", tags: ["social", "reflective"] },
+        { label: "Yes, especially through believable characters.", tags: ["character", "emotional"] },
+        { label: "Only if the plot stays gripping.", tags: ["fast", "mystery"] },
+        { label: "I usually want a break from everyday problems.", tags: ["fantasy", "adventure"] }
+      ]
+    },
+    {
+      prompt: "Choose a story ingredient you rarely get tired of.",
+      options: [
+        { label: "Friendships and relationships that evolve.", tags: ["character", "emotional", "contemporary"] },
+        { label: "Hidden motives and unexpected revelations.", tags: ["mystery", "fast"] },
+        { label: "A fascinating period in the past.", tags: ["historical", "social"] },
+        { label: "A journey into the unknown.", tags: ["fantasy", "adventure"] }
+      ]
+    },
+    {
+      prompt: "What would make you recommend a book to someone?",
+      options: [
+        { label: "I became deeply attached to the characters.", tags: ["character", "emotional"] },
+        { label: "I could not stop turning the pages.", tags: ["fast", "mystery"] },
+        { label: "It changed how I saw an issue or a moment in history.", tags: ["social", "historical", "reflective"] },
+        { label: "I wanted to live in its world a little longer.", tags: ["fantasy", "adventure"] }
+      ]
+    },
+    {
+      prompt: "Which reading experience sounds most appealing right now?",
+      options: [
+        { label: "A thoughtful story I can take slowly.", tags: ["reflective", "character"] },
+        { label: "A gripping read I can finish in a few sittings.", tags: ["fast", "mystery"] },
+        { label: "A moving story grounded in real life.", tags: ["emotional", "contemporary", "social"] },
+        { label: "A sweeping adventure with room to explore.", tags: ["fantasy", "adventure"] }
+      ]
+    },
+    {
+      prompt: "Choose the kind of discovery you enjoy most in fiction.",
+      options: [
+        { label: "Understanding why a character became who they are.", tags: ["character", "reflective"] },
+        { label: "Learning what really happened beneath the surface.", tags: ["mystery", "fast"] },
+        { label: "Seeing a familiar part of history from a new angle.", tags: ["historical", "social"] },
+        { label: "Finding out what is possible in an unfamiliar world.", tags: ["fantasy", "adventure"] }
+      ]
+    }  ],
 
   blind: [
     {
@@ -610,7 +699,7 @@ function startGame(gameId) {
   }
 
   gameStates[gameId] = {
-    rounds: gameId === "tbr" ? pool : shuffle(available).slice(0, 5),
+    rounds: shuffle(available).slice(0, 5),
     current: 0,
     score: 0,
     answers: [],
