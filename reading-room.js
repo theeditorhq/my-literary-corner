@@ -921,39 +921,6 @@ const GAME_DATA = {
       ]
     },
     {
-      "prompt": "What should your next book leave you with?",
-      "options": [
-        {
-          "label": "A lasting attachment to its characters.",
-          "tags": [
-            "character",
-            "emotional"
-          ]
-        },
-        {
-          "label": "The satisfaction of a mystery solved.",
-          "tags": [
-            "mystery",
-            "fast"
-          ]
-        },
-        {
-          "label": "A new perspective on society.",
-          "tags": [
-            "social",
-            "reflective"
-          ]
-        },
-        {
-          "label": "A sense of wonder and possibility.",
-          "tags": [
-            "fantasy",
-            "adventure"
-          ]
-        }
-      ]
-    },
-    {
       "prompt": "Which story would you tell a friend about?",
       "options": [
         {
