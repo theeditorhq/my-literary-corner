@@ -2160,6 +2160,35 @@ const TBR_RECOMMENDATIONS = [
     tags: ["character", "emotional", "reflective", "contemporary"],
     note: "A character-led modern novel about belonging and resilience; written for an adult readership."
   }
+  {
+    title: "Americanah",
+    author: "Chimamanda Ngozi Adichie",
+    description: "Ifemelu and Obinze are separated by migration and circumstance, building very different lives before the possibility of reunion brings their stories back together.",
+    tags: ["contemporary", "character", "social", "emotional", "reflective"],
+    note: "A witty, perceptive novel about identity, race, migration and belonging; includes adult relationships and mature themes."
+  },
+  {
+    title: "Homegoing",
+    author: "Yaa Gyasi",
+    description: "Two half-sisters begin separate family lines in eighteenth-century Ghana, and their descendants' stories trace the lasting effects of history across generations.",
+    tags: ["historical", "emotional", "character", "social", "reflective"],
+    note: "An ambitious, multi-generational novel about family, memory and the legacy of slavery; contains difficult historical and mature themes."
+  },
+  {
+    title: "The Lightning Thief",
+    author: "Rick Riordan",
+    description: "Percy Jackson discovers that the Greek gods are real, that his life is connected to them, and that he has been drawn into a dangerous quest.",
+    tags: ["fantasy", "adventure", "fast", "character"],
+    note: "The lively first Percy Jackson adventure, full of mythology, humour, friendship and momentum."
+  },
+  {
+    title: "It Ends with Us",
+    author: "Colleen Hoover",
+    description: "Lily begins a new relationship while confronting difficult memories and the complicated realities of love, family and personal boundaries.",
+    tags: ["contemporary", "character", "emotional", "reflective"],
+    note: "A widely read contemporary novel dealing with domestic abuse and relationship dynamics; includes sexual content and other mature themes."
+  },
+
 ];
 
 const TBR_TAG_LABELS = {
