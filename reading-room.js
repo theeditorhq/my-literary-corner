@@ -2373,6 +2373,9 @@ function renderRound(gameId) {
     } else {
       showFinalResult(gameId);
     }
+
+    // Bring the completed result into view instead of leaving it below the fold.
+    panel.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
 
@@ -2445,12 +2448,17 @@ function addChoices(panel, options, callback, quiz = false) {
 function addResponse(panel, message, gameId) {
   panel.appendChild(makeElement("div", "game-result visible", message));
 
-  const next = makeElement("button", "replay-button", "NEXT ROUND →");
+  const state = gameStates[gameId];
+  const isFinalRound = state && state.current === state.rounds.length - 1;
+  const next = makeElement(
+    "button",
+    "replay-button",
+    isFinalRound ? "SEE MY RESULTS →" : "NEXT ROUND →"
+  );
   next.type = "button";
   next.style.marginTop = "18px";
 
   next.addEventListener("click", () => {
-    const state = gameStates[gameId];
     if (!state) return;
 
     state.current++;
