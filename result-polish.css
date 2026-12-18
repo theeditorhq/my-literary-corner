@@ -1,0 +1,65 @@
+/* THE DETOUR — results designed as editorial keepsakes, not plain text */
+.reading-room-page .rr-game-panel .result-headline {
+  margin: 18px 0 12px; padding: 22px 24px 20px; position: relative; overflow: hidden;
+  background: #65704B; color: #f4eddf; border-left: 7px solid #E9BD55;
+  font: 700 clamp(27px,4vw,42px)/1.05 'Playfair Display',Georgia,serif;
+}
+.reading-room-page .rr-game-panel .result-headline::after {
+  content: "✳"; position: absolute; right: 15px; bottom: -26px;
+  color: rgba(233,189,85,.24); font: 100px/1 Georgia,serif;
+}
+.reading-room-page .rr-game-panel .game-session-summary {
+  margin: 18px 0 24px; padding: 26px; position: relative;
+  background: #e8dfcf; border: 1px solid #c6b99f; border-top: 4px solid #E9BD55;
+  box-shadow: 6px 7px 0 rgba(101,112,75,.16);
+}
+.reading-room-page .rr-game-panel .game-session-summary strong {
+  display: block; margin-bottom: 13px; color: #702C3B;
+  font: 800 clamp(20px,3vw,28px)/1.1 'Playfair Display',Georgia,serif;
+}
+.reading-room-page .rr-game-panel .game-session-summary p {
+  margin: 8px 0 0; max-width: 650px; color: #39352e; font-size: 14px; line-height: 1.65;
+}
+.reading-room-page .rr-game-panel .final-score {
+  display: inline-flex; margin: 12px 0 8px; padding: 14px 20px;
+  background: #E9BD55; color: #342d22; border: 1px solid #b88c36;
+  font: 900 18px/1.2 'DM Sans',sans-serif; letter-spacing: 1px;
+}
+.reading-room-page .tbr-profile-card {
+  position: relative; margin: 20px 0 28px; padding: clamp(22px,4vw,34px);
+  overflow: hidden; background: #65704B; color: #f4eddf;
+  border: 1px solid #4B5638; box-shadow: 8px 8px 0 #d7c6a6;
+}
+.reading-room-page .tbr-profile-card::after {
+  content: "✳"; position: absolute; right: 18px; bottom: -35px;
+  color: rgba(233,189,85,.25); font: 145px/1 Georgia,serif;
+}
+.reading-room-page .tbr-profile-kicker {
+  display: block; margin-bottom: 15px; color: #E9BD55;
+  font: 900 9px/1.4 'DM Sans',sans-serif; letter-spacing: 2px;
+}
+.reading-room-page .tbr-profile-card .tbr-profile-summary {
+  position: relative; z-index: 1; max-width: 680px; margin: 0 0 13px !important;
+  color: #fffaf0; font: 700 clamp(22px,3.5vw,31px)/1.25 'Playfair Display',Georgia,serif;
+}
+.reading-room-page .tbr-profile-tags {
+  position: relative; z-index: 1; display: inline-block; margin: 4px 0 0;
+  padding: 7px 10px; background: #E9BD55; color: #4B5638;
+  font: 900 9px/1.4 'DM Sans',sans-serif; letter-spacing: 1.2px; text-transform: uppercase;
+}
+.reading-room-page .tbr-results-intro {
+  display: flex; align-items: center; gap: 12px; margin: 30px 0 14px !important;
+  color: #702C3B !important; font-size: 10px !important; letter-spacing: 1.8px;
+}
+.reading-room-page .tbr-results-intro::after { content: ""; height: 1px; flex: 1; background: #c9b99e; }
+.reading-room-page .tbr-recommendation-card {
+  border-left: 4px solid #65704B; box-shadow: 4px 5px 0 rgba(101,112,75,.12);
+}
+.reading-room-page .tbr-recommendation-card:nth-child(2) { border-left-color: #702C3B; }
+.reading-room-page .tbr-recommendation-card:nth-child(3) { border-left-color: #E9BD55; }
+@media(max-width:600px) {
+  .reading-room-page .rr-game-panel .result-headline { padding: 18px 17px; font-size: 27px; }
+  .reading-room-page .rr-game-panel .game-session-summary { padding: 20px 17px; }
+  .reading-room-page .rr-game-panel .game-session-summary p { font-size: 13px; }
+  .reading-room-page .tbr-profile-card { padding: 22px 18px; }
+}
