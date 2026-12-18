@@ -2011,35 +2011,35 @@ const TBR_RECOMMENDATIONS = [
     author: "Jennifer Lynn Barnes",
     description: "A teenager unexpectedly inherits a billionaire's fortune and must solve the puzzles and family secrets surrounding it.",
     tags: ["mystery", "fast", "character"],
-    note: "A twisty young-adult mystery with puzzles, family secrets and high stakes."
+    note: "A contemporary YA page-turner packed with puzzles, rivalries and family secrets."
   },
   {
-    title: "The Westing Game",
-    author: "Ellen Raskin",
-    description: "Sixteen people are drawn into a puzzling inheritance game after the mysterious death of a wealthy businessman.",
-    tags: ["mystery", "fast", "character"],
-    note: "A clever, classic puzzle mystery with a large cast and plenty to figure out."
+    title: "A Good Girl's Guide to Murder",
+    author: "Holly Jackson",
+    description: "A student reopens a supposedly solved local murder for a school project and discovers that the official story may be wrong.",
+    tags: ["mystery", "fast", "character", "contemporary"],
+    note: "A modern, twist-heavy YA mystery with an investigative podcast feel; includes crime and some mature themes."
   },
   {
     title: "The Book Thief",
     author: "Markus Zusak",
     description: "In Nazi Germany, young Liesel discovers the power of words while living with her foster family during the Second World War.",
     tags: ["historical", "emotional", "character", "social", "reflective"],
-    note: "Historical fiction about books, family and humanity during wartime. It deals with the Holocaust and war."
+    note: "A modern classic about books, family and humanity during wartime; deals with the Holocaust and war."
   },
   {
     title: "Half of a Yellow Sun",
     author: "Chimamanda Ngozi Adichie",
     description: "Set during the Nigerian-Biafran War, the novel follows Ugwu, Olanna, Kainene and the people around them as their lives are reshaped by love, loyalty and conflict.",
     tags: ["historical", "emotional", "character", "social", "reflective"],
-    note: "Rich, character-driven Nigerian historical fiction with layered relationships and a powerful sense of history. It includes war, violence and other mature themes."
+    note: "Rich, character-driven Nigerian historical fiction with layered relationships; includes war, violence and mature themes."
   },
   {
-    title: "Refugee",
-    author: "Alan Gratz",
-    description: "Three young people in different historical periods flee danger in Germany, Cuba and Syria, in stories that connect across time.",
-    tags: ["historical", "emotional", "social", "fast", "character"],
-    note: "A fast-moving, multi-perspective story about displacement and survival; includes war and refugee-crisis themes."
+    title: "The Door of No Return",
+    author: "Kwame Alexander",
+    description: "In 1860s Ghana, a young boy's life changes dramatically when he is taken from his village and separated from everything he knows.",
+    tags: ["historical", "emotional", "character", "social", "adventure"],
+    note: "A powerful, accessible verse novel rooted in Ghanaian history; explores enslavement and loss."
   },
   {
     title: "Purple Hibiscus",
@@ -2063,75 +2063,67 @@ const TBR_RECOMMENDATIONS = [
     note: "Warm, accessible contemporary fiction about family, belonging and standing up for others."
   },
   {
+    title: "The Hate U Give",
+    author: "Angie Thomas",
+    description: "Sixteen-year-old Starr moves between two worlds and finds her voice after witnessing a life-changing event involving her childhood friend.",
+    tags: ["contemporary", "character", "social", "emotional", "reflective"],
+    note: "A gripping contemporary YA novel about identity, community and speaking up; includes racism, police violence and strong language."
+  },
+  {
+    title: "The Sun Is Also a Star",
+    author: "Nicola Yoon",
+    description: "Over the course of one day in New York, two teenagers meet and challenge each other's ideas about love, family and the future.",
+    tags: ["contemporary", "character", "emotional", "fast"],
+    note: "A lively, present-day story about chance, identity and family expectations."
+  },
+  {
     title: "The Girl Who Drank the Moon",
     author: "Kelly Barnhill",
     description: "A young girl raised by a witch discovers that magic is part of her story and that her world holds long-buried secrets.",
     tags: ["fantasy", "adventure", "emotional", "character"],
-    note: "An imaginative fantasy with an emotional core and a richly built world."
-  },
-  {
-    title: "The Hobbit",
-    author: "J.R.R. Tolkien",
-    description: "Bilbo Baggins is swept into a journey with a company of dwarves to reclaim their home and treasure from a dragon.",
-    tags: ["fantasy", "adventure", "character"],
-    note: "A classic quest fantasy full of travel, danger, humour and memorable companions."
+    note: "A more recent fantasy with an emotional core and a richly built world."
   },
   {
     title: "The Giver",
     author: "Lois Lowry",
     description: "In a seemingly orderly community, twelve-year-old Jonas is chosen to receive memories that reveal what his society has hidden.",
     tags: ["social", "reflective", "fast", "fantasy", "character"],
-    note: "A compact dystopian novel that raises questions about memory, choice and conformity."
+    note: "A compact modern classic that raises questions about memory, choice and conformity."
   },
   {
     title: "The Remarkable Journey of Coyote Sunrise",
     author: "Dan Gemeinhart",
     description: "Coyote and her father travel across the country in a school bus, until a discovery gives her a reason to change their route.",
     tags: ["adventure", "emotional", "character", "contemporary"],
-    note: "A heartfelt road-trip story about family, grief and connection."
-  },
-  {
-    title: "A Wrinkle in Time",
-    author: "Madeleine L'Engle",
-    description: "Meg Murry travels through space and time with her brother and a friend to search for her missing father.",
-    tags: ["fantasy", "adventure", "character", "fast"],
-    note: "A science-fantasy adventure about courage, family and individuality."
-  }
-  ,
-  {
-    title: "When You Reach Me",
-    author: "Rebecca Stead",
-    description: "Miranda's ordinary New York life begins to shift when she receives mysterious notes that seem to know things before they happen.",
-    tags: ["mystery", "contemporary", "reflective", "character"],
-    note: "A compact, clever mystery about friendship, time and the details that connect a life."
-  },
-  {
-    title: "The Mysterious Benedict Society",
-    author: "Trenton Lee Stewart",
-    description: "Four gifted children answer an unusual advertisement and are sent undercover to investigate a strange school.",
-    tags: ["mystery", "fast", "adventure", "character"],
-    note: "A playful puzzle-filled adventure with teamwork, eccentric characters and plenty to solve."
-  },
-  {
-    title: "The Parker Inheritance",
-    author: "Varian Johnson",
-    description: "A girl discovers a puzzling letter in her grandmother's house and follows clues into a buried piece of her town's history.",
-    tags: ["mystery", "historical", "social", "character", "reflective"],
-    note: "A layered mystery connecting family, friendship and the history of racial injustice."
+    note: "A heartfelt contemporary road-trip story about family, grief and connection."
   },
   {
     title: "The Last Cuentista",
     author: "Donna Barba Higuera",
     description: "After Earth is lost, Petra wakes on a new planet with the memories of old stories that may be the key to her people's future.",
     tags: ["fantasy", "adventure", "social", "fast", "emotional"],
-    note: "An imaginative science-fiction adventure about memory, storytelling and protecting culture."
+    note: "A 2021 science-fiction adventure about memory, storytelling and protecting culture."
+  },
+  {
+    title: "When You Reach Me",
+    author: "Rebecca Stead",
+    description: "Miranda's ordinary New York life begins to shift when she receives mysterious notes that seem to know things before they happen.",
+    tags: ["mystery", "contemporary", "reflective", "character"],
+    note: "A clever, compact contemporary mystery about friendship, time and the details that connect a life."
+  },
+  {
+    title: "The Parker Inheritance",
+    author: "Varian Johnson",
+    description: "A girl discovers a puzzling letter in her grandmother's house and follows clues into a buried piece of her town's history.",
+    tags: ["mystery", "historical", "social", "character", "reflective"],
+    note: "A layered 2018 mystery connecting family, friendship and the history of racial injustice."
   },
   {
     title: "The First Rule of Punk",
     author: "Celia C. Pérez",
     description: "Malú starts a band and finds her own voice while adjusting to a new school and expectations about who she should be.",
     tags: ["contemporary", "character", "social", "emotional"],
-    note: "A lively coming-of-age story about identity, creativity, friendship and belonging."
+    note: "A lively contemporary coming-of-age story about identity, creativity, friendship and belonging."
   },
   {
     title: "The Wild Robot",
@@ -2139,6 +2131,34 @@ const TBR_RECOMMENDATIONS = [
     description: "A robot named Roz finds herself alone in the wilderness and gradually learns how to live among the island's animals.",
     tags: ["adventure", "emotional", "character", "fantasy"],
     note: "A warm, accessible adventure about nature, adaptation, kindness and unexpected family."
+  },
+  {
+    title: "The Blackbird Girls",
+    author: "Anne Blankman",
+    description: "Two girls from very different backgrounds are brought together by the Chernobyl disaster and must find a way forward.",
+    tags: ["historical", "emotional", "character", "social", "adventure"],
+    note: "A moving, relatively recent historical novel about friendship, prejudice and survival."
+  },
+  {
+    title: "The Mysterious Benedict Society",
+    author: "Trenton Lee Stewart",
+    description: "Four gifted children answer an unusual advertisement and are sent undercover to investigate a strange school.",
+    tags: ["mystery", "fast", "adventure", "character"],
+    note: "A playful modern-era puzzle adventure with teamwork, eccentric characters and plenty to solve."
+  },
+  {
+    title: "The Poet X",
+    author: "Elizabeth Acevedo",
+    description: "A teenager in Harlem discovers a way to express her thoughts and push back against the expectations placed on her.",
+    tags: ["contemporary", "character", "emotional", "social", "reflective"],
+    note: "A powerful contemporary novel in verse about identity, family and finding a voice; includes mature family and relationship themes."
+  },
+  {
+    title: "The Remarkable Life of Sam Hell",
+    author: "Robert Dugoni",
+    description: "A man looks back on the friendships, setbacks and choices that shaped his unusual life.",
+    tags: ["character", "emotional", "reflective", "contemporary"],
+    note: "A character-led modern novel about belonging and resilience; written for an adult readership."
   }
 ];
 
