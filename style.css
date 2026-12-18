@@ -623,32 +623,3 @@ body {
     linear-gradient(90deg, transparent 49.8%, rgba(64,91,69,.035) 50%, transparent 50.2%);
   background-size: 14px 14px, 100% 100%;
 }
-
-
-/* RESPONSIVE AUDIT — prevent accidental clipping and text collisions site-wide */
-img, svg, video, iframe { max-width: 100%; }
-.container, main, section, article, header, footer, nav,
-[class*="grid"], [class*="card"], [class*="panel"] { min-width: 0; }
-p, li, a, button, label, small, strong, span {
-  overflow-wrap: break-word;
-}
-@media (max-width: 760px) {
-  h1, h2, h3, h4 {
-    max-width: 100%;
-    overflow-wrap: break-word;
-    word-break: normal;
-  }
-  p { max-width: 100%; }
-  .mag-footer, .department-footer, .room-footer,
-  .community-footer, .archive-summary {
-    flex-wrap: wrap;
-    row-gap: 10px;
-  }
-  .mag-footer > *, .department-footer > *,
-  .room-footer > *, .community-footer > * {
-    min-width: 0;
-    max-width: 100%;
-  }
-  pre, code, table { max-width: 100%; }
-  table { display: block; overflow-x: auto; }
-}
