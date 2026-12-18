@@ -90,64 +90,49 @@ const GAME_DATA = {
 
   tbr: [
     {
-      title: "The Return",
-      plot: "A young woman returns to her hometown and discovers that the people she remembers have entirely different memories of the past.",
-      characters: "Complicated, flawed and emotionally guarded.",
-      writing: "Introspective prose, subtle humour and a slow-building atmosphere."
+      prompt: "Which story would make you pick up a book immediately?",
+      options: [
+        { label: "A family secret that changes everything.", tags: ["character", "emotional", "mystery"] },
+        { label: "A puzzle, a disappearance or a clever twist.", tags: ["mystery", "fast"] },
+        { label: "A life unfolding against a real historical moment.", tags: ["historical", "social", "emotional"] },
+        { label: "A completely different world with its own rules.", tags: ["fantasy", "adventure"] },
+        { label: "An ordinary person navigating a complicated life.", tags: ["contemporary", "character", "social"] }
+      ]
     },
     {
-      title: "The Last Photograph",
-      plot: "A family discovers an old photograph that raises questions about a relative nobody discusses.",
-      characters: "A complicated family with conflicting loyalties.",
-      writing: "Atmospheric, reflective and full of gradual revelations."
+      prompt: "What do you most want from a book?",
+      options: [
+        { label: "Characters who feel like real people.", tags: ["character", "emotional"] },
+        { label: "Suspense that makes 'one more chapter' impossible.", tags: ["mystery", "fast"] },
+        { label: "A story that makes me think about society and the world.", tags: ["social", "historical"] },
+        { label: "An escape into somewhere extraordinary.", tags: ["fantasy", "adventure"] }
+      ]
     },
     {
-      title: "A Map of Silence",
-      plot: "Two childhood friends reconnect years later, only to discover that they remember their shared past very differently.",
-      characters: "Emotionally complex, occasionally unreliable.",
-      writing: "Beautiful descriptions and quiet tension."
+      prompt: "Choose your ideal reading pace.",
+      options: [
+        { label: "Slow and immersive — let me settle into the world.", tags: ["reflective", "character"] },
+        { label: "Quick and gripping — keep the pages turning.", tags: ["fast", "mystery", "adventure"] },
+        { label: "Balanced — give me feeling and forward movement.", tags: ["emotional", "character", "contemporary"] }
+      ]
     },
     {
-      title: "The Other Side of Home",
-      plot: "A teenager moves to another country and struggles to understand where they belong.",
-      characters: "Ambitious, uncertain and deeply human.",
-      writing: "Accessible prose with humour and emotional depth."
+      prompt: "Which setting appeals to you most?",
+      options: [
+        { label: "Present-day life, with all its complications.", tags: ["contemporary", "character", "social"] },
+        { label: "Another period in history.", tags: ["historical", "emotional", "social"] },
+        { label: "An imagined world I can disappear into.", tags: ["fantasy", "adventure"] },
+        { label: "Any setting, as long as the people are unforgettable.", tags: ["character", "emotional"] }
+      ]
     },
     {
-      title: "Before the Rain",
-      plot: "A small community faces a major change that threatens relationships built over generations.",
-      characters: "An ensemble cast with competing interests.",
-      writing: "Patient storytelling and vivid settings."
-    },
-    {
-      title: "The House of Echoes",
-      plot: "Three generations of a family return to their ancestral home after an unexpected discovery.",
-      characters: "Secretive relatives with complicated histories.",
-      writing: "Rich descriptions, emotional revelations and family drama."
-    },
-    {
-      title: "Letters from Elsewhere",
-      plot: "A university student begins receiving letters addressed to someone who disappeared decades earlier.",
-      characters: "Curious, ambitious and increasingly suspicious.",
-      writing: "Elegant prose with mystery woven throughout."
-    },
-    {
-      title: "The Unwritten Years",
-      plot: "Two siblings attempt to reconstruct their childhood after discovering that their memories contradict each other.",
-      characters: "Protective, stubborn and emotionally complicated.",
-      writing: "Reflective storytelling with unexpected revelations."
-    },
-    {
-      title: "A Different Tomorrow",
-      plot: "A young journalist investigates a local controversy and discovers how deeply it affects ordinary families.",
-      characters: "Idealistic people facing difficult decisions.",
-      writing: "Accessible, thoughtful and socially observant."
-    },
-    {
-      title: "The Blue Notebook",
-      plot: "An old notebook connects the lives of strangers across different decades.",
-      characters: "Distinctive voices with intersecting experiences.",
-      writing: "Poetic descriptions and carefully connected storylines."
+      prompt: "What kind of ending stays with you?",
+      options: [
+        { label: "One that leaves me emotionally invested.", tags: ["emotional", "character"] },
+        { label: "One I genuinely did not see coming.", tags: ["mystery", "fast"] },
+        { label: "One that gives me something to think about.", tags: ["social", "reflective", "historical"] },
+        { label: "One that makes me wish I could stay in that world.", tags: ["fantasy", "adventure"] }
+      ]
     }
   ],
 
@@ -395,6 +380,164 @@ const GAME_DATA = {
 };
 
 
+const TBR_RECOMMENDATIONS = [
+  {
+    title: "The Inheritance Games",
+    author: "Jennifer Lynn Barnes",
+    description: "A teenager unexpectedly inherits a billionaire's fortune and must solve the puzzles and family secrets surrounding it.",
+    tags: ["mystery", "fast", "character"],
+    note: "A twisty young-adult mystery with puzzles, family secrets and high stakes."
+  },
+  {
+    title: "The Westing Game",
+    author: "Ellen Raskin",
+    description: "Sixteen people are drawn into a puzzling inheritance game after the mysterious death of a wealthy businessman.",
+    tags: ["mystery", "fast", "character"],
+    note: "A clever, classic puzzle mystery with a large cast and plenty to figure out."
+  },
+  {
+    title: "The Book Thief",
+    author: "Markus Zusak",
+    description: "In Nazi Germany, young Liesel discovers the power of words while living with her foster family during the Second World War.",
+    tags: ["historical", "emotional", "character", "social", "reflective"],
+    note: "Historical fiction about books, family and humanity during wartime. It deals with the Holocaust and war."
+  },
+  {
+    title: "Refugee",
+    author: "Alan Gratz",
+    description: "Three young people in different historical periods flee danger in Germany, Cuba and Syria, in stories that connect across time.",
+    tags: ["historical", "emotional", "social", "fast", "character"],
+    note: "A fast-moving, multi-perspective story about displacement and survival; includes war and refugee-crisis themes."
+  },
+  {
+    title: "Purple Hibiscus",
+    author: "Chimamanda Ngozi Adichie",
+    description: "Kambili, a quiet teenager in Nigeria, begins to see her family and country differently after visiting her outspoken aunt.",
+    tags: ["contemporary", "character", "emotional", "social", "reflective"],
+    note: "Character-driven Nigerian fiction about family, voice and political change; includes domestic abuse."
+  },
+  {
+    title: "The Thing About Jellyfish",
+    author: "Ali Benjamin",
+    description: "After the death of her former best friend, a young girl tries to understand what happened and finds comfort in learning about jellyfish.",
+    tags: ["contemporary", "character", "emotional", "reflective"],
+    note: "A thoughtful coming-of-age story about grief, friendship and curiosity."
+  },
+  {
+    title: "Front Desk",
+    author: "Kelly Yang",
+    description: "Mia Tang helps her immigrant parents manage a motel in California while navigating school, friendship and unfair treatment.",
+    tags: ["contemporary", "character", "social", "emotional"],
+    note: "Warm, accessible contemporary fiction about family, belonging and standing up for others."
+  },
+  {
+    title: "The Girl Who Drank the Moon",
+    author: "Kelly Barnhill",
+    description: "A young girl raised by a witch discovers that magic is part of her story and that her world holds long-buried secrets.",
+    tags: ["fantasy", "adventure", "emotional", "character"],
+    note: "An imaginative fantasy with an emotional core and a richly built world."
+  },
+  {
+    title: "The Hobbit",
+    author: "J.R.R. Tolkien",
+    description: "Bilbo Baggins is swept into a journey with a company of dwarves to reclaim their home and treasure from a dragon.",
+    tags: ["fantasy", "adventure", "character"],
+    note: "A classic quest fantasy full of travel, danger, humour and memorable companions."
+  },
+  {
+    title: "The Giver",
+    author: "Lois Lowry",
+    description: "In a seemingly orderly community, twelve-year-old Jonas is chosen to receive memories that reveal what his society has hidden.",
+    tags: ["social", "reflective", "fast", "fantasy", "character"],
+    note: "A compact dystopian novel that raises questions about memory, choice and conformity."
+  },
+  {
+    title: "The Remarkable Journey of Coyote Sunrise",
+    author: "Dan Gemeinhart",
+    description: "Coyote and her father travel across the country in a school bus, until a discovery gives her a reason to change their route.",
+    tags: ["adventure", "emotional", "character", "contemporary"],
+    note: "A heartfelt road-trip story about family, grief and connection."
+  },
+  {
+    title: "A Wrinkle in Time",
+    author: "Madeleine L'Engle",
+    description: "Meg Murry travels through space and time with her brother and a friend to search for her missing father.",
+    tags: ["fantasy", "adventure", "character", "fast"],
+    note: "A science-fantasy adventure about courage, family and individuality."
+  }
+];
+
+const TBR_TAG_LABELS = {
+  character: "memorable, layered characters",
+  emotional: "emotional depth",
+  mystery: "mystery and clever reveals",
+  fast: "page-turning plots",
+  historical: "stories rooted in history",
+  social: "ideas about society and belonging",
+  fantasy: "imagined worlds",
+  adventure: "adventure and discovery",
+  contemporary: "modern, recognisable lives",
+  reflective: "thought-provoking storytelling"
+};
+
+function getTBRMatches() {
+  const preferences = gameStates.tbr.preferences;
+  const ranked = TBR_RECOMMENDATIONS.map(book => {
+    const matchedTags = book.tags.filter(tag => preferences[tag]);
+    const score = matchedTags.reduce((total, tag) => total + preferences[tag], 0);
+    return { ...book, score, matchedTags };
+  }).filter(book => book.score > 0);
+
+  return shuffle(ranked)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+}
+
+function renderTBRFinal(panel) {
+  const preferences = gameStates.tbr.preferences;
+  const leadingTags = Object.entries(preferences)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([tag]) => TBR_TAG_LABELS[tag]);
+
+  panel.appendChild(makeElement("span", "case-label", "YOUR READING PROFILE"));
+  panel.appendChild(makeElement("h3", "", "A shelf with your name on it."));
+  panel.appendChild(makeElement(
+    "p",
+    "tbr-profile-summary",
+    leadingTags.length
+      ? `Your answers lean towards ${leadingTags.join(", ")}.`
+      : "Your reading taste is still a mystery — let's try again."
+  ));
+  panel.appendChild(makeElement("p", "tbr-results-intro", "THREE BOOKS TO PUT ON YOUR RADAR"));
+
+  const matches = getTBRMatches();
+  const list = makeElement("div", "tbr-recommendation-list");
+
+  matches.forEach((book, index) => {
+    const card = makeElement("article", "tbr-recommendation-card");
+    const number = makeElement("span", "tbr-rec-number", `MATCH 0${index + 1}`);
+    const heading = makeElement("h4", "", book.title);
+    const author = makeElement("p", "tbr-rec-author", `BY ${book.author.toUpperCase()}`);
+    const description = makeElement("p", "tbr-rec-description", book.description);
+    const reason = makeElement(
+      "p",
+      "tbr-rec-reason",
+      `WHY IT MAY SUIT YOU: ${book.matchedTags.slice(0, 2).map(tag => TBR_TAG_LABELS[tag]).join(" + ")}.`
+    );
+    const note = makeElement("p", "tbr-rec-note", book.note);
+    card.append(number, heading, author, description, reason, note);
+    list.appendChild(card);
+  });
+
+  panel.appendChild(list);
+  panel.appendChild(makeElement(
+    "p",
+    "tbr-editor-note",
+    "These are curated suggestions, not guarantees. Check the book's themes and age guidance before choosing."
+  ));
+}
+
 /* ==========================================
    SHARED GAME ENGINE
 ========================================== */
@@ -467,10 +610,11 @@ function startGame(gameId) {
   }
 
   gameStates[gameId] = {
-    rounds: shuffle(available).slice(0, 5),
+    rounds: gameId === "tbr" ? pool : shuffle(available).slice(0, 5),
     current: 0,
     score: 0,
-    answers: []
+    answers: [],
+    preferences: {}
   };
 
   renderRound(gameId);
@@ -489,7 +633,13 @@ function renderRound(gameId) {
   if (!panel) return;
 
   if (state.current >= state.rounds.length) {
-    showFinalResult(gameId);
+    if (gameId === "tbr") {
+      panel.replaceChildren();
+      renderTBRFinal(panel);
+      addTBRFinishControls(panel);
+    } else {
+      showFinalResult(gameId);
+    }
     return;
   }
 
@@ -610,42 +760,53 @@ function renderOpinion(panel, round, gameId) {
 ========================================== */
 
 function renderTBR(panel, round) {
-  addQuestion(panel, "BOOK DOSSIER", round.title);
+  addQuestion(panel, `QUESTION ${gameStates.tbr.current + 1} OF 5`, round.prompt);
 
-  const clues = [
-    ["01 — THE PLOT", round.plot],
-    ["02 — THE CHARACTERS", round.characters],
-    ["03 — THE WRITING", round.writing]
-  ];
+  const container = makeElement("div", "quiz-options tbr-answer-options");
 
-  clues.forEach(([heading, description]) => {
-    const clue = makeElement("div", "clue");
+  round.options.forEach(option => {
+    const button = makeElement("button", "quiz-option", option.label);
+    button.type = "button";
 
-    clue.append(
-      makeElement("span", "", heading),
-      makeElement("p", "", description)
-    );
+    button.addEventListener("click", () => {
+      container.querySelectorAll("button").forEach(item => {
+        item.disabled = true;
+      });
 
-    panel.appendChild(clue);
-  });
+      option.tags.forEach(tag => {
+        gameStates.tbr.preferences[tag] =
+          (gameStates.tbr.preferences[tag] || 0) + 1;
+      });
 
-  panel.appendChild(
-    makeElement("p", "question", "Does this book pass your test?")
-  );
+      gameStates.tbr.answers.push({
+        prompt: round.prompt,
+        choice: option.label
+      });
 
-  addChoices(panel, ["ADD TO MY TBR", "NOT CONVINCED"], index => {
-    const messages = [
-      "A new addition to your reading list! Let's hope it lives up to its promise.",
-      "Your TBR list remains protected. Not every book is for everyone."
-    ];
+      const feedback = makeElement(
+        "div",
+        "game-result visible",
+        "Filed. Your reading profile is taking shape…"
+      );
+      panel.appendChild(feedback);
 
-    gameStates.tbr.answers.push({
-      prompt: round.title,
-      choice: index === 0 ? "ADD TO MY TBR" : "NOT CONVINCED"
+      const next = makeElement(
+        "button",
+        "replay-button",
+        gameStates.tbr.current === 4 ? "SEE MY BOOK MATCHES →" : "NEXT QUESTION →"
+      );
+      next.type = "button";
+      next.addEventListener("click", () => {
+        gameStates.tbr.current++;
+        renderRound("tbr");
+      });
+      panel.appendChild(next);
     });
 
-    addResponse(panel, messages[index], "tbr");
+    container.appendChild(button);
   });
+
+  panel.appendChild(container);
 }
 
 
@@ -748,6 +909,20 @@ function renderQuiz(panel, round) {
   });
 
   panel.appendChild(container);
+}
+
+
+function addTBRFinishControls(panel) {
+  const replay = makeElement("button", "replay-button", "TAKE THE TEST AGAIN ↻");
+  replay.type = "button";
+  replay.addEventListener("click", () => startGame("tbr"));
+
+  const share = makeElement("button", "replay-button game-share-button", "SHARE MY RESULTS ↗");
+  share.type = "button";
+  const status = makeElement("span", "share-status");
+  status.setAttribute("aria-live", "polite");
+  share.addEventListener("click", () => shareGameResult("tbr", share, status));
+  panel.append(replay, share, status);
 }
 
 
