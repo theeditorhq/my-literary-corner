@@ -86,7 +86,288 @@ const GAME_DATA = {
       options: ["YES", "NOT NECESSARILY"],
       responses: ["The book deserves respect!", "A film should also work as its own artistic creation."]
     }
-  ],
+  ,
+    {
+      "title": "The Borrowed Voice",
+      "story": "A narrator tells the story confidently, but later chapters reveal key details were deliberately omitted.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Can a narrator's dishonesty improve a story?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Rushed Romance",
+      "story": "Two characters fall in love after only a few conversations, leaving readers unconvinced.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Has the author earned this romance?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Forgotten Plotline",
+      "story": "A novel introduces an intriguing mystery, then barely mentions it again.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Should every major plotline receive an ending?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Perfect Hero",
+      "story": "The protagonist is kind, clever and successful at almost everything, with few flaws.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Does a hero need serious flaws?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Dramatic Misunderstanding",
+      "story": "A major conflict could be solved by one honest conversation, but the characters keep avoiding it.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Is this a legitimate plot device?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Open Ending",
+      "story": "The final chapter leaves a central question unanswered and asks readers to decide what happened.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Is an open ending satisfying?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Pointless Prologue",
+      "story": "A novel begins with a dramatic scene that has little connection to the main story until much later.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Should a prologue earn its place?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Convenient Coincidence",
+      "story": "A character escapes a difficult situation because of an unlikely coincidence.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Can coincidence rescue a plot?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Unnecessary Love Triangle",
+      "story": "A romantic rivalry distracts from a novel's central conflict.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Does this story need a love triangle?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The One-Dimensional Villain",
+      "story": "The antagonist is cruel for no clear reason and has no understandable motivation.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Should villains have understandable motives?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Flashback Problem",
+      "story": "A novel repeatedly interrupts its present-day story to explain events from years earlier.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Are frequent flashbacks a problem?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Unreliable Memory",
+      "story": "A character remembers the same event differently each time it is discussed.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Is this clever storytelling or confusing writing?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Sudden Personality Change",
+      "story": "A beloved character behaves completely differently near the end, with little explanation.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Has the character arc been mishandled?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Excessive Description",
+      "story": "Several pages describe a room before the characters finally speak.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Can description become too much?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Forgotten Consequence",
+      "story": "A character makes a major mistake, but the story moves on without showing its effects.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Should stories show the consequences of big choices?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Sequel Switch",
+      "story": "A sequel changes tone so dramatically that it feels like a different series.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Should a sequel preserve the original tone?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Symbolism Overload",
+      "story": "Ordinary objects receive repeated symbolic meaning until every detail feels like a clue.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Can a story have too much symbolism?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Unanswered Question",
+      "story": "A novel raises fascinating questions but deliberately resolves only one.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Must a novel answer every question it raises?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Multiple Perspectives",
+      "story": "A story switches between many narrators, each revealing a different version of events.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Do multiple narrators strengthen a novel?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    },
+    {
+      "title": "The Emotional Shortcut",
+      "story": "A novel expects readers to grieve for a character they barely had time to know.",
+      "detail": "CHARGES: Reader expectations · Storytelling choices",
+      "question": "Can a story demand emotion before earning it?",
+      "options": [
+        "GUILTY",
+        "NOT GUILTY"
+      ],
+      "responses": [
+        "The prosecution rests. The story needed a stronger choice.",
+        "The defence wins. There is a case to be made for creative freedom."
+      ]
+    }
+],
 
   tbr: [
     {
@@ -223,7 +504,538 @@ const GAME_DATA = {
         { label: "Seeing a familiar part of history from a new angle.", tags: ["historical", "social"] },
         { label: "Finding out what is possible in an unfamiliar world.", tags: ["fantasy", "adventure"] }
       ]
-    }  ],
+    }  ,
+    {
+      "prompt": "Which conflict would hold your attention?",
+      "options": [
+        {
+          "label": "A family divided by old choices.",
+          "tags": [
+            "character",
+            "emotional"
+          ]
+        },
+        {
+          "label": "A mystery nobody can solve.",
+          "tags": [
+            "mystery",
+            "fast"
+          ]
+        },
+        {
+          "label": "A community challenging an unfair system.",
+          "tags": [
+            "social",
+            "historical"
+          ]
+        },
+        {
+          "label": "A hero facing an impossible quest.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "What makes a fictional world feel alive?",
+      "options": [
+        {
+          "label": "Believable relationships and distinct voices.",
+          "tags": [
+            "character",
+            "emotional"
+          ]
+        },
+        {
+          "label": "Clues hidden in ordinary details.",
+          "tags": [
+            "mystery",
+            "fast"
+          ]
+        },
+        {
+          "label": "Customs, politics and a vivid sense of place.",
+          "tags": [
+            "historical",
+            "social"
+          ]
+        },
+        {
+          "label": "Unusual creatures and imaginative rules.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "What would you rather uncover?",
+      "options": [
+        {
+          "label": "Why a family stopped speaking years ago.",
+          "tags": [
+            "character",
+            "mystery"
+          ]
+        },
+        {
+          "label": "Who has been telling the truth.",
+          "tags": [
+            "mystery",
+            "fast"
+          ]
+        },
+        {
+          "label": "How the past shaped a generation.",
+          "tags": [
+            "historical",
+            "social"
+          ]
+        },
+        {
+          "label": "What lies beyond a map's edge.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "Which book-club conversation sounds best?",
+      "options": [
+        {
+          "label": "Whether a character made the right choice.",
+          "tags": [
+            "character",
+            "reflective"
+          ]
+        },
+        {
+          "label": "How the author hid the big reveal.",
+          "tags": [
+            "mystery",
+            "fast"
+          ]
+        },
+        {
+          "label": "The real-world issues behind the story.",
+          "tags": [
+            "social",
+            "historical"
+          ]
+        },
+        {
+          "label": "The possibilities of its imagined world.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "Pick a narrative journey.",
+      "options": [
+        {
+          "label": "A relationship changing over many years.",
+          "tags": [
+            "character",
+            "emotional",
+            "reflective"
+          ]
+        },
+        {
+          "label": "A race to discover the truth.",
+          "tags": [
+            "mystery",
+            "fast"
+          ]
+        },
+        {
+          "label": "A life shaped by a turning point in history.",
+          "tags": [
+            "historical",
+            "social"
+          ]
+        },
+        {
+          "label": "A journey into a strange new land.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "What kind of tension do you enjoy?",
+      "options": [
+        {
+          "label": "Unspoken feelings between people.",
+          "tags": [
+            "character",
+            "emotional"
+          ]
+        },
+        {
+          "label": "A secret that could unravel everything.",
+          "tags": [
+            "mystery",
+            "fast"
+          ]
+        },
+        {
+          "label": "A society on the brink of change.",
+          "tags": [
+            "social",
+            "historical"
+          ]
+        },
+        {
+          "label": "A dangerous challenge in an unfamiliar world.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "Which setting would you explore?",
+      "options": [
+        {
+          "label": "A modern city full of intersecting lives.",
+          "tags": [
+            "contemporary",
+            "character"
+          ]
+        },
+        {
+          "label": "A town during a defining historical moment.",
+          "tags": [
+            "historical",
+            "social"
+          ]
+        },
+        {
+          "label": "A kingdom with strange traditions.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        },
+        {
+          "label": "A quiet place hiding a complicated past.",
+          "tags": [
+            "mystery",
+            "reflective"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "What makes a protagonist memorable?",
+      "options": [
+        {
+          "label": "Their contradictions and inner life.",
+          "tags": [
+            "character",
+            "reflective"
+          ]
+        },
+        {
+          "label": "Their sharp mind and determination.",
+          "tags": [
+            "mystery",
+            "fast"
+          ]
+        },
+        {
+          "label": "How they respond to injustice.",
+          "tags": [
+            "social",
+            "emotional"
+          ]
+        },
+        {
+          "label": "Their courage in the unknown.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "Choose your ideal chapter-ending feeling.",
+      "options": [
+        {
+          "label": "I understand this character more.",
+          "tags": [
+            "character",
+            "emotional"
+          ]
+        },
+        {
+          "label": "I need to know what happens next.",
+          "tags": [
+            "mystery",
+            "fast"
+          ]
+        },
+        {
+          "label": "That gives me something to consider.",
+          "tags": [
+            "social",
+            "reflective"
+          ]
+        },
+        {
+          "label": "I want to explore this world further.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "Which theme would you explore?",
+      "options": [
+        {
+          "label": "Family, loyalty and belonging.",
+          "tags": [
+            "character",
+            "emotional"
+          ]
+        },
+        {
+          "label": "Truth, deception and memory.",
+          "tags": [
+            "mystery",
+            "fast",
+            "reflective"
+          ]
+        },
+        {
+          "label": "Power, identity and social change.",
+          "tags": [
+            "social",
+            "historical"
+          ]
+        },
+        {
+          "label": "Courage, discovery and possibility.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "What storytelling do you prefer?",
+      "options": [
+        {
+          "label": "Intimate and character-focused.",
+          "tags": [
+            "character",
+            "emotional"
+          ]
+        },
+        {
+          "label": "Layered, with clues that connect.",
+          "tags": [
+            "mystery",
+            "fast"
+          ]
+        },
+        {
+          "label": "Wide-ranging, with a historical backdrop.",
+          "tags": [
+            "historical",
+            "social"
+          ]
+        },
+        {
+          "label": "Imaginative, with room for wonder.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "Choose a bookish promise.",
+      "options": [
+        {
+          "label": "You'll care deeply about the people.",
+          "tags": [
+            "character",
+            "emotional"
+          ]
+        },
+        {
+          "label": "Nothing is as it first appears.",
+          "tags": [
+            "mystery",
+            "fast"
+          ]
+        },
+        {
+          "label": "You'll see an issue in a new light.",
+          "tags": [
+            "social",
+            "reflective"
+          ]
+        },
+        {
+          "label": "You'll be transported somewhere extraordinary.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "What would you forgive a novel for?",
+      "options": [
+        {
+          "label": "A slow start if the characters are excellent.",
+          "tags": [
+            "character",
+            "reflective"
+          ]
+        },
+        {
+          "label": "A complicated plot if the reveal is worth it.",
+          "tags": [
+            "mystery",
+            "fast"
+          ]
+        },
+        {
+          "label": "A challenging subject if it feels meaningful.",
+          "tags": [
+            "social",
+            "historical"
+          ]
+        },
+        {
+          "label": "A strange beginning if the world is compelling.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "Which relationship interests you most?",
+      "options": [
+        {
+          "label": "Siblings with a complicated history.",
+          "tags": [
+            "character",
+            "emotional"
+          ]
+        },
+        {
+          "label": "Rivals who know more than they admit.",
+          "tags": [
+            "mystery",
+            "fast"
+          ]
+        },
+        {
+          "label": "People united by a shared struggle.",
+          "tags": [
+            "social",
+            "historical"
+          ]
+        },
+        {
+          "label": "An unlikely team on a dangerous journey.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "What should your next book leave you with?",
+      "options": [
+        {
+          "label": "A lasting attachment to its characters.",
+          "tags": [
+            "character",
+            "emotional"
+          ]
+        },
+        {
+          "label": "The satisfaction of a mystery solved.",
+          "tags": [
+            "mystery",
+            "fast"
+          ]
+        },
+        {
+          "label": "A new perspective on society.",
+          "tags": [
+            "social",
+            "reflective"
+          ]
+        },
+        {
+          "label": "A sense of wonder and possibility.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "prompt": "Which story would you tell a friend about?",
+      "options": [
+        {
+          "label": "A family saga that felt incredibly real.",
+          "tags": [
+            "character",
+            "emotional"
+          ]
+        },
+        {
+          "label": "A twist-filled mystery I couldn't put down.",
+          "tags": [
+            "mystery",
+            "fast"
+          ]
+        },
+        {
+          "label": "A powerful story rooted in history.",
+          "tags": [
+            "historical",
+            "social"
+          ]
+        },
+        {
+          "label": "An imaginative adventure I escaped into.",
+          "tags": [
+            "fantasy",
+            "adventure"
+          ]
+        }
+      ]
+    }
+],
 
   blind: [
     {
@@ -286,7 +1098,128 @@ const GAME_DATA = {
       hint: "History · Mystery · Memory",
       reveal: "A mystery rooted in memory and the past."
     }
-  ],
+  ,
+    {
+      "title": "The House of Names",
+      "description": "A family returns to an ancestral home, where old stories and long-kept tensions surface.",
+      "hint": "Family drama · Memory · Secrets",
+      "reveal": "A layered story about the past shaping the present."
+    },
+    {
+      "title": "The Last Train North",
+      "description": "A traveller boards a train and realises every passenger seems connected to one missing person.",
+      "hint": "Mystery · Suspense · Hidden connections",
+      "reveal": "A mystery built around clues and hidden connections."
+    },
+    {
+      "title": "The Mapmaker's Daughter",
+      "description": "A young cartographer inherits unfinished maps pointing towards places erased from official records.",
+      "hint": "Adventure · History · Discovery",
+      "reveal": "An adventure about discovery and the stories we overlook."
+    },
+    {
+      "title": "A City of Small Promises",
+      "description": "Neighbours struggle to protect their community in a rapidly changing city.",
+      "hint": "Contemporary fiction · Community · Change",
+      "reveal": "A character-led story about community and belonging."
+    },
+    {
+      "title": "The Winter Archive",
+      "description": "A student finds a diary that challenges the accepted account of a local historical event.",
+      "hint": "Family drama · Memory · Secrets",
+      "reveal": "A layered story about the past shaping the present."
+    },
+    {
+      "title": "The Orchard at the Edge",
+      "description": "A newcomer takes a job at a remote orchard where workers share an unspoken history.",
+      "hint": "Mystery · Suspense · Hidden connections",
+      "reveal": "A mystery built around clues and hidden connections."
+    },
+    {
+      "title": "The Glass Kingdom",
+      "description": "An apprentice discovers that the kingdom's most valuable invention has a dangerous secret.",
+      "hint": "Adventure · History · Discovery",
+      "reveal": "An adventure about discovery and the stories we overlook."
+    },
+    {
+      "title": "The Names We Carry",
+      "description": "Two cousins discover how differently they understand the same family past.",
+      "hint": "Contemporary fiction · Community · Change",
+      "reveal": "A character-led story about community and belonging."
+    },
+    {
+      "title": "The Unfinished Portrait",
+      "description": "An art student completes a portrait, but everyone connected to it remembers the subject differently.",
+      "hint": "Family drama · Memory · Secrets",
+      "reveal": "A layered story about the past shaping the present."
+    },
+    {
+      "title": "The Island of Borrowed Time",
+      "description": "Visitors arrive on an island where the locals measure time in an unusual way.",
+      "hint": "Mystery · Suspense · Hidden connections",
+      "reveal": "A mystery built around clues and hidden connections."
+    },
+    {
+      "title": "Letters from the Blue Room",
+      "description": "Unsent letters connect strangers who lived in the same building decades apart.",
+      "hint": "Adventure · History · Discovery",
+      "reveal": "An adventure about discovery and the stories we overlook."
+    },
+    {
+      "title": "The Keeper of Lost Things",
+      "description": "A shopkeeper collects objects people leave behind and tries to reunite them with their owners.",
+      "hint": "Contemporary fiction · Community · Change",
+      "reveal": "A character-led story about community and belonging."
+    },
+    {
+      "title": "When the River Changed",
+      "description": "A town debates what to preserve when a development project threatens its future.",
+      "hint": "Family drama · Memory · Secrets",
+      "reveal": "A layered story about the past shaping the present."
+    },
+    {
+      "title": "The Clockmaker's Secret",
+      "description": "An apprentice notices that one old machine behaves unlike anything else in the workshop.",
+      "hint": "Mystery · Suspense · Hidden connections",
+      "reveal": "A mystery built around clues and hidden connections."
+    },
+    {
+      "title": "A Season of Strangers",
+      "description": "A student at a new school slowly learns what lies beneath its polished reputation.",
+      "hint": "Adventure · History · Discovery",
+      "reveal": "An adventure about discovery and the stories we overlook."
+    },
+    {
+      "title": "The Paper Bridge",
+      "description": "A journalist investigates a decades-old decision that changed two neighbouring communities.",
+      "hint": "Contemporary fiction · Community · Change",
+      "reveal": "A character-led story about community and belonging."
+    },
+    {
+      "title": "Beyond the Orchard Wall",
+      "description": "A curious child discovers a hidden path leading to a world governed by unfamiliar rules.",
+      "hint": "Family drama · Memory · Secrets",
+      "reveal": "A layered story about the past shaping the present."
+    },
+    {
+      "title": "The Sunday Table",
+      "description": "Three generations meet every week, until one announcement changes their family tradition.",
+      "hint": "Mystery · Suspense · Hidden connections",
+      "reveal": "A mystery built around clues and hidden connections."
+    },
+    {
+      "title": "The Second Notebook",
+      "description": "A writer finds a notebook containing a detailed account of events that have not happened yet.",
+      "hint": "Adventure · History · Discovery",
+      "reveal": "An adventure about discovery and the stories we overlook."
+    },
+    {
+      "title": "The People of Platform Six",
+      "description": "Regular commuters begin recognising one another, and a small kindness changes their routines.",
+      "hint": "Contemporary fiction · Community · Change",
+      "reveal": "A character-led story about community and belonging."
+    }
+],
 
   hot: [
     {
@@ -329,7 +1262,148 @@ const GAME_DATA = {
       statement: "Reading classics should be an experience, not a compulsory achievement.",
       responses: ["WELL SAID! Reading should involve genuine curiosity.", "THE CLASSICS DEFENCE! Sometimes compulsory reading introduces unexpected favourites."]
     }
-  ],
+  ,
+    {
+      "statement": "A protagonist must be interesting, not necessarily likeable.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "An ending that explains everything can weaken a novel.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "Books should not need a shocking twist to be memorable.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "An excellent supporting cast can rescue an ordinary plot.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "Reading slowly can be more rewarding than finishing quickly.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "A sequel should have a reason to exist beyond popularity.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "Adaptations should capture a book's spirit, not copy every scene.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "A narrator's voice matters as much as the events of the plot.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "Some books are better discussed than reread.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "A predictable story can still be beautifully told.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "World-building is wasted if readers do not care about the characters.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "A short novel can leave a deeper impression than a long one.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "An ambiguous ending is not automatically a clever ending.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "Authors should be allowed to write unlikeable protagonists.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "An emotional scene works best when the story has earned it.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "Too many subplots can make a novel feel unfocused.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "A book's setting can be as important as its protagonist.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "Readers are allowed to abandon books without finishing them.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "Literary awards should not decide what ordinary readers enjoy.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    },
+    {
+      "statement": "A memorable first sentence creates expectations the rest must meet.",
+      "responses": [
+        "YOU AGREE! There's a strong case for that position.",
+        "YOU DISAGREE! The opposite view deserves a hearing too."
+      ]
+    }
+],
 
   guess: [
     {
@@ -392,7 +1466,208 @@ const GAME_DATA = {
       answer: 1,
       explanation: "The Old Man and the Sea was written by Ernest Hemingway."
     }
-  ],
+  ,
+    {
+      "question": "Which novel follows Scout Finch in a small Alabama town?",
+      "options": [
+        "To Kill a Mockingbird",
+        "The Color Purple",
+        "Little Women"
+      ],
+      "answer": 0,
+      "explanation": "To Kill a Mockingbird by Harper Lee."
+    },
+    {
+      "question": "Who wrote The Secret Garden?",
+      "options": [
+        "Louisa May Alcott",
+        "Frances Hodgson Burnett",
+        "E. B. White"
+      ],
+      "answer": 1,
+      "explanation": "The Secret Garden was written by Frances Hodgson Burnett."
+    },
+    {
+      "question": "Which novel features the March sisters?",
+      "options": [
+        "Little Women",
+        "Anne of Green Gables",
+        "Jane Eyre"
+      ],
+      "answer": 0,
+      "explanation": "Little Women by Louisa May Alcott."
+    },
+    {
+      "question": "Who wrote The Lion, the Witch and the Wardrobe?",
+      "options": [
+        "J. R. R. Tolkien",
+        "C. S. Lewis",
+        "Philip Pullman"
+      ],
+      "answer": 1,
+      "explanation": "The Lion, the Witch and the Wardrobe was written by C. S. Lewis."
+    },
+    {
+      "question": "Which novel follows Auggie starting at a new school?",
+      "options": [
+        "Wonder",
+        "Holes",
+        "Bridge to Terabithia"
+      ],
+      "answer": 0,
+      "explanation": "Wonder by R. J. Palacio."
+    },
+    {
+      "question": "Who wrote The Diary of a Young Girl?",
+      "options": [
+        "Malala Yousafzai",
+        "Anne Frank",
+        "Miep Gies"
+      ],
+      "answer": 1,
+      "explanation": "The Diary of a Young Girl is by Anne Frank."
+    },
+    {
+      "question": "Which novel features Huckleberry Finn?",
+      "options": [
+        "The Adventures of Tom Sawyer",
+        "The Adventures of Huckleberry Finn",
+        "Treasure Island"
+      ],
+      "answer": 1,
+      "explanation": "The Adventures of Huckleberry Finn by Mark Twain."
+    },
+    {
+      "question": "Who wrote Matilda?",
+      "options": [
+        "Roald Dahl",
+        "Michael Morpurgo",
+        "David Walliams"
+      ],
+      "answer": 0,
+      "explanation": "Matilda was written by Roald Dahl."
+    },
+    {
+      "question": "Which novel follows Anne Shirley on Prince Edward Island?",
+      "options": [
+        "Heidi",
+        "Anne of Green Gables",
+        "Pollyanna"
+      ],
+      "answer": 1,
+      "explanation": "Anne of Green Gables by L. M. Montgomery."
+    },
+    {
+      "question": "Who wrote The Hunger Games?",
+      "options": [
+        "Veronica Roth",
+        "Suzanne Collins",
+        "Cassandra Clare"
+      ],
+      "answer": 1,
+      "explanation": "The Hunger Games was written by Suzanne Collins."
+    },
+    {
+      "question": "Which novel features Ponyboy Curtis?",
+      "options": [
+        "The Outsiders",
+        "The Catcher in the Rye",
+        "Lord of the Flies"
+      ],
+      "answer": 0,
+      "explanation": "The Outsiders by S. E. Hinton."
+    },
+    {
+      "question": "Who wrote The Boy in the Striped Pyjamas?",
+      "options": [
+        "John Boyne",
+        "Markus Zusak",
+        "Michael Morpurgo"
+      ],
+      "answer": 0,
+      "explanation": "The Boy in the Striped Pyjamas was written by John Boyne."
+    },
+    {
+      "question": "Which novel follows a young orphan named Pip?",
+      "options": [
+        "Oliver Twist",
+        "Great Expectations",
+        "David Copperfield"
+      ],
+      "answer": 1,
+      "explanation": "Great Expectations by Charles Dickens."
+    },
+    {
+      "question": "Who wrote The House on Mango Street?",
+      "options": [
+        "Sandra Cisneros",
+        "Toni Morrison",
+        "Maya Angelou"
+      ],
+      "answer": 0,
+      "explanation": "The House on Mango Street was written by Sandra Cisneros."
+    },
+    {
+      "question": "Which book features Willy Wonka's chocolate factory?",
+      "options": [
+        "James and the Giant Peach",
+        "Charlie and the Chocolate Factory",
+        "The BFG"
+      ],
+      "answer": 1,
+      "explanation": "Charlie and the Chocolate Factory by Roald Dahl."
+    },
+    {
+      "question": "Who wrote The Fault in Our Stars?",
+      "options": [
+        "John Green",
+        "Nicholas Sparks",
+        "Rick Riordan"
+      ],
+      "answer": 0,
+      "explanation": "The Fault in Our Stars was written by John Green."
+    },
+    {
+      "question": "Which novel follows Jonas in a tightly controlled community?",
+      "options": [
+        "The Giver",
+        "Divergent",
+        "The Maze Runner"
+      ],
+      "answer": 0,
+      "explanation": "The Giver by Lois Lowry."
+    },
+    {
+      "question": "Who wrote Things Fall Apart?",
+      "options": [
+        "Chinua Achebe",
+        "Cyprian Ekwensi",
+        "Chimamanda Ngozi Adichie"
+      ],
+      "answer": 0,
+      "explanation": "Things Fall Apart was written by Chinua Achebe."
+    },
+    {
+      "question": "Which novel features Hercule Poirot?",
+      "options": [
+        "The Hound of the Baskervilles",
+        "Murder on the Orient Express",
+        "The Moonstone"
+      ],
+      "answer": 1,
+      "explanation": "Murder on the Orient Express by Agatha Christie."
+    },
+    {
+      "question": "Who wrote The Hobbit?",
+      "options": [
+        "C. S. Lewis",
+        "J. R. R. Tolkien",
+        "Ursula K. Le Guin"
+      ],
+      "answer": 1,
+      "explanation": "The Hobbit was written by J. R. R. Tolkien."
+    }
+],
 
   character: [
     {
@@ -465,7 +1740,268 @@ const GAME_DATA = {
       options: ["JUSTIFIED", "UNFAIR"],
       responses: ["Growth sometimes requires difficult decisions.", "Promises should mean something."]
     }
-  ]
+  ,
+    {
+      "title": "The Borrowed Courage",
+      "story": "A character takes credit for a brave decision actually made by a friend who wanted to stay anonymous.",
+      "question": "Is the character protecting someone or stealing recognition?",
+      "options": [
+        "PROTECTING",
+        "TAKING CREDIT"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Unwanted Heir",
+      "story": "A character inherits a responsibility they never asked for, while everyone assumes they should accept it.",
+      "question": "Are they obligated to take the role?",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Careful Liar",
+      "story": "A character tells a small lie to spare a friend embarrassment, but it grows harder to maintain.",
+      "question": "Was the first lie justified?",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Changed Friend",
+      "story": "A childhood friend returns with different values, making the old friendship difficult to recognise.",
+      "question": "Should loyalty survive major change?",
+      "options": [
+        "YES",
+        "NOT ALWAYS"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Quiet Achiever",
+      "story": "A character avoids recognition, allowing others to take credit for their work.",
+      "question": "Is staying quiet admirable or unfair to themselves?",
+      "options": [
+        "ADMIRABLE",
+        "UNFAIR"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Protective Sibling",
+      "story": "An older sibling makes decisions for a younger one, believing experience gives them the right.",
+      "question": "Is protection becoming control?",
+      "options": [
+        "PROTECTION",
+        "CONTROL"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Convenient Friend",
+      "story": "A character appears whenever they need help but disappears when friends need support.",
+      "question": "Can the friendship be repaired?",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Reluctant Truth-Teller",
+      "story": "A character reveals a truth that will hurt someone but may prevent a larger misunderstanding.",
+      "question": "Was telling the truth right?",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Ambitious Outsider",
+      "story": "A newcomer succeeds quickly, creating resentment among people who have been there longer.",
+      "question": "Are the others justified in resenting them?",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Forgiving Rival",
+      "story": "A character forgives a former rival, but friends believe the decision shows weakness.",
+      "question": "Is forgiveness a sign of strength?",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Absent Friend",
+      "story": "A character misses an important moment because of a private problem they have not shared.",
+      "question": "Should their friends forgive them?",
+      "options": [
+        "YES",
+        "IT DEPENDS"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Reluctant Leader",
+      "story": "A capable character refuses leadership, even though the group needs direction.",
+      "question": "Are they avoiding responsibility?",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Public Apology",
+      "story": "A character apologises publicly, but the person they hurt wanted a private conversation.",
+      "question": "Does the apology count?",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Unfair Comparison",
+      "story": "A character compares achievements with a sibling and begins treating them as a rival.",
+      "question": "Who is responsible for the tension?",
+      "options": [
+        "THE CHARACTER",
+        "THE FAMILY"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Secret Ambition",
+      "story": "A character hides an important dream because family expects them to follow another path.",
+      "question": "Should they reveal it?",
+      "options": [
+        "YES",
+        "NOT YET"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Loyal Witness",
+      "story": "A character supports a friend in public but privately believes the friend made a serious mistake.",
+      "question": "Is that loyalty or dishonesty?",
+      "options": [
+        "LOYALTY",
+        "DISHONESTY"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Second Chance",
+      "story": "A character who once let everyone down gets another opportunity to prove themselves.",
+      "question": "Should the group trust them again?",
+      "options": [
+        "YES",
+        "NOT IMMEDIATELY"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Unseen Contributor",
+      "story": "A character does much of the work behind a group success but receives little recognition.",
+      "question": "Should they confront the group?",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Divided Promise",
+      "story": "A character makes promises to two people whose needs eventually conflict.",
+      "question": "Which promise should matter more?",
+      "options": [
+        "THE FIRST PROMISE",
+        "THE GREATER NEED"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    },
+    {
+      "title": "The Returning Mentor",
+      "story": "A former mentor expects the character to follow old advice despite changed circumstances.",
+      "question": "Should the character still listen?",
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "responses": [
+        "There is a thoughtful case for that position.",
+        "The other side has a strong argument too."
+      ]
+    }
+]
 };
 
 
