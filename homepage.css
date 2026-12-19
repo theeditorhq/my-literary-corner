@@ -1657,3 +1657,65 @@
 .home-page .latest-grid > a.latest-card:hover {
   transform:translateY(-5px) rotate(0deg);
 }
+
+
+/* LIQUID GLASS — homepage cards and calls to action */
+.home-page .department-card,
+.home-page .latest-grid > a.latest-card,
+.home-page .featured-article {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255,248,236,.70) !important;
+  background-image: linear-gradient(145deg, rgba(255,255,255,.58), rgba(255,255,255,.12) 54%, rgba(101,112,75,.06)) !important;
+  border: 1px solid rgba(255,255,255,.78) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 9px 25px rgba(38,31,29,.10), inset 0 1px 0 rgba(255,255,255,.85) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.22);
+  backdrop-filter: blur(14px) saturate(1.22);
+}
+.home-page .department-card::before,
+.home-page .latest-grid > a.latest-card::before {
+  pointer-events: none;
+  background: linear-gradient(110deg, rgba(255,255,255,.58), rgba(255,255,255,.08)) !important;
+  border: 1px solid rgba(255,255,255,.5) !important;
+  border-radius: 999px;
+  height: 10px;
+  top: 9px;
+  left: 14px;
+  width: 42px;
+  opacity: .78;
+}
+.home-page .department-card-featured,
+.home-page .latest-grid > a.latest-card.latest-card-accent {
+  background-color: rgba(233,189,85,.40) !important;
+}
+.home-page .department-card:hover,
+.home-page .latest-grid > a.latest-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 15px 32px rgba(38,31,29,.15), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+.home-page .hero-button,
+.home-page .promo-button,
+.home-page .archive-badge,
+.home-page .article-link {
+  border-radius: 999px;
+  padding: 13px 22px;
+  -webkit-backdrop-filter: blur(12px) saturate(1.25);
+  backdrop-filter: blur(12px) saturate(1.25);
+}
+.home-page .hero-button,
+.home-page .promo-button {
+  border: 1px solid rgba(255,255,255,.42);
+  box-shadow: 0 7px 18px rgba(38,31,29,.18), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.home-page .hero-button:hover,
+.home-page .promo-button:hover,
+.home-page .archive-badge:hover,
+.home-page .article-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 24px rgba(38,31,29,.18), inset 0 1px 0 rgba(255,255,255,.5);
+}
+@media (max-width:760px) {
+  .home-page .department-card,
+  .home-page .latest-grid > a.latest-card { border-radius: 10px !important; }
+}
