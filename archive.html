@@ -120,26 +120,30 @@
  [search, category, sort].forEach(control => control.addEventListener('input', render));
  [category, sort].forEach(control => control.addEventListener('change', render));
 
- // Put the search field in a real form so mobile keyboards' Search action submits it.
+ // Apply the search, close the mobile keyboard, then move the results into view.
+ const showSearchResults = () => {
+  render();
+  search.blur();
+
+  // Wait for the on-screen keyboard to finish closing before calculating the scroll.
+  window.setTimeout(() => {
+   const target = document.getElementById('archive-summary');
+   const top = target.getBoundingClientRect().top + window.pageYOffset - 18;
+   window.scrollTo({ top, behavior: 'smooth' });
+  }, 450);
+ };
+
  const searchForm = document.getElementById('archive-search-form');
  searchForm.addEventListener('submit', event => {
   event.preventDefault();
-  render();
-  search.blur();
-  requestAnimationFrame(() => {
-   document.getElementById('archive-summary').scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
-   });
-  });
+  showSearchResults();
  });
 
- // Fallback for keyboards that send Enter without submitting the form.
+ // Some Android keyboards send Enter as a key event instead of form submission.
  search.addEventListener('keydown', event => {
   if (event.key === 'Enter') {
    event.preventDefault();
-   render();
-   search.blur();
+   showSearchResults();
   }
  });
 
