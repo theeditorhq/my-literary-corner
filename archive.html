@@ -35,29 +35,29 @@
 <section class="archive-hero">
 <span class="archive-kicker">THE COMPLETE EDITORIAL INDEX</span>
 <h1>The<br><em>Archive.</em></h1>
-<p>Search by title or filter by department.</p>
+<p>Find a story by title, author or subject.</p>
 <span class="archive-count" id="archive-count">3 PUBLISHED ARTICLES</span>
 </section>
 <section class="archive-tools" aria-label="Find an article">
-<div><label for="archive-search">Search the archive</label><input id="archive-search" type="search" placeholder="Try a title, author or topic…" autocomplete="off"></div>
+<div><label for="archive-search">Search the archive</label><input id="archive-search" type="search" placeholder="Search titles, authors or topics…" autocomplete="off"></div>
 <div><label for="archive-category">Department</label><select id="archive-category"><option value="all">All departments</option><option value="Book Reviews">Book Reviews</option><option value="Character Studies">Character Studies</option><option value="Literary Debates">Literary Debates</option></select></div>
 <div><label for="archive-sort">Sort by</label><select id="archive-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></div>
 </section>
 <div class="archive-summary"><span id="archive-results" aria-live="polite">Showing 3 articles</span><span>Published pieces only.</span></div>
 <section class="archive-grid" id="archive-grid" aria-label="Published articles">
-<a class="archive-card" href="half-of-a-yellow-sun.html" data-category="Book Reviews" data-date="2026-12-05" data-title="Half of a Yellow Sun: A Review" data-search="chimamanda ngozi adichie fiction novel character development storytelling nigeria war">
+<a class="archive-card" href="half-of-a-yellow-sun.html" data-category="Book Reviews" data-date="2026-12-05" data-title="Half of a Yellow Sun: A Review" data-author="Chimamanda Ngozi Adichie" data-search="fiction novel character development storytelling nigeria war">
 <span class="archive-card-meta"><span>BOOK REVIEWS</span><span>·</span><time datetime="2026-12-05">DECEMBER 2026</time></span>
 <h2>Half of a Yellow Sun: A Review</h2>
 <p>A reflection on Chimamanda Ngozi Adichie's remarkable novel, its unforgettable characters and the human stories at its heart.</p>
 <span class="archive-card-cta">READ THE REVIEW ↗</span>
 </a>
-<a class="archive-card" href="ugwu.html" data-category="Character Studies" data-date="2026-12-12" data-title="Ugwu" data-search="half of a yellow sun chimamanda ngozi adichie character study biafra war curiosity loyalty moral complexity">
+<a class="archive-card" href="ugwu.html" data-category="Character Studies" data-date="2026-12-12" data-title="Ugwu" data-author="Chimamanda Ngozi Adichie" data-search="half of a yellow sun character study biafra war curiosity loyalty moral complexity">
 <span class="archive-card-meta"><span>CHARACTER STUDIES</span><span>·</span><time datetime="2026-12-12">DECEMBER 2026</time></span>
 <h2>Ugwu</h2>
 <p>A character study of the curious village boy whose journey through war, moral complexity and writing leaves us with difficult questions.</p>
 <span class="archive-card-cta">READ THE CHARACTER STUDY ↗</span>
 </a>
-<a class="archive-card" href="literary-debates.html" data-category="Literary Debates" data-date="2026-12-12" data-title="Can a good character be a bad person?" data-search="literary debate morality intentions actions consequences fictional characters good person">
+<a class="archive-card" href="debate-001.html" data-category="Literary Debates" data-date="2026-12-12" data-title="Can a good character be a bad person?" data-search="literary debate morality intentions actions consequences fictional characters good person">
 <span class="archive-card-meta"><span>LITERARY DEBATES</span><span>·</span><time datetime="2026-12-12">DECEMBER 2026</time></span>
 <h2>Can a good character be a bad person?</h2>
 <p>A question about morality in literature: should we judge characters by their actions, intentions or the consequences of their choices?</p>
@@ -83,10 +83,27 @@
  const empty = document.getElementById('archive-empty');
  const results = document.getElementById('archive-results');
  const count = document.getElementById('archive-count');
+ const normalize = value => (value || '')
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, ' ')
+  .trim()
+  .replace(/\s+/g, ' ');
+
+ count.textContent = cards.length + ' PUBLISHED ' + (cards.length === 1 ? 'ARTICLE' : 'ARTICLES');
+
  const render = () => {
-  const term = search.value.trim().toLowerCase();
+  const terms = normalize(search.value).split(' ').filter(Boolean);
   const filtered = cards.filter(card => {
-   const matchesTerm = (card.dataset.search + ' ' + card.dataset.title).toLowerCase().includes(term);
+   const searchable = normalize([
+    card.dataset.title,
+    card.dataset.author,
+    card.dataset.category,
+    card.dataset.search,
+    card.textContent
+   ].join(' '));
+   const matchesTerm = terms.every(term => searchable.includes(term));
    const matchesCategory = category.value === 'all' || card.dataset.category === category.value;
    return matchesTerm && matchesCategory;
   });
