@@ -117,17 +117,22 @@
   empty.hidden = filtered.length !== 0;
   results.textContent = 'Showing ' + filtered.length + ' of ' + cards.length + (cards.length === 1 ? ' article' : ' articles');
  };
- [search, category, sort].forEach(control => control.addEventListener('input', render));
- [category, sort].forEach(control => control.addEventListener('change', render));
+ search.addEventListener('input', render);
+ sort.addEventListener('change', render);
 
  // Scroll to the results while Android closes its keyboard, then immediately
  // hand scrolling control back to the user as soon as they touch the page.
  let searchScrollTimer = null;
+ let categoryScrollTimer = null;
 
  const stopSearchAutoScroll = () => {
   if (searchScrollTimer) {
    window.clearInterval(searchScrollTimer);
    searchScrollTimer = null;
+  }
+  if (categoryScrollTimer) {
+   window.clearTimeout(categoryScrollTimer);
+   categoryScrollTimer = null;
   }
  };
 
@@ -136,8 +141,19 @@
   if (!target) return;
 
   const targetTop = target.getBoundingClientRect().top + window.pageYOffset - 20;
-  window.scrollTo({ top: Math.max(0, targetTop), left: 0, behavior: 'auto' });
+  window.scrollTo({ top: Math.max(0, targetTop), left: 0, behavior: 'smooth' });
  };
+
+ // Selecting a department should bring the filtered cards into view too.
+ // Wait briefly for the native mobile select menu to close before scrolling.
+ category.addEventListener('change', () => {
+  render();
+  stopSearchAutoScroll();
+  categoryScrollTimer = window.setTimeout(() => {
+   categoryScrollTimer = null;
+   scrollToResults();
+  }, 180);
+ });
 
  const showSearchResults = () => {
   render();
