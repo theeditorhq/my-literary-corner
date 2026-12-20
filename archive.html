@@ -119,6 +119,16 @@
  };
  [search, category, sort].forEach(control => control.addEventListener('input', render));
  [category, sort].forEach(control => control.addEventListener('change', render));
+
+ // Let the keyboard's Search/Enter action dismiss the keyboard and show the results.
+ search.addEventListener('keydown', event => {
+  if (event.key === 'Enter') {
+   event.preventDefault();
+   render();
+   search.blur();
+  }
+ });
+
  render();
 })();
 </script>
