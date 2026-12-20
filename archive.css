@@ -167,3 +167,9 @@
   color:#702C3B;
   text-decoration:none !important;
 }
+
+/* Keep filtered archive cards hidden even when broader card styles set display. */
+.archive-page .archive-card[hidden],
+.archive-page .archive-empty[hidden] {
+  display: none !important;
+}
