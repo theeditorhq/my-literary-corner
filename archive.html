@@ -120,8 +120,16 @@
  [search, category, sort].forEach(control => control.addEventListener('input', render));
  [category, sort].forEach(control => control.addEventListener('change', render));
 
- // Scroll only after Android has finished resizing the page for its keyboard.
+ // Scroll to the results while Android closes its keyboard, then immediately
+ // hand scrolling control back to the user as soon as they touch the page.
  let searchScrollTimer = null;
+
+ const stopSearchAutoScroll = () => {
+  if (searchScrollTimer) {
+   window.clearInterval(searchScrollTimer);
+   searchScrollTimer = null;
+  }
+ };
 
  const scrollToResults = () => {
   const target = cards.find(card => !card.hidden) || empty;
@@ -136,18 +144,26 @@
   search.blur();
 
   // Android may report the keyboard closing in several viewport-resize steps.
-  // Keep correcting the scroll during that transition; do not stop after the first attempt.
-  if (searchScrollTimer) window.clearInterval(searchScrollTimer);
+  // Keep correcting the position briefly, unless the user starts interacting.
+  stopSearchAutoScroll();
   let attempts = 0;
   searchScrollTimer = window.setInterval(() => {
    scrollToResults();
    attempts += 1;
-   if (attempts >= 16) {
-    window.clearInterval(searchScrollTimer);
-    searchScrollTimer = null;
-   }
+   if (attempts >= 16) stopSearchAutoScroll();
   }, 150);
  };
+
+ // A touch, swipe, wheel gesture or scroll-navigation key means the user
+ // is taking over. Never let the auto-scroll fight their movement.
+ ['touchstart', 'touchmove', 'pointerdown', 'wheel'].forEach(eventName => {
+  window.addEventListener(eventName, stopSearchAutoScroll, { passive: true, once: false });
+ });
+ window.addEventListener('keydown', event => {
+  if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+   stopSearchAutoScroll();
+  }
+ });
 
  const searchForm = document.getElementById('archive-search-form');
  searchForm.addEventListener('submit', event => {
