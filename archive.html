@@ -39,7 +39,7 @@
 <span class="archive-count" id="archive-count">3 PUBLISHED ARTICLES</span>
 </section>
 <section class="archive-tools" aria-label="Find an article">
-<div><label for="archive-search">Search the archive</label><input id="archive-search" type="search" placeholder="Search titles, authors or topics…" autocomplete="off"></div>
+<form id="archive-search-form" class="archive-search-form" role="search"><label for="archive-search">Search the archive</label><input id="archive-search" type="search" placeholder="Search titles, authors or topics…" autocomplete="off" enterkeyhint="search"></form>
 <div><label for="archive-category">Department</label><select id="archive-category"><option value="all">All departments</option><option value="Book Reviews">Book Reviews</option><option value="Character Studies">Character Studies</option><option value="Literary Debates">Literary Debates</option></select></div>
 <div><label for="archive-sort">Sort by</label><select id="archive-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></div>
 </section>
@@ -120,7 +120,15 @@
  [search, category, sort].forEach(control => control.addEventListener('input', render));
  [category, sort].forEach(control => control.addEventListener('change', render));
 
- // Let the keyboard's Search/Enter action dismiss the keyboard and show the results.
+ // Put the search field in a real form so mobile keyboards' Search action submits it.
+ const searchForm = document.getElementById('archive-search-form');
+ searchForm.addEventListener('submit', event => {
+  event.preventDefault();
+  render();
+  search.blur();
+ });
+
+ // Fallback for keyboards that send Enter without submitting the form.
  search.addEventListener('keydown', event => {
   if (event.key === 'Enter') {
    event.preventDefault();
