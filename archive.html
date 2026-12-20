@@ -126,6 +126,12 @@
   event.preventDefault();
   render();
   search.blur();
+  requestAnimationFrame(() => {
+   document.getElementById('archive-summary').scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+   });
+  });
  });
 
  // Fallback for keyboards that send Enter without submitting the form.
