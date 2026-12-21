@@ -40,6 +40,37 @@
 
 
 .book-interactive .take-kicker{display:block;margin-bottom:9px;color:#702C3B;font:900 9px Arial,sans-serif;letter-spacing:1.6px}.book-interactive .take-choices{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 10px}.book-interactive .take-choice{padding:10px 14px;border:1px solid #702C3B;background:transparent;color:#702C3B;font:900 10px Arial,sans-serif;letter-spacing:1px;cursor:pointer}.book-interactive .take-choice[aria-pressed="true"]{background:#702C3B;color:#fffaf5;box-shadow:3px 3px 0 #E9BD55}.book-interactive .take-response{min-height:2.8em;margin:12px 0!important;font:italic 15px/1.6 Georgia,serif;color:#403a33}.book-interactive .take-discuss{display:inline-block;margin-top:4px;padding:10px 15px;background:#71834b;color:#fffaf5;font:900 10px Arial,sans-serif;letter-spacing:1px;text-decoration:none}.book-interactive .take-choice:focus-visible,.book-interactive .take-discuss:focus-visible{outline:3px solid #E9BD55;outline-offset:3px}
+
+/* MLC article-page refinement */
+.mag-header .topline,.mag-header .masthead-side p,.mag-header .nav-note{display:none!important}
+.mag-header .masthead{padding:12px 0 8px;min-height:0}
+.mag-header .masthead-name{font-size:clamp(28px,5vw,42px);line-height:.92}
+.mag-header .masthead-side{align-self:center}
+.mag-header .masthead-stamp{font-size:9px;padding:6px 9px}
+.mag-header .mag-nav{margin:10px 0 22px;padding:10px 6px;gap:4px}
+.mag-header .mag-nav a{padding:7px 10px;font-size:10px}
+.book-page{margin:18px auto 42px}
+.book-page h1{text-align:left;margin:4px 0 8px;letter-spacing:-1.8px}
+.book-topline{margin:0 0 13px;gap:6px}
+.book-topline span{font-size:8px;padding:5px 8px}
+.book-byline{margin:0}
+.book-page article h2{margin:25px 0 8px;padding-bottom:6px}
+.book-page article p{margin:9px 0;line-height:1.75}
+.book-page hr{margin:17px 0}
+.book-page h1:after{display:none}
+.poll-card{margin:28px 0 8px;padding:20px 21px;background:#f0eee4;border:1px solid #d8cfb8;border-top:5px solid #702C3B;box-shadow:5px 5px 0 #E9BD55}
+.poll-kicker{display:block;color:#65704B;font:900 9px Arial,sans-serif;letter-spacing:1.7px;margin-bottom:7px}
+.poll-card h2{margin:0 0 14px!important;padding:0 0 10px!important;border-bottom:1px solid #c9bba7!important;font:clamp(22px,4vw,29px)/1.15 'Playfair Display',Georgia,serif!important;color:#702C3B}
+.poll-options{display:grid;gap:9px}
+.poll-option{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid #b9ad98;background:#fffaf5;color:#29251f;text-align:left;font:700 13px/1.35 'DM Sans',sans-serif;cursor:pointer}
+.poll-option:hover,.poll-option[aria-pressed=true]{border-color:#702C3B;background:#702C3B;color:#fffaf5}
+.poll-option:focus-visible{outline:3px solid #E9BD55;outline-offset:3px}
+.poll-count{font-size:10px;font-weight:900;white-space:nowrap}
+.poll-note{margin:12px 0 0!important;color:#807568;font:11px/1.5 'DM Sans',sans-serif!important}
+.poll-result{height:5px;background:#ddd4c5;margin-top:5px;overflow:hidden}
+.poll-result span{display:block;height:100%;background:#65704B;width:0;transition:width .25s}
+@media(max-width:600px){.mag-header .masthead{padding:8px 0}.mag-header .mag-nav{margin:8px 0 16px}.book-page{margin:12px 10px 30px}.poll-card{padding:16px}}
+
 </style></head><body><div class="container"><header class="mag-header">
 <div class="topline"><span>THE INDEPENDENT LITERARY MAGAZINE</span><span>BOOKS · CULTURE · CONVERSATION</span><span>EST. 2026</span></div>
 <div class="masthead"><a class="masthead-name" href="index.html">My Literary<br><em>Corner.</em></a><div class="masthead-side"><span class="masthead-stamp">ISSUE Nº 01</span><p>For the books we love,<br>the characters we question<br>and the stories we can't forget.</p></div></div>
@@ -61,4 +92,26 @@
 <h2>The Final Word</h2>
 <p><em>Americanah</em> is ambitious, thoughtful and remarkably relevant. It asks uncomfortable questions without pretending to have every answer.</p>
 <p>And while its length occasionally tests your patience, its characters and observations make the journey worthwhile.</p>
-<p><strong>A love story, a social commentary and an identity crisis — all in one rather excellent package.</strong></p><section class="book-interactive" aria-label="Reader interaction"><span class="take-kicker">THE READER'S VERDICT</span><h2>💬 Your Take</h2><p>Can you truly go home again after you've changed?</p><div class="take-choices"><button type="button" class="take-choice" data-response="Home can still feel like home, even when you've become someone new." aria-pressed="false">YES</button><button type="button" class="take-choice" data-response="Sometimes the person who returns no longer belongs in the place they left." aria-pressed="false">NO</button></div><p class="take-response" aria-live="polite">Choose a take, then make your case in the discussion.</p><a class="take-discuss" href="#reader-discussion">MAKE YOUR CASE ↓</a></section></article></main><a class="book-back" href="book-reviews.html">← BACK TO THE LIBRARY</a><script>document.querySelectorAll(".book-interactive .take-choice").forEach(function(button){button.addEventListener("click",function(){var group=button.closest(".book-interactive");group.querySelectorAll(".take-choice").forEach(function(choice){choice.setAttribute("aria-pressed",String(choice===button));});group.querySelector(".take-response").textContent=button.dataset.response+" Now tell us why in the discussion.";});});</script><section class="article-comments" id="reader-discussion" aria-label="Readers' discussion"><div class="article-comments-heading"><span class="article-comments-kicker">AFTER THE FINAL PAGE</span><h2>Readers' Discussion</h2><p>What stayed with you? Bring your take to the conversation.</p></div><script src="https://giscus.app/client.js" data-repo="theeditorhq/my-literary-corner" data-repo-id="R_kgDOWIAA0g" data-category="General" data-category-id="DIC_kwDOWIAA0s4DMwO0" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="https://cdn.jsdelivr.net/gh/theeditorhq/my-literary-corner@main/giscus-theme.css" data-lang="en" crossorigin="anonymous" async></script></section></div></body></html></html>
+<p><strong>A love story, a social commentary and an identity crisis — all in one rather excellent package.</strong></p><section class="poll-card" aria-label="Reader poll" data-poll="americanah">
+<span class="poll-kicker">📊 THE MLC READER POLL</span>
+<h2>Can Ifemelu ever truly feel at home in both places?</h2>
+<div class="poll-options"><button class="poll-option" type="button" data-option="0" aria-pressed="false"><span>YES — home can be more than one place</span><span class="poll-count"></span></button><div class="poll-result" aria-hidden="true"><span></span></div><button class="poll-option" type="button" data-option="1" aria-pressed="false"><span>NO — returning changes everything</span><span class="poll-count"></span></button><div class="poll-result" aria-hidden="true"><span></span></div></div>
+<p class="poll-note">Cast your vote to see the results on this device.</p>
+</section>
+<script>
+(function(){
+ const card=document.querySelector('[data-poll="americanah"]'); if(!card)return;
+ const key='mlc-poll-americanah-v1';
+ let votes; try{votes=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){votes=[]}
+ const buttons=[...card.querySelectorAll('.poll-option')];
+ const bars=[...card.querySelectorAll('.poll-result span')];
+ const note=card.querySelector('.poll-note');
+ function render(){
+  const total=votes.length, counts=buttons.map((_,i)=>votes.filter(v=>v===i).length);
+  buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(votes.length>0&&votes[votes.length-1]===i));b.querySelector('.poll-count').textContent=total?Math.round(counts[i]/total*100)+'%':'';bars[i].style.width=total?(counts[i]/total*100)+'%':'0'});
+  note.textContent=total?'Results from votes saved on this device · '+total+' vote'+(total===1?'':'s')+'.':'Cast your vote to see the results on this device.';
+ }
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>{votes.push(i);try{localStorage.setItem(key,JSON.stringify(votes))}catch(e){}render()}));
+ render();
+})();
+</script></article></main><a class="book-back" href="book-reviews.html">← BACK TO THE LIBRARY</a><script>document.querySelectorAll(".book-interactive .take-choice").forEach(function(button){button.addEventListener("click",function(){var group=button.closest(".book-interactive");group.querySelectorAll(".take-choice").forEach(function(choice){choice.setAttribute("aria-pressed",String(choice===button));});group.querySelector(".take-response").textContent=button.dataset.response+" Now tell us why in the discussion.";});});</script><section class="article-comments" id="reader-discussion" aria-label="Readers' discussion"><div class="article-comments-heading"><span class="article-comments-kicker">AFTER THE FINAL PAGE</span><h2>Readers' Discussion</h2><p>What stayed with you? Bring your take to the conversation.</p></div><script src="https://giscus.app/client.js" data-repo="theeditorhq/my-literary-corner" data-repo-id="R_kgDOWIAA0g" data-category="General" data-category-id="DIC_kwDOWIAA0s4DMwO0" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="https://cdn.jsdelivr.net/gh/theeditorhq/my-literary-corner@main/giscus-theme.css" data-lang="en" crossorigin="anonymous" async></script></section></div></body></html></html>
