@@ -102,3 +102,46 @@
 @media(prefers-reduced-motion:reduce) {
  .community-masthead::after { animation:none !important; }
 }
+
+
+/* CHARACTER STUDIES — mobile hero label spacing + restored rose accent */
+.character-studies-page .department-hero h1 em {
+  color: #D58A9A;
+}
+@media (max-width: 760px) {
+  .character-studies-page .department-hero {
+    padding: 30px 22px 410px;
+  }
+  .character-studies-page .department-hero::before {
+    position: relative;
+    top: auto;
+    right: auto;
+    display: inline-block;
+    max-width: 100%;
+    margin: 0 0 22px;
+    padding: 7px 10px;
+    line-height: 1.5;
+    white-space: normal;
+    transform: rotate(1deg);
+  }
+  .character-studies-page .department-kicker {
+    display: block;
+    max-width: 100%;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+  .character-studies-page .department-hero h1 {
+    position: relative;
+    z-index: 1;
+    margin-top: 20px;
+    font-size: clamp(40px, 10vw, 60px);
+    line-height: 1.12;
+    letter-spacing: -1px;
+  }
+  .character-studies-page .department-hero p {
+    position: relative;
+    z-index: 1;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+}
