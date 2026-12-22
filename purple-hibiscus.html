@@ -16,10 +16,10 @@
 .book-topline span:first-child{background:#702C3B;color:#fffaf1}
 .book-page h1{margin:0 0 10px}
 .book-byline{color:#702C3B;font:900 10px Arial,sans-serif;letter-spacing:1.7px;text-transform:uppercase}
-.book-cover-art{min-height:150px;margin:28px 0 24px;padding:26px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;background:var(--book-soft);border:1px solid color-mix(in srgb,var(--book-accent),black 20%);position:relative;overflow:hidden}
-.book-cover-art strong{position:relative;z-index:1;max-width:70%;font:clamp(28px,5vw,48px)/.98 'Playfair Display',Georgia,serif;color:var(--book-ink)}
-.book-cover-art small{position:relative;z-index:1;max-width:130px;text-align:right;font:900 9px/1.5 Arial,sans-serif;letter-spacing:1px;color:var(--book-ink)}
-.book-cover-art:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #71834b;border-radius:50%;right:7%;top:-48%;box-shadow:0 0 0 18px transparent,0 0 0 19px #E9BD55,0 0 0 38px transparent,0 0 0 39px #702C3B;opacity:.22}
+
+
+
+
 .book-facts{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 28px}
 .book-facts div{flex:1 1 180px;padding:12px 14px;background:var(--book-soft);border-top:3px solid var(--book-accent)}
 .book-facts b{display:block;margin-bottom:5px;color:#702C3B;font:900 8px Arial,sans-serif;letter-spacing:1.4px}
@@ -36,7 +36,7 @@
 
 .book-back{display:inline-block;margin:8px 0 35px;color:#702C3B;font:900 10px Arial,sans-serif;letter-spacing:1px;text-decoration:none}
 .article-comments{max-width:900px;margin:45px auto}
-@media(max-width:600px){.book-page{margin:24px 12px 36px;padding:23px 18px;box-shadow:6px 7px 0 #E9BD55}.book-page h1{font-size:inherit}.book-page article p{font-size:15px;line-height:1.8}.book-cover-art{min-height:125px;padding:18px}.book-facts{display:grid;grid-template-columns:1fr 1fr}.book-facts div{min-width:0}.book-interactive{padding:17px}}
+@media(max-width:600px){.book-page{margin:24px 12px 36px;padding:23px 18px;box-shadow:6px 7px 0 #E9BD55}.book-page article p{font-size:15px;line-height:1.8}.book-facts{display:grid;grid-template-columns:1fr 1fr}.book-facts div{min-width:0}.book-interactive{padding:17px}}
 
 
 .book-interactive .take-kicker{display:block;margin-bottom:9px;color:#702C3B;font:900 9px Arial,sans-serif;letter-spacing:1.6px}.book-interactive .take-choices{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 10px}.book-interactive .take-choice{padding:10px 14px;border:1px solid #702C3B;background:transparent;color:#702C3B;font:900 10px Arial,sans-serif;letter-spacing:1px;cursor:pointer}.book-interactive .take-choice[aria-pressed="true"]{background:#702C3B;color:#fffaf5;box-shadow:3px 3px 0 #E9BD55}.book-interactive .take-response{min-height:2.8em;margin:12px 0!important;font:italic 15px/1.6 Georgia,serif;color:#403a33}.book-interactive .take-discuss{display:inline-block;margin-top:4px;padding:10px 15px;background:#71834b;color:#fffaf5;font:900 10px Arial,sans-serif;letter-spacing:1px;text-decoration:none}.book-interactive .take-choice:focus-visible,.book-interactive .take-discuss:focus-visible{outline:3px solid #E9BD55;outline-offset:3px}
@@ -50,14 +50,14 @@
 .mag-header .mag-nav{margin:10px 0 22px;padding:10px 6px;gap:4px}
 .mag-header .mag-nav a{padding:7px 10px;font-size:10px}
 .book-page{margin:18px auto 42px}
-.book-page h1{text-align:left;margin:4px 0 8px}
+.book-page h1{margin:4px 0 8px}
 .book-topline{margin:0 0 13px;gap:6px}
 .book-topline span{font-size:8px;padding:5px 8px}
 .book-byline{margin:0}
 .book-page article h2{margin:25px 0 8px;padding-bottom:6px}
 .book-page article p{margin:9px 0;line-height:1.75}
 .book-page hr{margin:17px 0}
-.book-page h1:after{display:none}
+
 .poll-card{margin:28px 0 8px;padding:20px 21px;background:#f0eee4;border:1px solid #d8cfb8;border-top:5px solid #702C3B;box-shadow:5px 5px 0 #E9BD55}
 .poll-kicker{display:block;color:#65704B;font:900 9px Arial,sans-serif;letter-spacing:1.7px;margin-bottom:7px}
 .poll-card h2{margin:0 0 14px!important;padding:0 0 10px!important;border-bottom:1px solid #c9bba7!important}
@@ -75,7 +75,7 @@
 </style></head><body><div class="container"><header class="mag-header">
 <div class="topline"><span>THE INDEPENDENT LITERARY MAGAZINE</span><span>BOOKS · CULTURE · CONVERSATION</span><span>EST. 2026</span></div>
 <div class="masthead"><a class="masthead-name" href="index.html">My Literary<br><em>Corner.</em></a><div class="masthead-side"><span class="masthead-stamp">ISSUE Nº 01</span><p>For the books we love,<br>the characters we question<br>and the stories we can't forget.</p></div></div>
-<nav class="mag-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="book-reviews.html" class="active">The Library</a><a href="character-studies.html">The Study</a><a href="literary-debates.html">The Courtroom</a><a href="archive.html">Archive</a><a href="reading-room.html">The Detour ↗</a><a href="community.html">Community ↗</a><a href="index.html#about">About</a><span class="nav-note">READ SOMETHING GOOD.</span></nav></header><main class="book-page"><div class="book-topline"><span>📚 BOOK REVIEW · THE REVIEW FILES</span><span>THREAD · Freedom</span><span>AFTERTASTE · Hauntingly pretty</span></div><h1>Purple Hibiscus</h1><p class="book-byline">CHIMAMANDA NGOZI ADICHIE</p><div class="book-cover-art" aria-label="Editorial artwork inspired by the book"><strong>PURPLE HIBISCUS</strong><small>MY LITERARY<br>CORNER · REVIEW FILE</small></div><hr><article><h2>Introduction</h2>
+<nav class="mag-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="book-reviews.html" class="active">The Library</a><a href="character-studies.html">The Study</a><a href="literary-debates.html">The Courtroom</a><a href="archive.html">Archive</a><a href="reading-room.html">The Detour ↗</a><a href="community.html">Community ↗</a><a href="index.html#about">About</a><span class="nav-note">READ SOMETHING GOOD.</span></nav></header><main class="book-page"><div class="book-topline"><span>📚 BOOK REVIEW · THE REVIEW FILES</span><span>SETTING · Enugu &amp; Nsukka, Nigeria</span><span>THREAD · Freedom</span><span>AFTERTASTE · Hauntingly pretty</span></div><h1>Purple Hibiscus</h1><p class="book-byline">CHIMAMANDA NGOZI ADICHIE</p><div class="book-poster-space" aria-hidden="true"></div><hr><article><h2>Introduction</h2>
 <p>Imagine growing up in a house where silence is practically a family member. Where every word is measured, every action scrutinised and freedom feels like something that belongs to other people.</p>
 <p>Welcome to Kambili's world. <em>Purple Hibiscus</em> is not a loud book. It doesn't need to be. Its quietness is precisely what makes it so powerful.</p>
 <h2>First, Let's Talk About Kambili...</h2>
