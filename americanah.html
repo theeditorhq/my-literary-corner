@@ -14,7 +14,7 @@
 .book-topline{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
 .book-topline span{padding:7px 10px;background:var(--book-soft);color:var(--book-ink);font:900 9px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase}
 .book-topline span:first-child{background:#702C3B;color:#fffaf1}
-.book-page h1{font:clamp(40px,8vw,76px)/.98 'Playfair Display',Georgia,serif;letter-spacing:-2px;margin:0 0 10px;color:var(--book-ink)}
+.book-page h1{margin:0 0 10px}
 .book-byline{color:#702C3B;font:900 10px Arial,sans-serif;letter-spacing:1.7px;text-transform:uppercase}
 .book-cover-art{min-height:150px;margin:28px 0 24px;padding:26px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;background:var(--book-soft);border:1px solid color-mix(in srgb,var(--book-accent),black 20%);position:relative;overflow:hidden}
 .book-cover-art strong{position:relative;z-index:1;max-width:70%;font:clamp(28px,5vw,48px)/.98 'Playfair Display',Georgia,serif;color:var(--book-ink)}
@@ -25,7 +25,7 @@
 .book-facts b{display:block;margin-bottom:5px;color:#702C3B;font:900 8px Arial,sans-serif;letter-spacing:1.4px}
 .book-facts span{font:14px Georgia,serif;color:#403a33}
 .book-page hr{border:0;border-top:3px double #E9BD55;margin:24px 0}
-.book-page article h2{margin:34px 0 11px;padding-bottom:9px;border-bottom:1px solid color-mix(in srgb,var(--book-accent),white 55%);font:clamp(23px,4vw,32px)/1.15 'Playfair Display',Georgia,serif;color:#702C3B}
+.book-page article h2{margin:34px 0 11px;padding-bottom:9px;border-bottom:1px solid color-mix(in srgb,var(--book-accent),white 55%)}
 .book-page article p{font:16px/1.85 Georgia,serif;color:#403a33;margin:12px 0}
 .book-page article p:first-of-type:first-letter{float:left;margin:7px 9px 0 0;color:var(--book-accent);font:bold 54px/.75 Georgia,serif}
 .book-quote{margin:28px 0;padding:20px 23px;background:var(--book-soft);border-left:5px solid var(--book-accent);font:italic clamp(19px,3.2vw,26px)/1.4 Georgia,serif;color:#4B1F2D}
@@ -36,7 +36,7 @@
 
 .book-back{display:inline-block;margin:8px 0 35px;color:#702C3B;font:900 10px Arial,sans-serif;letter-spacing:1px;text-decoration:none}
 .article-comments{max-width:900px;margin:45px auto}
-@media(max-width:600px){.book-page{margin:24px 12px 36px;padding:23px 18px;box-shadow:6px 7px 0 #E9BD55}.book-page h1{font-size:clamp(36px,10vw,54px)}.book-page article p{font-size:15px;line-height:1.8}.book-cover-art{min-height:125px;padding:18px}.book-facts{display:grid;grid-template-columns:1fr 1fr}.book-facts div{min-width:0}.book-interactive{padding:17px}}
+@media(max-width:600px){.book-page{margin:24px 12px 36px;padding:23px 18px;box-shadow:6px 7px 0 #E9BD55}.book-page h1{font-size:inherit}.book-page article p{font-size:15px;line-height:1.8}.book-cover-art{min-height:125px;padding:18px}.book-facts{display:grid;grid-template-columns:1fr 1fr}.book-facts div{min-width:0}.book-interactive{padding:17px}}
 
 
 .book-interactive .take-kicker{display:block;margin-bottom:9px;color:#702C3B;font:900 9px Arial,sans-serif;letter-spacing:1.6px}.book-interactive .take-choices{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 10px}.book-interactive .take-choice{padding:10px 14px;border:1px solid #702C3B;background:transparent;color:#702C3B;font:900 10px Arial,sans-serif;letter-spacing:1px;cursor:pointer}.book-interactive .take-choice[aria-pressed="true"]{background:#702C3B;color:#fffaf5;box-shadow:3px 3px 0 #E9BD55}.book-interactive .take-response{min-height:2.8em;margin:12px 0!important;font:italic 15px/1.6 Georgia,serif;color:#403a33}.book-interactive .take-discuss{display:inline-block;margin-top:4px;padding:10px 15px;background:#71834b;color:#fffaf5;font:900 10px Arial,sans-serif;letter-spacing:1px;text-decoration:none}.book-interactive .take-choice:focus-visible,.book-interactive .take-discuss:focus-visible{outline:3px solid #E9BD55;outline-offset:3px}
@@ -50,7 +50,7 @@
 .mag-header .mag-nav{margin:10px 0 22px;padding:10px 6px;gap:4px}
 .mag-header .mag-nav a{padding:7px 10px;font-size:10px}
 .book-page{margin:18px auto 42px}
-.book-page h1{text-align:left;margin:4px 0 8px;letter-spacing:-1.8px}
+.book-page h1{text-align:left;margin:4px 0 8px}
 .book-topline{margin:0 0 13px;gap:6px}
 .book-topline span{font-size:8px;padding:5px 8px}
 .book-byline{margin:0}
@@ -60,7 +60,7 @@
 .book-page h1:after{display:none}
 .poll-card{margin:28px 0 8px;padding:20px 21px;background:#f0eee4;border:1px solid #d8cfb8;border-top:5px solid #702C3B;box-shadow:5px 5px 0 #E9BD55}
 .poll-kicker{display:block;color:#65704B;font:900 9px Arial,sans-serif;letter-spacing:1.7px;margin-bottom:7px}
-.poll-card h2{margin:0 0 14px!important;padding:0 0 10px!important;border-bottom:1px solid #c9bba7!important;font:clamp(22px,4vw,29px)/1.15 'Playfair Display',Georgia,serif!important;color:#702C3B}
+.poll-card h2{margin:0 0 14px!important;padding:0 0 10px!important;border-bottom:1px solid #c9bba7!important}
 .poll-options{display:grid;gap:9px}
 .poll-option{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid #b9ad98;background:#fffaf5;color:#29251f;text-align:left;font:700 13px/1.35 'DM Sans',sans-serif;cursor:pointer}
 .poll-option:hover,.poll-option[aria-pressed=true]{border-color:#702C3B;background:#702C3B;color:#fffaf5}
@@ -71,33 +71,6 @@
 .poll-result span{display:block;height:100%;background:#65704B;width:0;transition:width .25s}
 @media(max-width:600px){.mag-header .masthead{padding:8px 0}.mag-header .mag-nav{margin:8px 0 16px}.book-page{margin:12px 10px 30px}.poll-card{padding:16px}}
 
-
-/* MLC editorial heading scale — matched to the Character Study typography */
-.book-page h1 {
-  font-family:'Playfair Display',Georgia,serif !important;
-  font-size:clamp(38px,6vw,65px) !important;
-  line-height:1.08 !important;
-  letter-spacing:-2px !important;
-  font-weight:700 !important;
-}
-.book-page article h2 {
-  font-family:'Playfair Display',Georgia,serif !important;
-  font-size:clamp(23px,4vw,30px) !important;
-  line-height:1.18 !important;
-  font-weight:700 !important;
-  letter-spacing:-.5px !important;
-}
-.book-page .poll-card h2,
-.book-page .discussion-title,
-.book-page .comments-title {
-  font-family:'Playfair Display',Georgia,serif !important;
-  font-size:clamp(22px,3.8vw,28px) !important;
-  line-height:1.18 !important;
-}
-@media(max-width:600px) {
-  .book-page h1 { font-size:clamp(36px,9vw,52px) !important; }
-  .book-page article h2 { font-size:24px !important; }
-}
 
 </style></head><body><div class="container"><header class="mag-header">
 <div class="topline"><span>THE INDEPENDENT LITERARY MAGAZINE</span><span>BOOKS · CULTURE · CONVERSATION</span><span>EST. 2026</span></div>
