@@ -296,3 +296,32 @@
     .book-reviews-page .article-entry { grid-template-columns:1fr; }
     .book-reviews-page .review-entry-art { min-height:150px; }
 }
+
+
+/* MLC PALETTE + TYPOGRAPHY CONSISTENCY — review library cards */
+.book-reviews-page .article-entry { background:#fff8ec; }
+.book-reviews-page .review-entry-art,
+.book-reviews-page .review-entry-art--purple,
+.book-reviews-page .review-entry-art--percy,
+.book-reviews-page .review-entry-art--americanah {
+  color:#fff8ec;
+  background:linear-gradient(145deg,rgba(233,189,85,.12),transparent 68%),#4B1F2D;
+  border-color:#4B1F2D;
+  border-left:7px solid #E9BD55;
+}
+.book-reviews-page .review-entry-art span { color:#E9BD55; }
+.book-reviews-page .review-entry-art strong {
+  color:#fff8ec;
+  font-family:'Playfair Display',Georgia,serif;
+}
+.book-reviews-page .review-entry-art small { color:#e8d9c5; }
+.book-reviews-page .article-entry h3,
+.book-reviews-page .department-content h2,
+.book-reviews-page .department-hero h1 {
+  font-family:'Playfair Display',Georgia,serif;
+}
+.book-reviews-page .article-entry h3 { color:#4B1F2D; }
+.book-reviews-page .entry-tag { color:#65704B; background:#e8eadf; border-left-color:#65704B; }
+.book-reviews-page .review-read-link { color:#fff8ec; background:#702C3B; border-color:#702C3B; }
+.book-reviews-page .review-coming-note { background:#eee5d8; }
+.book-reviews-page .department-aside { background:#65704B; border-color:#65704B; }
