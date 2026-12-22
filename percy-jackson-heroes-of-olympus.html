@@ -106,42 +106,52 @@
 </section>
 <script>
 (function(){
+ const pollId="percy-jackson";
  const card=document.querySelector('[data-poll="percy-jackson"]'); if(!card)return;
- const buttons=[...card.querySelectorAll('.poll-option')];
- const bars=[...card.querySelectorAll('.poll-result span')];
- const note=card.querySelector('.poll-note');
- const endpoint='https://bqjlhstzptvzmnlhwlhc.supabase.co/rest/v1/rpc/';
- const headers={'apikey':'sb_publishable_MYMWdJLPttP6LVL25D9GuA_41qQnZPD','Authorization':'Bearer sb_publishable_MYMWdJLPttP6LVL25D9GuA_41qQnZPD','Content-Type':'application/json'};
- let selected=null;
+ const buttons=[...card.querySelectorAll(".poll-option")];
+ const bars=[...card.querySelectorAll(".poll-result span")];
+ const note=card.querySelector(".poll-note");
+ const endpoint="https://bqjlhstzptvzmnlhwlhc.supabase.co/rest/v1/rpc/";
+ const key="sb_publishable_MYMWdJLPttP6LVL25D9GuA_41qQnZPD";
+ const headers={apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"};
+ const voterKey="mlc_poll_voter_id", voteKey="mlc_poll_voted_"+pollId;
+ function makeId(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){const r=Math.random()*16|0;return (c==="x"?r:(r&3|8)).toString(16);});
+ }
+ let voterId=localStorage.getItem(voterKey);
+ if(!voterId){voterId=makeId();localStorage.setItem(voterKey,voterId);}
+ const savedVote=localStorage.getItem(voteKey);
+ let selected=savedVote===null?null:Number(savedVote);
+ let hasVoted=savedVote!==null;
  function render(rows){
-  const counts=buttons.map((_,i)=>{
-   const row=rows.find(r=>Number(r.option_index)===i);
-   return row?Number(row.vote_count):0;
-  });
+  const counts=buttons.map((_,i)=>{const row=rows.find(r=>Number(r.option_index)===i);return row?Number(row.vote_count):0;});
   const total=counts.reduce((a,b)=>a+b,0);
   buttons.forEach((b,i)=>{
-   b.setAttribute('aria-pressed',String(selected===i));
-   b.querySelector('.poll-count').textContent=total?Math.round(counts[i]/total*100)+'%':'0%';
-   bars[i].style.width=total?(counts[i]/total*100)+'%':'0';
+   b.disabled=hasVoted;
+   b.setAttribute("aria-pressed",String(selected===i));
+   b.querySelector(".poll-count").textContent=total?Math.round(counts[i]/total*100)+"%":"0%";
+   bars[i].style.width=total?(counts[i]/total*100)+"%":"0";
   });
-  note.textContent=total?'Live results · '+total+' vote'+(total===1?'':'s')+' across all readers.':'Be the first to vote!';
+  note.textContent=hasVoted?"You’ve already voted in this poll on this browser. Live results · "+total+" vote"+(total===1?"":"s")+".":(total?"Live results · "+total+" vote"+(total===1?"":"s")+" across all readers.":"Be the first to vote!");
  }
  async function refresh(){
-  const response=await fetch(endpoint+'mlc_get_poll_results',{method:'POST',headers,body:JSON.stringify({p_poll_id:'percy-jackson'})});
-  if(!response.ok)throw new Error('Could not load poll results ('+response.status+').');
-  const rows=await response.json(); render(rows);
+  const response=await fetch(endpoint+"mlc_get_poll_results",{method:"POST",headers,body:JSON.stringify({p_poll_id:pollId})});
+  if(!response.ok)throw new Error("Could not load poll results ("+response.status+").");
+  render(await response.json());
  }
- buttons.forEach((button,i)=>button.addEventListener('click',async()=>{
-  buttons.forEach(b=>b.disabled=true);
-  note.textContent='Submitting your vote…';
+ buttons.forEach((button,i)=>button.addEventListener("click",async()=>{
+  if(hasVoted)return;
+  buttons.forEach(b=>b.disabled=true); note.textContent="Submitting your vote…";
   try{
-   const response=await fetch(endpoint+'mlc_cast_poll_vote',{method:'POST',headers,body:JSON.stringify({p_poll_id:'percy-jackson',p_option_index:i})});
-   if(!response.ok)throw new Error('Vote was not saved ('+response.status+').');
-   selected=i;
+   const response=await fetch(endpoint+"mlc_cast_poll_vote",{method:"POST",headers,body:JSON.stringify({p_poll_id:pollId,p_option_index:i,p_voter_id:voterId})});
+   if(!response.ok)throw new Error("Vote was not saved ("+response.status+").");
+   const accepted=await response.json();
+   if(accepted===true){selected=i;localStorage.setItem(voteKey,String(i));hasVoted=true;}
+   else{hasVoted=true;selected=null;}
    await refresh();
-  }catch(error){note.textContent=error.message+' Please try again.';}
-  finally{buttons.forEach(b=>b.disabled=false);}
+  }catch(error){buttons.forEach(b=>b.disabled=false);note.textContent=error.message+" Please try again.";}
  }));
- refresh().catch(error=>{note.textContent=error.message+' Refresh the page to try again.';});
+ refresh().catch(error=>{note.textContent=error.message+" Refresh the page to try again.";});
 })();
 </script></article></main><a class="book-back" href="book-reviews.html">← BACK TO THE LIBRARY</a><script>document.querySelectorAll(".book-interactive .take-choice").forEach(function(button){button.addEventListener("click",function(){var group=button.closest(".book-interactive");group.querySelectorAll(".take-choice").forEach(function(choice){choice.setAttribute("aria-pressed",String(choice===button));});group.querySelector(".take-response").textContent=button.dataset.response+" Now tell us why in the discussion.";});});</script><section class="article-comments" id="reader-discussion" aria-label="Readers' discussion"><div class="article-comments-heading"><span class="article-comments-kicker">AFTER THE FINAL PAGE</span><p>What stayed with you? Bring your take to the conversation.</p></div><script src="https://giscus.app/client.js" data-repo="theeditorhq/my-literary-corner" data-repo-id="R_kgDOWIAA0g" data-category="General" data-category-id="DIC_kwDOWIAA0s4DMwO0" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="https://cdn.jsdelivr.net/gh/theeditorhq/my-literary-corner@main/giscus-theme.css" data-lang="en" crossorigin="anonymous" async></script></section></div></body></html></html>
