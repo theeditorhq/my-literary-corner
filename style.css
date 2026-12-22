@@ -625,6 +625,26 @@ body {
 }
 
 
+/* BOOK REVIEW HEADINGS — keep review subheadings on the site's editorial type system.
+   The global article h2 rule is intentionally sans-serif; book reviews opt back into
+   the same Playfair Display treatment used by the rest of MLC's main headings. */
+.book-page article h2,
+.book-page .book-interactive h2,
+.book-page .poll-card h2 {
+  color: var(--burgundy);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(27px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: left;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 13px;
+}
+.book-page .book-interactive h2,
+.book-page .poll-card h2 {
+  margin: 0 0 14px;
+}
+
 /* BOOK REVIEW POSTERS — one consistent frame, following the Half of a Yellow Sun review */
 .book-poster {
   display:block;
