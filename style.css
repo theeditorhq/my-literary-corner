@@ -702,3 +702,16 @@ body {
   box-shadow:none;
   image-rendering:auto;
 }
+
+
+/* Compact wayfinding and keyboard accessibility */
+.wayfinding-nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(10px,2vw,22px);margin:0 auto 18px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:10px;line-height:1.4}
+.wayfinding-nav a{color:var(--burgundy);font-size:10px;font-weight:800;letter-spacing:.7px;text-decoration:none}
+.wayfinding-nav a:hover,.wayfinding-nav a:focus-visible{color:var(--olive);text-decoration:underline;text-underline-offset:4px}
+.wayfinding-nav .wayfinding-home{color:var(--muted)}
+.department-extra-link{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin:14px 2% 0;padding-top:12px;border-top:1px solid var(--line);font-size:10px}
+.department-extra-link span{color:var(--muted);font-size:9px;font-weight:900;letter-spacing:1.2px}
+.department-extra-link a{color:var(--burgundy);font-size:10px;font-weight:900;letter-spacing:.8px;text-decoration:none}
+.department-extra-link a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+@media(max-width:650px){.wayfinding-nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding:9px 2px 11px;gap:17px}.wayfinding-nav a{flex:0 0 auto;font-size:9px}}
