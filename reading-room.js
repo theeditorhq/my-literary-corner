@@ -2490,9 +2490,11 @@ function renderTBR(panel, round) {
         item.disabled = true;
       });
 
-      option.tags.forEach(tag => {
+      option.tags.forEach((tag, index) => {
+        // The first tag is the option's main reading signal; the rest add nuance.
+        const weight = index === 0 ? 2 : 1;
         gameStates.tbr.preferences[tag] =
-          (gameStates.tbr.preferences[tag] || 0) + 1;
+          (gameStates.tbr.preferences[tag] || 0) + weight;
       });
 
       gameStates.tbr.answers.push({
