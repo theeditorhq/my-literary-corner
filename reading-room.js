@@ -2124,21 +2124,30 @@ const TBR_TAG_LABELS = {
 
 function getTBRMatches() {
   const preferences = gameStates.tbr.preferences;
+  const totalPreferenceWeight = Object.values(preferences)
+    .reduce((sum, weight) => sum + weight, 0);
+
   const ranked = TBR_RECOMMENDATIONS.map(book => {
     const matchedTags = book.tags
-      .filter(tag => preferences[tag])
+      .filter(tag => preferences[tag] > 0)
       .sort((a, b) => preferences[b] - preferences[a]);
-    const rawScore = matchedTags.reduce((total, tag) => total + preferences[tag], 0);
-    // Normalise against the book's full tag set and the five-question maximum,
-    // so broadly tagged books do not win simply because they have more tags.
-    const score = book.tags.length
-      ? Math.round((rawScore / (book.tags.length * 5)) * 100)
-      : 0;
-    return { ...book, score, matchedTags };
-  }).filter(book => book.score > 0);
+    const matchedWeight = matchedTags
+      .reduce((sum, tag) => sum + preferences[tag], 0);
 
-  return shuffle(ranked)
-    .sort((a, b) => b.score - a.score)
+    // Balance profile coverage with how focused the book's own tags are.
+    const profileCoverage = totalPreferenceWeight
+      ? matchedWeight / totalPreferenceWeight : 0;
+    const bookSpecificity = book.tags.length
+      ? matchedTags.length / book.tags.length : 0;
+    const fit = profileCoverage + bookSpecificity
+      ? (2 * profileCoverage * bookSpecificity) /
+        (profileCoverage + bookSpecificity) : 0;
+
+    return { ...book, score: Math.round(fit * 100), matchedTags, matchedWeight };
+  }).filter(book => book.matchedWeight > 0);
+
+  return ranked
+    .sort((a, b) => b.score - a.score || b.matchedWeight - a.matchedWeight)
     .slice(0, 3);
 }
 
@@ -2309,7 +2318,7 @@ function startGame(gameId) {
   }
 
   gameStates[gameId] = {
-    rounds: shuffle(available).slice(0, 5),
+    rounds: shuffle(available).slice(0, gameId === "tbr" ? 8 : 5),
     current: 0,
     score: 0,
     answers: [],
@@ -2348,6 +2357,7 @@ function renderRound(gameId) {
   const round = state.rounds[state.current];
 
   panel.replaceChildren();
+  panel.classList.remove("is-result");
 
   const progress = makeElement(
     "div",
@@ -2467,7 +2477,7 @@ function renderOpinion(panel, round, gameId) {
 ========================================== */
 
 function renderTBR(panel, round) {
-  addQuestion(panel, `QUESTION ${gameStates.tbr.current + 1} OF 5`, round.prompt);
+  addQuestion(panel, `QUESTION ${gameStates.tbr.current + 1} OF ${gameStates.tbr.rounds.length}`, round.prompt);
 
   const container = makeElement("div", "quiz-options tbr-answer-options");
 
@@ -2500,7 +2510,7 @@ function renderTBR(panel, round) {
       const next = makeElement(
         "button",
         "replay-button",
-        gameStates.tbr.current === 4 ? "SEE MY BOOK MATCHES →" : "NEXT QUESTION →"
+        gameStates.tbr.current === gameStates.tbr.rounds.length - 1 ? "SEE MY BOOK MATCHES →" : "NEXT QUESTION →"
       );
       next.type = "button";
       next.addEventListener("click", () => {
@@ -2737,6 +2747,7 @@ function showFinalResult(gameId) {
   const panel = getPanel(config.section);
 
   panel.replaceChildren();
+  panel.classList.add("is-result");
   panel.appendChild(makeElement("span", "case-label", "SESSION COMPLETE"));
 
   const answers = state.answers;
