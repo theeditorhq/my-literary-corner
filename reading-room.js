@@ -953,6 +953,52 @@ const GAME_DATA = {
         }
       ]
     }
+    ,
+    {
+      prompt: "Which setting would you most like to spend time in?",
+      options: [
+        { label: "A present-day city full of intersecting lives.", tags: ["contemporary", "character", "social"] },
+        { label: "A place shaped by a defining moment in history.", tags: ["historical", "social", "reflective"] },
+        { label: "A hidden world with rules waiting to be discovered.", tags: ["fantasy", "adventure"] },
+        { label: "A familiar place hiding an unsettling secret.", tags: ["mystery", "fast", "contemporary"] }
+      ]
+    },
+    {
+      prompt: "What kind of complexity do you enjoy?",
+      options: [
+        { label: "Messy relationships and characters with contradictions.", tags: ["character", "emotional", "reflective"] },
+        { label: "A plot that makes me connect clues and rethink details.", tags: ["mystery", "fast"] },
+        { label: "Big social questions explored through individual lives.", tags: ["social", "historical", "reflective"] },
+        { label: "An imaginative world with its own history and mythology.", tags: ["fantasy", "adventure", "reflective"] }
+      ]
+    },
+    {
+      prompt: "Which character journey sounds most rewarding?",
+      options: [
+        { label: "Someone finding their voice and sense of belonging.", tags: ["contemporary", "character", "social", "emotional"] },
+        { label: "Someone uncovering a truth their family kept hidden.", tags: ["mystery", "character", "emotional"] },
+        { label: "Someone discovering a legacy that changes their future.", tags: ["historical", "character", "adventure"] },
+        { label: "Someone learning who they are while facing an extraordinary quest.", tags: ["fantasy", "adventure", "character"] }
+      ]
+    },
+    {
+      prompt: "What would make a book-club discussion especially good?",
+      options: [
+        { label: "Debating the characters' choices and relationships.", tags: ["character", "emotional", "reflective"] },
+        { label: "Comparing theories about what really happened.", tags: ["mystery", "fast"] },
+        { label: "Discussing history, identity and social change.", tags: ["historical", "social", "reflective"] },
+        { label: "Exploring the world, its rules and its possibilities.", tags: ["fantasy", "adventure"] }
+      ]
+    },
+    {
+      prompt: "Choose the after-reading feeling you want most.",
+      options: [
+        { label: "I miss these characters already.", tags: ["character", "emotional"] },
+        { label: "I need to go back and notice what I missed.", tags: ["mystery", "reflective"] },
+        { label: "I see a part of the world differently now.", tags: ["social", "historical", "reflective"] },
+        { label: "I wish I could continue exploring that world.", tags: ["fantasy", "adventure"] }
+      ]
+    }
 ],
 
   blind: [
@@ -2318,7 +2364,7 @@ function startGame(gameId) {
   }
 
   gameStates[gameId] = {
-    rounds: shuffle(available).slice(0, gameId === "tbr" ? 8 : 5),
+    rounds: shuffle(available).slice(0, gameId === "tbr" ? 10 : 5),
     current: 0,
     score: 0,
     answers: [],
