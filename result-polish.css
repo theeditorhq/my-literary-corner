@@ -296,3 +296,151 @@
     margin: 9px 0 0;
   }
 }
+
+
+/* TBR TEST — make the recommendation reveal feel like its own little feature. */
+.reading-room-page .paper-panel.is-result:has(.tbr-recommendation-list) {
+  background:
+    linear-gradient(rgba(255,253,247,.94), rgba(255,253,247,.94)),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(101,112,75,.08) 27px 28px);
+}
+.reading-room-page .paper-panel.is-result:has(.tbr-recommendation-list) > .case-label {
+  display: table;
+  margin: 0 auto 12px;
+  padding: 7px 12px;
+  background: #702c3b;
+  color: #fffaf0;
+  border: 0;
+  transform: rotate(-2deg);
+}
+.reading-room-page .paper-panel.is-result:has(.tbr-recommendation-list) > h3 {
+  max-width: 650px;
+  margin: 12px auto 22px;
+  font-size: clamp(29px, 5vw, 46px);
+}
+.reading-room-page .paper-panel.is-result .tbr-profile-card {
+  border: 1px solid #4b5638;
+  outline: 1px solid rgba(233,189,85,.55);
+  outline-offset: -7px;
+  box-shadow: 8px 8px 0 #d7c6a6;
+}
+.reading-room-page .paper-panel.is-result .tbr-profile-kicker {
+  padding: 7px 12px;
+  border: 1px solid rgba(233,189,85,.65);
+  transform: rotate(-1deg);
+}
+.reading-room-page .paper-panel.is-result .tbr-results-intro {
+  justify-content: center;
+  margin: 36px 0 20px !important;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(17px, 3vw, 22px) !important;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+.reading-room-page .paper-panel.is-result .tbr-results-intro::before {
+  content: "✳";
+  color: #a98743;
+  font-size: 18px;
+}
+.reading-room-page .paper-panel.is-result .tbr-results-intro::after {
+  content: "";
+  flex: 1;
+  max-width: 90px;
+  height: 1px;
+  background: #a98743;
+}
+.reading-room-page .paper-panel.is-result .tbr-recommendation-list {
+  display: grid;
+  gap: 18px;
+}
+.reading-room-page .paper-panel.is-result .tbr-recommendation-card {
+  position: relative;
+  overflow: hidden;
+  padding: 25px clamp(18px, 4vw, 30px) 23px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(169,135,67,.12), transparent 28%),
+    #fffdf8;
+  border: 1px solid #d9cfbb;
+  border-left: 6px solid #65704b;
+  box-shadow: 5px 6px 0 rgba(101,112,75,.13);
+}
+.reading-room-page .paper-panel.is-result .tbr-recommendation-card:nth-child(2) {
+  margin-left: clamp(0px, 2.5vw, 20px);
+  border-left-color: #702c3b;
+}
+.reading-room-page .paper-panel.is-result .tbr-recommendation-card:nth-child(3) {
+  margin-right: clamp(0px, 2.5vw, 20px);
+  border-left-color: #a98743;
+}
+.reading-room-page .paper-panel.is-result .tbr-rec-number {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 9px;
+  background: #eee6d6;
+  border: 1px solid #d9cfbb;
+  color: #702c3b;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+.reading-room-page .paper-panel.is-result .tbr-recommendation-card h4 {
+  margin: 0 0 7px;
+  max-width: 90%;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(25px, 4.4vw, 34px);
+  line-height: 1.08;
+}
+.reading-room-page .paper-panel.is-result .tbr-rec-author {
+  margin: 0 0 15px;
+  color: #702c3b;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.6px;
+}
+.reading-room-page .paper-panel.is-result .tbr-rec-description {
+  margin: 0 0 14px;
+  color: #49443c;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.reading-room-page .paper-panel.is-result .tbr-rec-reason {
+  padding: 11px 13px;
+  background: #f0eadc;
+  border-left: 3px solid #a98743;
+  color: #555b37;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.reading-room-page .paper-panel.is-result .tbr-rec-note {
+  margin: 12px 0 0;
+  color: #71695d;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.55;
+}
+.reading-room-page .paper-panel.is-result .tbr-editor-note {
+  max-width: 650px;
+  margin: 25px auto 5px !important;
+  padding: 15px 18px;
+  background: rgba(101,112,75,.08);
+  border-top: 1px dashed #a98743;
+  color: #625b50;
+  font-size: 11px;
+  line-height: 1.65;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .reading-room-page .paper-panel.is-result:has(.tbr-recommendation-list) {
+    padding: 19px 15px;
+  }
+  .reading-room-page .paper-panel.is-result .tbr-recommendation-card,
+  .reading-room-page .paper-panel.is-result .tbr-recommendation-card:nth-child(2),
+  .reading-room-page .paper-panel.is-result .tbr-recommendation-card:nth-child(3) {
+    margin: 0;
+    padding: 20px 16px;
+  }
+  .reading-room-page .paper-panel.is-result .tbr-recommendation-card h4 {
+    max-width: 100%;
+    font-size: 26px;
+  }
+}
