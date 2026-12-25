@@ -2319,7 +2319,7 @@ function startGame(gameId) {
   }
 
   gameStates[gameId] = {
-    rounds: shuffle(available).slice(0, gameId === "tbr" ? 10 : 5),
+    rounds: shuffle(available).slice(0, 5),
     current: 0,
     score: 0,
     answers: [],
@@ -2344,6 +2344,7 @@ function renderRound(gameId) {
   if (state.current >= state.rounds.length) {
     if (gameId === "tbr") {
       panel.replaceChildren();
+      panel.classList.add("is-result");
       renderTBRFinal(panel);
       addTBRFinishControls(panel);
     } else {
@@ -2491,11 +2492,9 @@ function renderTBR(panel, round) {
         item.disabled = true;
       });
 
-      option.tags.forEach((tag, index) => {
-        // The first tag is the option's main reading signal; the rest add nuance.
-        const weight = index === 0 ? 2 : 1;
+      option.tags.forEach(tag => {
         gameStates.tbr.preferences[tag] =
-          (gameStates.tbr.preferences[tag] || 0) + weight;
+          (gameStates.tbr.preferences[tag] || 0) + 1;
       });
 
       gameStates.tbr.answers.push({
