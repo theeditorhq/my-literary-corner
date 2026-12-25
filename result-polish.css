@@ -69,7 +69,7 @@
    THE DETOUR — FINISHED RESULT CARDS
    Shared editorial scrapbook treatment for all six games.
 ========================================== */
-.reading-room-page .rr-game-panel.is-result {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result {
   position: relative;
   overflow: hidden;
   padding: clamp(24px, 5vw, 48px);
@@ -79,7 +79,7 @@
     linear-gradient(145deg, #fffdf7 0%, #f4eddf 100%);
   box-shadow: 9px 10px 0 rgba(35,31,25,.18);
 }
-.reading-room-page .rr-game-panel.is-result::before {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result::before {
   content: "THE DETOUR  /  READER'S EDITION";
   display: block;
   margin: calc(clamp(24px, 5vw, 48px) * -1) calc(clamp(24px, 5vw, 48px) * -1) 28px;
@@ -91,7 +91,7 @@
   letter-spacing: 2px;
   text-align: center;
 }
-.reading-room-page .rr-game-panel.is-result::after {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result::after {
   content: "✳";
   position: absolute;
   top: 52px;
@@ -102,14 +102,14 @@
   transform: rotate(12deg);
   pointer-events: none;
 }
-.reading-room-page .rr-game-panel.is-result > .case-label {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result > .case-label {
   background: #e9dfca;
   color: #702c3b;
   border: 1px solid rgba(112,44,59,.22);
   letter-spacing: 1.8px;
 }
-.reading-room-page .rr-game-panel.is-result > h3,
-.reading-room-page .rr-game-panel.is-result > .result-headline {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result > h3,
+.reading-room-page :is(.paper-panel, .mystery-card).is-result > .result-headline {
   max-width: 760px;
   margin: 18px auto 14px;
   color: #555b37;
@@ -120,7 +120,7 @@
   text-align: center;
   text-transform: none;
 }
-.reading-room-page .rr-game-panel.is-result > p:not(.tbr-results-intro):not(.tbr-editor-note) {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result > p:not(.tbr-results-intro):not(.tbr-editor-note) {
   max-width: 620px;
   margin: 12px auto 20px;
   color: #514a40;
@@ -128,7 +128,7 @@
   line-height: 1.7;
   text-align: center;
 }
-.reading-room-page .rr-game-panel.is-result .result-score-card {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .result-score-card {
   width: fit-content;
   margin: 22px auto !important;
   padding: 17px 26px;
@@ -140,7 +140,7 @@
   font-size: clamp(20px, 4vw, 28px);
   letter-spacing: .4px;
 }
-.reading-room-page .rr-game-panel.is-result .game-session-summary {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .game-session-summary {
   max-width: 680px;
   margin: 24px auto;
   padding: 24px clamp(18px, 4vw, 34px);
@@ -151,7 +151,7 @@
   color: #39352f;
   text-align: left;
 }
-.reading-room-page .rr-game-panel.is-result .game-session-summary strong {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .game-session-summary strong {
   display: block;
   margin-bottom: 12px;
   color: #702c3b;
@@ -159,12 +159,12 @@
   font-size: clamp(20px, 4vw, 29px);
   line-height: 1.1;
 }
-.reading-room-page .rr-game-panel.is-result .game-session-summary p {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .game-session-summary p {
   margin: 8px 0;
   font-size: 13px;
   line-height: 1.65;
 }
-.reading-room-page .rr-game-panel.is-result .replay-button {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .replay-button {
   min-height: 44px;
   margin: 12px 7px 0 0;
   padding: 12px 18px;
@@ -175,17 +175,17 @@
   font-size: 9px;
   letter-spacing: 1.1px;
 }
-.reading-room-page .rr-game-panel.is-result .replay-button:hover {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .replay-button:hover {
   background: #555b37;
   border-color: #555b37;
   transform: translateY(-2px);
 }
-.reading-room-page .rr-game-panel.is-result .share-status {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .share-status {
   color: #555b37;
 }
 
 /* TBR profile: a little editorial reader's identity card. */
-.reading-room-page .rr-game-panel.is-result .tbr-profile-card {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-profile-card {
   position: relative;
   max-width: 700px;
   margin: 24px auto 30px;
@@ -195,7 +195,7 @@
   box-shadow: 6px 7px 0 rgba(85,91,55,.2);
   text-align: center;
 }
-.reading-room-page .rr-game-panel.is-result .tbr-profile-kicker {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-profile-kicker {
   display: inline-block;
   padding: 6px 10px;
   background: #555b37;
@@ -204,14 +204,14 @@
   font-weight: 900;
   letter-spacing: 1.8px;
 }
-.reading-room-page .rr-game-panel.is-result .tbr-profile-summary {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-profile-summary {
   margin: 15px auto !important;
   color: #39352f;
   font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(18px, 3.5vw, 24px) !important;
   line-height: 1.45 !important;
 }
-.reading-room-page .rr-game-panel.is-result .tbr-profile-tags {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-profile-tags {
   margin: 10px 0 0 !important;
   color: #702c3b;
   font-size: 9px !important;
@@ -220,7 +220,7 @@
   line-height: 1.8;
   text-transform: uppercase;
 }
-.reading-room-page .rr-game-panel.is-result .tbr-results-intro {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-results-intro {
   margin: 28px 0 14px !important;
   color: #702c3b;
   font-size: 10px !important;
@@ -228,47 +228,47 @@
   letter-spacing: 1.7px;
   text-align: center;
 }
-.reading-room-page .rr-game-panel.is-result .tbr-recommendation-list {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-recommendation-list {
   max-width: 760px;
   margin: 0 auto 20px;
   gap: 16px;
 }
-.reading-room-page .rr-game-panel.is-result .tbr-recommendation-card {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-recommendation-card {
   padding: clamp(18px, 4vw, 26px);
   border: 1px solid rgba(85,91,55,.25);
   border-left: 5px solid #555b37;
   background: rgba(255,255,255,.72);
   box-shadow: 4px 5px 0 rgba(169,135,67,.16);
 }
-.reading-room-page .rr-game-panel.is-result .tbr-recommendation-card:nth-child(2) {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-recommendation-card:nth-child(2) {
   border-left-color: #702c3b;
 }
-.reading-room-page .rr-game-panel.is-result .tbr-recommendation-card:nth-child(3) {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-recommendation-card:nth-child(3) {
   border-left-color: #a98743;
 }
-.reading-room-page .rr-game-panel.is-result .tbr-rec-number {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-rec-number {
   color: #702c3b;
   font-size: 9px;
   letter-spacing: 1.5px;
 }
-.reading-room-page .rr-game-panel.is-result .tbr-recommendation-card h4 {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-recommendation-card h4 {
   color: #555b37;
   font-size: clamp(22px, 4vw, 29px);
   line-height: 1.1;
 }
-.reading-room-page .rr-game-panel.is-result .tbr-rec-author {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-rec-author {
   color: #702c3b;
 }
-.reading-room-page .rr-game-panel.is-result .tbr-rec-reason {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-rec-reason {
   margin-top: 14px !important;
   padding: 10px 12px;
   background: #f0eadc;
   border-left: 3px solid #a98743;
 }
-.reading-room-page .rr-game-panel.is-result .tbr-rec-note {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-rec-note {
   color: #625b50;
 }
-.reading-room-page .rr-game-panel.is-result .tbr-editor-note {
+.reading-room-page :is(.paper-panel, .mystery-card).is-result .tbr-editor-note {
   max-width: 700px;
   margin: 22px auto 8px !important;
   padding-top: 14px;
@@ -277,21 +277,21 @@
   text-align: center;
 }
 @media (max-width: 600px) {
-  .reading-room-page .rr-game-panel.is-result {
+  .reading-room-page :is(.paper-panel, .mystery-card).is-result {
     padding: 19px 15px;
     box-shadow: 5px 6px 0 rgba(35,31,25,.16);
   }
-  .reading-room-page .rr-game-panel.is-result::before {
+  .reading-room-page :is(.paper-panel, .mystery-card).is-result::before {
     margin: -19px -15px 22px;
     padding: 10px;
     font-size: 8px;
   }
-  .reading-room-page .rr-game-panel.is-result::after {
+  .reading-room-page :is(.paper-panel, .mystery-card).is-result::after {
     top: 45px;
     right: 12px;
     font-size: 39px;
   }
-  .reading-room-page .rr-game-panel.is-result .replay-button {
+  .reading-room-page :is(.paper-panel, .mystery-card).is-result .replay-button {
     width: 100%;
     margin: 9px 0 0;
   }
