@@ -715,3 +715,11 @@ body {
 .department-extra-link a:hover{text-decoration:underline;text-underline-offset:4px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
 @media(max-width:650px){.wayfinding-nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding:9px 2px 11px;gap:17px}.wayfinding-nav a{flex:0 0 auto;font-size:9px}}
+
+
+/* Editorial crossroads — compact links that connect related departments */
+.department-crossroads{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px;max-width:980px;margin:30px auto 24px;padding:14px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.department-crossroads>span{flex:0 0 100%;color:var(--muted);font-size:9px;font-weight:900;letter-spacing:1.5px}
+.department-crossroads a{color:var(--burgundy);font-size:10px;font-weight:900;letter-spacing:.45px;text-decoration:none}
+.department-crossroads a:hover,.department-crossroads a:focus-visible{color:var(--olive);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:650px){.department-crossroads{gap:10px 14px;margin:24px auto 20px;padding:12px 8px}.department-crossroads a{font-size:9px;line-height:1.5}}
