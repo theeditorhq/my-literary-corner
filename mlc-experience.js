@@ -64,7 +64,7 @@ function makeLayer(item){
  const heading=document.createElement("span");heading.className="mlc-layer-heading";
  const kicker=document.createElement("span");kicker.className="mlc-layer-kicker";kicker.textContent="THE SECOND LAYER · "+item.type;
  const title=document.createElement("span");title.className="mlc-layer-title";title.textContent=item.title;
- const hint=document.createElement("span");hint.className="mlc-layer-hint";hint.textContent="TAP TO REVEAL";
+ const hint=document.createElement("span");hint.className="mlc-layer-hint";hint.textContent="OPEN THIS EXTRA LAYER";
  heading.append(kicker,title,hint);
  const icon=document.createElement("span");icon.className="mlc-layer-icon";icon.setAttribute("aria-hidden","true");icon.textContent="+";
  trigger.append(heading,icon);
@@ -78,10 +78,10 @@ function makeLayer(item){
  }
  const actions=document.createElement("div");actions.className="mlc-layer-actions";
  if(item.link){const a=document.createElement("a");a.className="mlc-layer-link";a.href=item.link;a.textContent=item.linkText||"FOLLOW THE CONNECTION ↗";actions.append(a)}
- const save=document.createElement("button");save.type="button";save.className="mlc-save";save.textContent="＋ SAVE DISCOVERY";save.setAttribute("aria-pressed","false");
+ const save=document.createElement("button");save.type="button";save.className="mlc-save";const savedKey=path+"|"+item.title;const alreadySaved=readTrail().saved.some(x=>x.key===savedKey);save.textContent=alreadySaved?"✓ SAVED TO TRAIL":"＋ SAVE DISCOVERY";save.setAttribute("aria-pressed",String(alreadySaved));
  save.addEventListener("click",()=>{const t=readTrail();const key=path+"|"+item.title;const exists=t.saved.some(x=>x.key===key);if(exists){t.saved=t.saved.filter(x=>x.key!==key);save.setAttribute("aria-pressed","false");save.textContent="＋ SAVE DISCOVERY"}else{t.saved=addUnique(t.saved,{key,title:item.title,url:path,kind:item.type,body:item.body,date:new Date().toISOString()},"key");save.setAttribute("aria-pressed","true");save.textContent="✓ SAVED TO TRAIL"}writeTrail(t)});
  actions.append(save);reveal.append(actions);
- trigger.addEventListener("click",()=>{const open=trigger.getAttribute("aria-expanded")==="true";trigger.setAttribute("aria-expanded",String(!open));reveal.hidden=open;hint.textContent=open?"TAP TO REVEAL":"TAP TO CLOSE"});
+ trigger.addEventListener("click",()=>{const open=trigger.getAttribute("aria-expanded")==="true";trigger.setAttribute("aria-expanded",String(!open));reveal.hidden=open;hint.textContent=open?"OPEN THIS EXTRA LAYER":"CLOSE EXTRA LAYER"});
  section.append(trigger,reveal);return section;
 }
 function injectLayers(){
