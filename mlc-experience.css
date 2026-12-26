@@ -162,3 +162,9 @@
 .mlc-discover-item a{color:#702c3b;text-decoration:none;font:900 9px 'DM Sans',sans-serif;letter-spacing:1px}
 .mlc-discover-foot{padding:10px 18px;border-top:1px solid #ded3c1;color:#84786b;text-align:center;font:10px 'DM Sans',sans-serif}
 @media(max-width:520px){.mlc-discover-bubble{right:12px;bottom:12px}.mlc-discover-popover{right:10px;bottom:70px;width:calc(100vw - 20px);max-height:76vh}.mlc-discover-stats{flex-direction:column;gap:4px}}
+
+.mlc-discover-taste{margin:0;padding:9px 18px;background:#f2eadc;border-bottom:1px solid #ded3c1;color:#625448;font:italic 12px/1.45 Georgia,serif}
+.mlc-discover-feedback{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;padding-top:9px;border-top:1px dashed #d8cbb8}
+.mlc-discover-feedback button{border:1px solid #cfc2ae;border-radius:20px;padding:6px 9px;background:transparent;color:#65584e;font:800 8px 'DM Sans',sans-serif;letter-spacing:.6px;cursor:pointer}
+.mlc-discover-feedback button[aria-pressed="true"]{background:#702c3b;border-color:#702c3b;color:#fffaf0}
+.mlc-discover-feedback button:focus-visible,.mlc-discover-bubble:focus-visible,.mlc-discover-close:focus-visible{outline:2px solid #c49a43;outline-offset:3px}
