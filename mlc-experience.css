@@ -320,3 +320,12 @@
 .mlc-discover-bubble:focus-visible{outline:3px solid #e9bd55;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.mlc-discover-bubble{transition:none}}
 
+
+/* Discover department filters: clear, compact navigation */
+.mlc-discover-filters{display:flex;gap:6px;flex-wrap:wrap;padding:10px 15px;background:#f8f3e9;border-bottom:1px solid #ded3c1}
+.mlc-discover-filters button{padding:7px 9px;border:1px solid #c9bba7;border-radius:2px;background:#fffdf7;color:#625448;font:900 8px 'DM Sans',sans-serif;letter-spacing:.6px;cursor:pointer}
+.mlc-discover-filters button[aria-pressed=true]{background:#702c3b;border-color:#702c3b;color:#fffdf7}
+.mlc-discover-filters button:focus-visible{outline:2px solid #c49a43;outline-offset:2px}
+.mlc-discover-item[hidden]{display:none!important}
+.mlc-discover-bubble{touch-action:none;user-select:none;-webkit-user-select:none}
+.mlc-discover-bubble:active{cursor:grabbing}
