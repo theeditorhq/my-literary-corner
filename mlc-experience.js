@@ -1,4 +1,4 @@
-/* MLC EXPERIENCE LAYER — tap-to-reveal, curated discovery and local reader trail */
+/* MLC EXPERIENCE LAYER — tap-to-reveal and local reader trail */
 (function(){
 "use strict";
 const TRAIL_KEY="mlc_reader_trail_v1";
@@ -24,7 +24,7 @@ function trackPage(){
  const articlePages=["americanah.html","ugwu.html","half-of-a-yellow-sun.html","purple-hibiscus.html","percy-jackson-heroes-of-olympus.html","debate-001.html","debate-002.html","debate-003.html","debate-004.html","character-studies.html","book-reviews.html","literary-debates.html","community.html","reading-room.html"];
  if(!articlePages.includes(path))return;
  const title=document.querySelector("main h1")?.textContent.trim()||document.title;
- const trail=readTrail();trail.visited=addUnique(trail.visited,{title,url:path,kind:"Article",date:new Date().toISOString()},"url");trail.taste=trail.taste||{topics:{},departments:{},feedback:{}};trail.taste.topics=trail.taste.topics||{};trail.taste.departments=trail.taste.departments||{};(TOPIC_MAP[path]||[]).forEach(tag=>{trail.taste.topics[tag]=(trail.taste.topics[tag]||0)+1});const item=FYP_ITEMS.find(x=>x.url===path);if(item){trail.taste.departments[item.category]=(trail.taste.departments[item.category]||0)+1}writeTrail(trail);
+ const trail=readTrail();trail.visited=addUnique(trail.visited,{title,url:path,kind:"Article",date:new Date().toISOString()},"url");trail.taste=trail.taste||{topics:{},departments:{},feedback:{}};trail.taste.topics=trail.taste.topics||{};trail.taste.topics=trail.taste.topics||{};(TOPIC_MAP[path]||[]).forEach(tag=>{trail.taste.topics[tag]=(trail.taste.topics[tag]||0)+1});writeTrail(trail);
 }
 const layers={
  "americanah.html":[
@@ -116,7 +116,7 @@ function renderTrail(){
  const trail=readTrail(),visited=document.querySelector("#mlc-visited-list"),saved=document.querySelector("#mlc-saved-list"),responses=document.querySelector("#mlc-response-list");
  function render(list,items,empty){if(!list)return;list.replaceChildren();if(!items.length){const p=document.createElement("p");p.className="mlc-trail-empty";p.textContent=empty;list.append(p);return}items.forEach(item=>{const row=document.createElement("div");row.className="mlc-trail-item";const a=document.createElement("a");a.href=item.url||"index.html";a.textContent=item.title;const meta=document.createElement("small");meta.textContent=item.kind||"Discovery";a.append(meta);row.append(a);if(item.key){const b=document.createElement("button");b.className="mlc-trail-clear";b.textContent="REMOVE";b.addEventListener("click",()=>{const t=readTrail();t.saved=t.saved.filter(x=>x.key!==item.key);writeTrail(t);renderTrail()});row.append(b)}list.append(row)})}
  render(visited,trail.visited,"Your reading trail starts here. Explore an article and it will appear here.");
- render(saved,trail.saved,"Save a discovery from any article and find it here later.");
+ render(saved,trail.saved,"Save an article and find it here later.");
  render(responses,trail.responses.map(x=>({title:x.choice+" · "+x.title,url:x.url,kind:"Your take"})),"Your revealed choices will appear here.");
  render(document.querySelector("#mlc-game-list"),trail.games,"Your played games will appear here.");
  const clear=document.querySelector("#mlc-clear-trail");if(clear)clear.onclick=()=>{if(confirm("Clear your local MLC Trail?")){localStorage.removeItem(TRAIL_KEY);renderTrail()}};
