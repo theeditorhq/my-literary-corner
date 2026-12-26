@@ -355,3 +355,19 @@ body.home-page{background-color:#eee7d9;background-image:radial-gradient(ellipse
 .mlc-discover-bubble{position:fixed!important;left:50%!important;right:auto!important;bottom:18px!important;z-index:2147483000!important;display:flex!important;visibility:visible!important;opacity:1!important;transform:translateX(-50%)!important;min-width:224px!important;justify-content:space-between!important;padding:11px 16px!important;background:#702c3b!important;color:#fff8eb!important;border:2px solid #29251f!important;border-radius:8px 18px 8px 18px!important;box-shadow:5px 6px 0 #29251f,0 12px 28px rgba(41,37,31,.28)!important}
 .mlc-discover-bubble:hover{transform:translateX(-50%) translateY(-3px)!important}
 @media(max-width:520px){.mlc-discover-bubble{bottom:12px!important;min-width:210px!important}}
+
+
+/* Keep torn edges on the paper skin only, never clip the article text */
+.department-card,.featured-article,.manifesto-section,.reading-room-promo,.about-section,.mlc-layer{clip-path:none}
+.department-card:after,.featured-article:after,.manifesto-section:after,.reading-room-promo:after,.about-section:after,.mlc-layer:after{
+ clip-path:polygon(0 1%,3% .2%,6% 1.2%,9% .3%,12% 1%,15% .2%,18% 1.1%,21% .3%,24% 1%,27% .2%,30% 1.2%,33% .3%,36% 1%,39% .2%,42% 1.2%,45% .3%,48% 1%,51% .2%,54% 1.1%,57% .3%,60% 1%,63% .2%,66% 1.2%,69% .3%,72% 1%,75% .2%,78% 1.1%,81% .3%,84% 1%,87% .2%,90% 1.2%,93% .3%,96% 1%,100% .2%,99.4% 100%,0 99%);
+ opacity:.95;
+}
+.book,.review-post-card,.ugwu-article,.debate-post-body,.department-card,.featured-article,.manifesto-section,.reading-room-promo,.about-section,.mlc-layer{
+ background-image:
+ radial-gradient(ellipse at 18% 18%,rgba(255,255,255,.82),transparent 35%),
+ radial-gradient(ellipse at 78% 72%,rgba(119,83,48,.17),transparent 39%),
+ radial-gradient(ellipse at 46% 48%,rgba(118,91,61,.10),transparent 55%),
+ repeating-linear-gradient(0deg,rgba(86,64,43,.085) 0 1px,transparent 1px 3px),
+ repeating-linear-gradient(91deg,rgba(255,255,255,.28) 0 1px,transparent 1px 4px);
+}
