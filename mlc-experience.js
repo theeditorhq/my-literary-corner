@@ -3,6 +3,7 @@
 "use strict";
 const TRAIL_KEY="mlc_reader_trail_v1";
 const FYP_ITEMS=[{title:"Ifemelu and the question of belonging",url:"americanah.html",dept:"THE LIBRARY",type:"Book review",desc:"A story about identity, migration and the complicated meaning of home.",category:"review"},{title:"Ugwu: the making of a complicated man",url:"ugwu.html",dept:"THE STUDY",type:"Character file",desc:"Some characters become harder to understand the closer you look.",category:"character"},{title:"Can a good character be a bad person?",url:"debate-001.html",dept:"THE COURTROOM",type:"Open debate",desc:"Good intentions, questionable decisions and the standards we use to judge.",category:"debate"},{title:"Half of a Yellow Sun",url:"half-of-a-yellow-sun.html",dept:"THE LIBRARY",type:"Book review",desc:"A novel, a nation and the people whose lives make its history personal.",category:"review"},{title:"Purple Hibiscus: hauntingly pretty",url:"purple-hibiscus.html",dept:"THE LIBRARY",type:"Book review",desc:"Silence, voice and the first signs of a different kind of freedom.",category:"review"},{title:"Are slow books automatically boring?",url:"debate-003.html",dept:"THE COURTROOM",type:"Open debate",desc:"Atmosphere, pacing and what readers expect a story to do.",category:"debate"},{title:"Percy Jackson is more than mythology",url:"percy-jackson-heroes-of-olympus.html",dept:"THE LIBRARY",type:"Reading feature",desc:"Friendship, identity and a cast that makes a whole universe matter.",category:"review"},{title:"When does loyalty become complicity?",url:"debate-002.html",dept:"THE COURTROOM",type:"Open debate",desc:"A difficult question about devotion, boundaries and responsibility.",category:"debate"},{title:"Can popularity and literary merit coexist?",url:"debate-004.html",dept:"THE COURTROOM",type:"Open debate",desc:"Does a bestseller have to prove itself differently?",category:"debate"},{title:"The people behind the pages",url:"community.html",dept:"THE COMMUNITY BOARD",type:"Reader conversation",desc:"Join the conversation and see what other readers are thinking.",category:"community"}];
+const TOPIC_MAP={"americanah.html":["identity","belonging","migration","african-literature","character"],"ugwu.html":["character","morality","growth","african-literature","war"],"debate-001.html":["character","morality","ethics","debate"],"half-of-a-yellow-sun.html":["african-literature","history","war","relationships","character"],"purple-hibiscus.html":["african-literature","family","identity","voice","relationships"],"debate-003.html":["pacing","writing","reading-habits","debate"],"percy-jackson-heroes-of-olympus.html":["fantasy","mythology","friendship","identity","series"],"debate-002.html":["relationships","loyalty","debate","character"],"debate-004.html":["popular-fiction","literary-merit","reading-culture","debate"],"community.html":["community","conversation","reading-culture"]};
 const path=(location.pathname.split("/").pop()||"index.html").toLowerCase();
 function readTrail(){try{return JSON.parse(localStorage.getItem(TRAIL_KEY))||{visited:[],saved:[],games:[],responses:[]}}catch(e){return{visited:[],saved:[],games:[],responses:[]}}}
 function writeTrail(data){try{localStorage.setItem(TRAIL_KEY,JSON.stringify(data))}catch(e){}}
@@ -11,7 +12,7 @@ function trackPage(){
  const articlePages=["americanah.html","ugwu.html","half-of-a-yellow-sun.html","purple-hibiscus.html","percy-jackson-heroes-of-olympus.html","debate-001.html","debate-002.html","debate-003.html","debate-004.html","character-studies.html","book-reviews.html","literary-debates.html","community.html","reading-room.html"];
  if(!articlePages.includes(path))return;
  const title=document.querySelector("main h1")?.textContent.trim()||document.title;
- const trail=readTrail();trail.visited=addUnique(trail.visited,{title,url:path,kind:"Article",date:new Date().toISOString()},"url");writeTrail(trail);
+ const trail=readTrail();trail.visited=addUnique(trail.visited,{title,url:path,kind:"Article",date:new Date().toISOString()},"url");trail.taste=trail.taste||{topics:{},departments:{},feedback:{}};trail.taste.topics=trail.taste.topics||{};trail.taste.departments=trail.taste.departments||{};(TOPIC_MAP[path]||[]).forEach(tag=>{trail.taste.topics[tag]=(trail.taste.topics[tag]||0)+1});const item=FYP_ITEMS.find(x=>x.url===path);if(item){trail.taste.departments[item.category]=(trail.taste.departments[item.category]||0)+1}writeTrail(trail);
 }
 const layers={
  "americanah.html":[
@@ -122,18 +123,7 @@ function setupHomeDiscover(){
  const trail=readTrail();
  const visited=new Set(trail.visited.map(x=>x.url));
  const profile=trail.taste||{topics:{},departments:{},feedback:{}};
- const topicMap={
-  "americanah.html":["identity","belonging","migration","african-literature","character"],
-  "ugwu.html":["character","morality","growth","african-literature","war"],
-  "debate-001.html":["character","morality","ethics","debate"],
-  "half-of-a-yellow-sun.html":["african-literature","history","war","relationships","character"],
-  "purple-hibiscus.html":["african-literature","family","identity","voice","relationships"],
-  "debate-003.html":["pacing","writing","reading-habits","debate"],
-  "percy-jackson-heroes-of-olympus.html":["fantasy","mythology","friendship","identity","series"],
-  "debate-002.html":["relationships","loyalty","debate","character"],
-  "debate-004.html":["popular-fiction","literary-merit","reading-culture","debate"],
-  "community.html":["community","conversation","reading-culture"]
- };
+ const topicMap=TOPIC_MAP;
  profile.topics=profile.topics||{};profile.departments=profile.departments||{};profile.feedback=profile.feedback||{};
  const scoreItem=item=>{
   const tags=topicMap[item.url]||[];
