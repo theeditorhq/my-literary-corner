@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const TRAIL_KEY="mlc_reader_trail_v1";
-const FYP_ITEMS=[{title:"Ifemelu and the question of belonging",url:"americanah.html",image:"https://images4.penguinrandomhouse.com/cover/9780307455925",dept:"THE LIBRARY",type:"Book review",desc:"A story about identity, migration and the complicated meaning of home.",category:"review"},{title:"Ugwu: the making of a complicated man",url:"ugwu.html",dept:"THE STUDY",type:"Character file",desc:"Some characters become harder to understand the closer you look.",category:"character"},{title:"Can a good character be a bad person?",url:"debate-001.html",dept:"THE COURTROOM",type:"Open debate",desc:"Good intentions, questionable decisions and the standards we use to judge.",category:"debate"},{title:"Half of a Yellow Sun",url:"half-of-a-yellow-sun.html",image:"Screenshot 2026-12-05 144115.png",dept:"THE LIBRARY",type:"Book review",desc:"A novel, a nation and the people whose lives make its history personal.",category:"review"},{title:"Purple Hibiscus: hauntingly pretty",url:"purple-hibiscus.html",image:"images/9781616202415.jpg",dept:"THE LIBRARY",type:"Book review",desc:"Silence, voice and the first signs of a different kind of freedom.",category:"review"},{title:"Are slow books automatically boring?",url:"debate-003.html",dept:"THE COURTROOM",type:"Open debate",desc:"Atmosphere, pacing and what readers expect a story to do.",category:"debate"},{title:"Percy Jackson is more than mythology",url:"percy-jackson-heroes-of-olympus.html",image:"images/percy-jackson.jpg",dept:"THE LIBRARY",type:"Reading feature",desc:"Friendship, identity and a cast that makes a whole universe matter.",category:"review"},{title:"When does loyalty become complicity?",url:"debate-002.html",dept:"THE COURTROOM",type:"Open debate",desc:"A difficult question about devotion, boundaries and responsibility.",category:"debate"},{title:"Can popularity and literary merit coexist?",url:"debate-004.html",dept:"THE COURTROOM",type:"Open debate",desc:"Does a bestseller have to prove itself differently?",category:"debate"},{title:"The people behind the pages",url:"community.html",dept:"THE COMMUNITY BOARD",type:"Reader conversation",desc:"Join the conversation and see what other readers are thinking.",category:"community"}];
+
 const TOPIC_MAP={"americanah.html":["identity","belonging","migration","african-literature","character"],"ugwu.html":["character","morality","growth","african-literature","war"],"debate-001.html":["character","morality","ethics","debate"],"half-of-a-yellow-sun.html":["african-literature","history","war","relationships","character"],"purple-hibiscus.html":["african-literature","family","identity","voice","relationships"],"debate-003.html":["pacing","writing","reading-habits","debate"],"percy-jackson-heroes-of-olympus.html":["fantasy","mythology","friendship","identity","series"],"debate-002.html":["relationships","loyalty","debate","character"],"debate-004.html":["popular-fiction","literary-merit","reading-culture","debate"],"community.html":["community","conversation","reading-culture"]};
 const path=(location.pathname.split("/").pop()||"index.html").toLowerCase();
 function readTrail(){
@@ -111,139 +111,8 @@ function saveItem(button){
  else{t.saved=addUnique(t.saved,{...item,key,date:new Date().toISOString()},"key");button.textContent="SAVED";button.setAttribute("aria-pressed","true")}
  writeTrail(t);
 }
-function setupDiscover(){
- const search=document.querySelector("#mlc-discover-search"),filters=[...document.querySelectorAll("[data-mlc-filter]")],cards=[...document.querySelectorAll("[data-mlc-card]")];let category="all";
- function apply(){const q=(search?.value||"").toLowerCase().trim();cards.forEach(card=>{const tags=(card.dataset.category||"").toLowerCase(),hay=(card.dataset.search||card.textContent).toLowerCase();card.hidden=!(category==="all"||tags.includes(category))||!hay.includes(q)})}
- search?.addEventListener("input",apply);filters.forEach(b=>b.addEventListener("click",()=>{category=b.dataset.mlcFilter;filters.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));apply()}));
- const trail=readTrail();const visited=new Set(trail.visited.map(x=>x.url));cards.forEach(c=>{if(visited.has(c.dataset.url))c.classList.add("mlc-visited")});
- const pick=document.querySelector("#mlc-personal-pick"),pickTitle=document.querySelector("#mlc-pick-title"),pickCopy=document.querySelector("#mlc-pick-copy"),pickLink=document.querySelector("#mlc-pick-link");
- const last=trail.visited[0]?.url;const suggestions={
-  "americanah.html":{title:"Stay with the question of belonging.",copy:"Kambili's story in Purple Hibiscus explores identity and voice from a very different angle.",url:"purple-hibiscus.html"},
-  "ugwu.html":{title:"Return to the world behind the character.",copy:"The Half of a Yellow Sun review connects Ugwu's journey to the novel's wider cast and history.",url:"half-of-a-yellow-sun.html"},
-  "half-of-a-yellow-sun.html":{title:"Follow one character a little further.",copy:"Open Ugwu's character file for a closer look at his complicated transformation.",url:"ugwu.html"},
-  "purple-hibiscus.html":{title:"Try another story about finding home.",copy:"Americanah takes the question of identity across borders and back again.",url:"americanah.html"},
-  "percy-jackson-heroes-of-olympus.html":{title:"Trade prophecies for character drama.",copy:"Explore the Ugwu file for another layered character study.",url:"ugwu.html"},
-  "debate-001.html":{title:"Keep the verdicts coming.",copy:"The Detour has more literary dilemmas waiting, including the existing Verdict game.",url:"reading-room.html"},
-  "debate-002.html":{title:"Take the argument somewhere new.",copy:"Try the existing Hot Take Desk in The Detour.",url:"reading-room.html"},
-  "debate-003.html":{title:"Put another literary opinion on trial.",copy:"Explore the other open cases in the Courtroom.",url:"literary-debates.html"},
-  "debate-004.html":{title:"See what readers are discussing next.",copy:"Move from literary merit to the wider community conversation.",url:"community.html"}
- };
- const next=suggestions[last];if(next&&pick){pick.hidden=false;pickTitle.textContent=next.title;pickCopy.textContent=next.copy;pickLink.href=next.url;}
-}
-function setupHomeDiscover(){
- if(path!=="index.html")return;
- const bubble=document.createElement("button");
- bubble.id="mlc-home-discover";bubble.className="mlc-discover-bubble";bubble.type="button";
- bubble.innerHTML='<span class="mlc-discover-bubble-spark" aria-hidden="true">✳</span>';bubble.setAttribute("aria-label","Open Discover");bubble.title="Discover";
- bubble.setAttribute("aria-expanded","false");bubble.setAttribute("aria-controls","mlc-discover-popover");
- const panel=document.createElement("aside");panel.className="mlc-discover-popover";panel.id="mlc-discover-popover";panel.hidden=true;panel.setAttribute("aria-label","Your Discover feed");
- const header=document.createElement("div");header.className="mlc-discover-popover-head";
- const heading=document.createElement("div");heading.innerHTML='<span class="mlc-eyebrow">THE MLC READING FEED</span><h2>Discover<span>.</span></h2><p>Find stories by department. Pick a card and step inside.</p>';
- const close=document.createElement("button");close.type="button";close.className="mlc-discover-close";close.textContent="×";close.setAttribute("aria-label","Close Discover");header.append(heading,close);
- const stats=document.createElement("div");stats.className="mlc-discover-stats";
- const total=document.createElement("strong");total.textContent=FYP_ITEMS.length+" hand-picked discoveries";
- const explored=document.createElement("span");stats.append(total,explored);
- const taste=document.createElement("p");taste.className="mlc-discover-taste";
- let activeCategory="all";
- const filters=document.createElement("nav");filters.className="mlc-discover-filters";filters.setAttribute("aria-label","Filter Discover by department");
- const filterOptions=[["all","ALL"],["review","THE LIBRARY"],["character","THE STUDY"],["debate","THE COURTROOM"],["community","COMMUNITY"]];
- filterOptions.forEach(([value,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.filter=value;b.setAttribute("aria-pressed",String(value==="all"));b.addEventListener("click",()=>{activeCategory=value;filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.filter===value)));stream.querySelectorAll(".mlc-discover-item").forEach(card=>{card.hidden=value!=="all"&&card.dataset.category!==value})});filters.append(b)});
- const stream=document.createElement("div");stream.className="mlc-discover-stream";
- const foot=document.createElement("div");foot.className="mlc-discover-foot";
- function getProfile(){
-  const t=readTrail(),p=t.taste||{},topics={...(p.topics||{})},departments={...(p.departments||{})},feedback=p.feedback||{};
-  const now=Date.now(),recent=(t.visited||[]).slice(0,24);
-  const recencyTopics={},recencyDepartments={},visitCounts={};
-  recent.forEach((v,index)=>{
-   const tags=TOPIC_MAP[v.url]||[],age=v.date?Math.max(0,(now-Date.parse(v.date))/86400000):index*3;
-   const weight=Math.exp(-age/35)*Math.pow(.94,index);
-   tags.forEach(tag=>recencyTopics[tag]=(recencyTopics[tag]||0)+weight);
-   const item=FYP_ITEMS.find(x=>x.url===v.url);
-   if(item)recencyDepartments[item.category]=(recencyDepartments[item.category]||0)+weight;
-   visitCounts[v.url]=(visitCounts[v.url]||0)+1;
-  });
-  return {trail:t,topics,departments,feedback,recencyTopics,recencyDepartments,visitCounts};
- }
- function score(item,p){
-  const tags=TOPIC_MAP[item.url]||[];
-  const longTerm=tags.reduce((n,k)=>n+Math.log1p(Math.max(0,p.topics[k]||0)),0)/(Math.sqrt(tags.length)||1);
-  const recentFit=tags.reduce((n,k)=>n+(p.recencyTopics[k]||0),0)/(Math.sqrt(tags.length)||1);
-  const deptLong=Math.log1p(Math.max(0,p.departments[item.category]||0));
-  const deptRecent=p.recencyDepartments[item.category]||0;
-  const explicit=p.feedback[item.url]==="more"?10:p.feedback[item.url]==="less"?-16:0;
-  const visits=p.visitCounts[item.url]||0;
-  const freshness=visits===0?2.8:Math.max(-8,-2.4*visits);
-  const last=(p.trail.visited||[])[0],lastTags=last?TOPIC_MAP[last.url]||[]:[];
-  const connection=lastTags.filter(t=>tags.includes(t)).length*.65;
-  const seed=[...new Date().toISOString().slice(0,7)+item.url].reduce((n,c)=>(n*33+c.charCodeAt(0))>>>0,11);
-  const exploration=(seed%100)/100*1.4;
-  return longTerm*1.35+recentFit*2.2+deptLong*.8+deptRecent*.9+explicit+freshness+connection+exploration;
- }
- function rankDiverse(items,p){
-  const pool=items.map(item=>({...item,_score:score(item,p)})),out=[];
-  while(pool.length){
-   pool.sort((a,b)=>{
-    const diversityPenalty=item=>out.reduce((n,chosen)=>n+(chosen.category===item.category?2.1:0)+(TOPIC_MAP[chosen.url]||[]).filter(t=>(TOPIC_MAP[item.url]||[]).includes(t)).length*.22,0);
-    return (b._score-diversityPenalty(b))-(a._score-diversityPenalty(a));
-   });
-   out.push(pool.shift());
-  }
-  return out;
- }
- function renderFeed(){
-  const p=getProfile(),seen=new Set(p.trail.visited.map(x=>x.url)),topics=p.topics,feedbackMap=p.feedback;
-  const strongest=Object.entries(topics).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0].replace(/-/g," "));
-  explored.textContent=FYP_ITEMS.filter(x=>seen.has(x.url)).length+" of "+FYP_ITEMS.length+" explored · "+(p.trail.recommendationOpens||0)+" visits";
-  taste.textContent=strongest.length?"YOUR READING DNA  /  "+strongest.join("  ·  "):"YOUR READING DNA  /  Your reading trail will shape what appears here.";
-  stream.replaceChildren();
-  rankDiverse(FYP_ITEMS,p).forEach((item,index)=>{
-   const tags=TOPIC_MAP[item.url]||[],match=tags.filter(t=>(topics[t]||0)>0).sort((a,b)=>(topics[b]||0)-(topics[a]||0))[0];
-   const card=document.createElement("article");card.className="mlc-discover-item "+(seen.has(item.url)?"is-read":"");card.classList.add("mlc-discover-"+item.category);card.dataset.category=item.category;card.hidden=activeCategory!=="all"&&activeCategory!==item.category;
-   const art=document.createElement("div");art.className="mlc-discover-art";
-   if(item.image){const img=document.createElement("img");img.src=item.image;img.alt="";img.loading="lazy";img.onerror=()=>{img.remove();const fallback=document.createElement("span");fallback.className="mlc-discover-art-mark";fallback.textContent=item.category==="debate"?"THE CASE IS OPEN":item.category==="character"?"CHARACTER FILE":"FROM THE CORNER";art.prepend(fallback)};art.append(img)}
-   else{const mark=document.createElement("span");mark.className="mlc-discover-art-mark";mark.textContent=item.category==="debate"?"THE CASE IS OPEN":item.category==="character"?"CHARACTER FILE":item.category==="community"?"THE COMMUNITY BOARD":"FROM THE CORNER";art.append(mark)}
-   const tag=document.createElement("span");tag.className="mlc-discover-art-tag";tag.textContent=item.dept;art.append(tag);card.append(art);
-   const type=document.createElement("span");type.className="mlc-discover-dept";type.textContent=(index===0?"✳ PICKED FOR YOU  ·  ":"")+item.type;
-   const title=document.createElement("h3");title.textContent=item.title;
-   const desc=document.createElement("p");desc.textContent=item.desc;
-   const why=document.createElement("small");why.className="mlc-discover-why";why.textContent=match?"A thread you enjoy: "+match.replace(/-/g," "):seen.has(item.url)?"A familiar stop on your reading trail":"A fresh corner to explore";
-   const link=document.createElement("a");link.href=item.url;link.textContent=seen.has(item.url)?"REVISIT THIS ↗":"STEP INSIDE ↗";
-   const feedback=document.createElement("div");feedback.className="mlc-discover-feedback";
-   [["more","MORE LIKE THIS"],["less","LESS LIKE THIS"]].forEach(([value,label])=>{
-    const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",String(feedbackMap[item.url]===value));
-    b.addEventListener("click",()=>{
-     const data=readTrail();data.taste=data.taste||{topics:{},departments:{},feedback:{}};const tp=data.taste;tp.topics=tp.topics||{};tp.departments=tp.departments||{};tp.feedback=tp.feedback||{};
-     const previous=tp.feedback[item.url],deltaFor=v=>v==="more"?2:v==="less"?-3:0,diff=deltaFor(value)-deltaFor(previous);
-     (TOPIC_MAP[item.url]||[]).forEach(t=>{tp.topics[t]=Math.max(0,(tp.topics[t]||0)+diff)});
-     tp.departments[item.category]=Math.max(0,(tp.departments[item.category]||0)+diff);tp.feedback[item.url]=value;writeTrail(data);renderFeed();
-    });
-    feedback.append(b);
-   });
-   card.append(type,title,desc,why,link,feedback);stream.append(card);
-  });
-  foot.textContent="Your feed balances familiar interests with new discoveries. Reading history and feedback stay on this device.";
- }
- panel.append(header,stats,taste,filters,stream,foot);
- const anchor=document.querySelector(".archive-badge-wrap");
- if(anchor){anchor.append(bubble)}else{document.body.append(bubble)}
- document.body.append(panel);renderFeed();
- function toggle(open){panel.hidden=!open;bubble.setAttribute("aria-expanded",String(open));if(open){const t=readTrail();t.recommendationOpens=(t.recommendationOpens||0)+1;writeTrail(t);renderFeed()}}
- 
- // Discover stays fixed beneath the Archive link; tap to open.
- bubble.addEventListener("click",e=>{
-  if(suppressNextClick){suppressNextClick=false;e.preventDefault();e.stopImmediatePropagation();return}
-  toggle(panel.hidden);
- });
- bubble.addEventListener("keydown",e=>{
-  if(!e.altKey||!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key))return;
-  e.preventDefault();const step=20;
-  offset.x+=e.key==="ArrowRight"?step:e.key==="ArrowLeft"?-step:0;
-  offset.y+=e.key==="ArrowDown"?step:e.key==="ArrowUp"?-step:0;
-  applyOffset();try{localStorage.setItem(positionKey,JSON.stringify(offset))}catch(err){}
- });
- close.addEventListener("click",()=>toggle(false));
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)toggle(false)});
-}function renderTrail(){
+
+function renderTrail(){
  const trail=readTrail(),visited=document.querySelector("#mlc-visited-list"),saved=document.querySelector("#mlc-saved-list"),responses=document.querySelector("#mlc-response-list");
  function render(list,items,empty){if(!list)return;list.replaceChildren();if(!items.length){const p=document.createElement("p");p.className="mlc-trail-empty";p.textContent=empty;list.append(p);return}items.forEach(item=>{const row=document.createElement("div");row.className="mlc-trail-item";const a=document.createElement("a");a.href=item.url||"index.html";a.textContent=item.title;const meta=document.createElement("small");meta.textContent=item.kind||"Discovery";a.append(meta);row.append(a);if(item.key){const b=document.createElement("button");b.className="mlc-trail-clear";b.textContent="REMOVE";b.addEventListener("click",()=>{const t=readTrail();t.saved=t.saved.filter(x=>x.key!==item.key);writeTrail(t);renderTrail()});row.append(b)}list.append(row)})}
  render(visited,trail.visited,"Your reading trail starts here. Explore an article and it will appear here.");
@@ -256,5 +125,5 @@ document.addEventListener("click",e=>{
  const save=e.target.closest("[data-mlc-save]");if(save){e.preventDefault();saveItem(save)}
  const game=e.target.closest(".game-card,[data-game],.quiz-option");if(game){const label=game.textContent.trim().replace(/\s+/g," ").slice(0,90);const t=readTrail();t.games=addUnique(t.games,{title:label,url:"reading-room.html",kind:"Game",date:new Date().toISOString()},"title");writeTrail(t)}
 });
-trackPage();injectLayers();setupDiscover();setupHomeDiscover();renderTrail();
+trackPage();injectLayers();renderTrail();
 })();
