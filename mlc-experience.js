@@ -120,20 +120,13 @@ function setupDiscover(){
 }
 function setupHomeDiscover(){
  if(path!=="index.html")return;
- const trail=readTrail(),visited=new Set(trail.visited.map(x=>x.url));
- let profile=trail.taste||{topics:{},departments:{},feedback:{}};
- profile.topics=profile.topics||{};profile.departments=profile.departments||{};profile.feedback=profile.feedback||{};
- const scoreItem=item=>{
-  const tags=TOPIC_MAP[item.url]||[];
-  return tags.reduce((sum,tag)=>sum+(profile.topics[tag]||0),0)+(profile.departments[item.category]||0)+(profile.feedback[item.url]==="more"?9:profile.feedback[item.url]==="less"?-100:0)+(visited.has(item.url)?-1:2);
- };
- const ranked=()=>FYP_ITEMS.map(item=>({...item,score:scoreItem(item)})).sort((a,b)=>b.score-a.score);
- const bubble=document.querySelector("#mlc-home-discover")||document.createElement("button");bubble.id="mlc-home-discover";bubble.className="mlc-discover-bubble";bubble.type="button";
- bubble.innerHTML='<span class="mlc-discover-bubble-spark">✳</span><span class="mlc-discover-bubble-copy"><strong>Discover</strong><small>FIND YOUR NEXT OBSESSION</small></span><span class="mlc-discover-bubble-arrow">↗</span>';
+ const bubble=document.querySelector("#mlc-home-discover")||document.createElement("button");
+ bubble.id="mlc-home-discover";bubble.className="mlc-discover-bubble";bubble.type="button";
+ bubble.innerHTML='<span class="mlc-discover-bubble-spark" aria-hidden="true">✳</span><span class="mlc-discover-bubble-copy"><strong>Discover</strong><small>A LITTLE RABBIT HOLE</small></span><span class="mlc-discover-bubble-arrow" aria-hidden="true">↗</span>';
  bubble.setAttribute("aria-expanded","false");bubble.setAttribute("aria-controls","mlc-discover-popover");
  const panel=document.createElement("aside");panel.className="mlc-discover-popover";panel.id="mlc-discover-popover";panel.hidden=true;panel.setAttribute("aria-label","Your Discover feed");
- const header=document.createElement("div");header.className="mlc-discover-popover-head");
- const heading=document.createElement("div");heading.innerHTML='<span class="mlc-eyebrow">YOUR PERSONAL READING RABBIT HOLE</span><h2>Discover<span>.</span></h2><p>Not a catalogue. A trail of things you might love.</p>';
+ const header=document.createElement("div");header.className="mlc-discover-popover-head";
+ const heading=document.createElement("div");heading.innerHTML='<span class="mlc-eyebrow">A CORNER OF THE INTERNET, CURATED FOR YOU</span><h2>Discover<span>.</span></h2><p>Follow a thread. Find a new favourite.</p>';
  const close=document.createElement("button");close.type="button";close.className="mlc-discover-close";close.textContent="×";close.setAttribute("aria-label","Close Discover");header.append(heading,close);
  const stats=document.createElement("div");stats.className="mlc-discover-stats";
  const total=document.createElement("strong");total.textContent=FYP_ITEMS.length+" hand-picked discoveries";
@@ -141,14 +134,38 @@ function setupHomeDiscover(){
  const taste=document.createElement("p");taste.className="mlc-discover-taste";
  const stream=document.createElement("div");stream.className="mlc-discover-stream";
  const foot=document.createElement("div");foot.className="mlc-discover-foot";
+ function getProfile(){const t=readTrail(),p=t.taste||{};return {trail:t,topics:p.topics||{},departments:p.departments||{},feedback:p.feedback||{}}}
+ function score(item,p){
+  const tags=TOPIC_MAP[item.url]||[],topicTotal=tags.reduce((n,k)=>n+(p.topics[k]||0),0);
+  const topicFit=tags.length?topicTotal/Math.sqrt(tags.length):0;
+  const deptFit=(p.departments[item.category]||0)*1.35;
+  const explicit=p.feedback[item.url]==="more"?8:p.feedback[item.url]==="less"?-12:0;
+  const visits=p.trail.visited.filter(v=>v.url===item.url).length;
+  const freshness=visits===0?2.4:Math.max(-5,-2.2*visits);
+  const last=p.trail.visited[0],related=last&&last.url!==item.url?(TOPIC_MAP[last.url]||[]).filter(t=>tags.includes(t)).length*.8:0;
+  const day=new Date().toISOString().slice(0,10),seed=[...day+item.url].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,7);
+  const exploration=(seed%100)/100*1.15;
+  return topicFit*1.7+deptFit+explicit+freshness+related+exploration;
+ }
+ function rankDiverse(items,p){
+  const pool=items.map(item=>({...item,_score:score(item,p)})),out=[],used={};
+  while(pool.length){
+   pool.sort((a,b)=>{
+    const da=used[a.category]||0,db=used[b.category]||0;
+    return (b._score-db*2.7)-(a._score-da*2.7);
+   });
+   const next=pool.shift();out.push(next);used[next.category]=(used[next.category]||0)+1;
+  }
+  return out;
+ }
  function renderFeed(){
-  const t=readTrail(),seen=new Set(t.visited.map(x=>x.url)),tasteProfile=t.taste||{topics:{},departments:{},feedback:{}};
-  profile=tasteProfile;const topics=tasteProfile.topics||{},feedbackMap=tasteProfile.feedback||{};
+  const p=getProfile(),seen=new Set(p.trail.visited.map(x=>x.url)),topics=p.topics,feedbackMap=p.feedback;
   const strongest=Object.entries(topics).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0].replace(/-/g," "));
-  explored.textContent=seen.size+" of "+FYP_ITEMS.length+" explored · "+(t.recommendationOpens||0)+" visits";
-  taste.textContent=strongest.length?"YOUR READING DNA  /  "+strongest.join("  ·  "):"YOUR READING DNA  /  Explore a few stories and tell us what you want more of.";
+  explored.textContent=FYP_ITEMS.filter(x=>seen.has(x.url)).length+" of "+FYP_ITEMS.length+" explored · "+(p.trail.recommendationOpens||0)+" visits";
+  taste.textContent=strongest.length?"YOUR READING DNA  /  "+strongest.join("  ·  "):"YOUR READING DNA  /  Your reading trail will shape what appears here.";
   stream.replaceChildren();
-  ranked().forEach((item,index)=>{
+  rankDiverse(FYP_ITEMS,p).forEach((item,index)=>{
+   const tags=TOPIC_MAP[item.url]||[],match=tags.filter(t=>(topics[t]||0)>0).sort((a,b)=>(topics[b]||0)-(topics[a]||0))[0];
    const card=document.createElement("article");card.className="mlc-discover-item "+(seen.has(item.url)?"is-read":"");card.classList.add("mlc-discover-"+item.category);
    const art=document.createElement("div");art.className="mlc-discover-art";
    if(item.image){const img=document.createElement("img");img.src=item.image;img.alt="";img.loading="lazy";img.onerror=()=>{img.remove();const fallback=document.createElement("span");fallback.className="mlc-discover-art-mark";fallback.textContent=item.category==="debate"?"THE CASE IS OPEN":item.category==="character"?"CHARACTER FILE":"FROM THE CORNER";art.prepend(fallback)};art.append(img)}
@@ -157,6 +174,7 @@ function setupHomeDiscover(){
    const type=document.createElement("span");type.className="mlc-discover-dept";type.textContent=(index===0?"✳ PICKED FOR YOU  ·  ":"")+item.type;
    const title=document.createElement("h3");title.textContent=item.title;
    const desc=document.createElement("p");desc.textContent=item.desc;
+   const why=document.createElement("small");why.className="mlc-discover-why";why.textContent=match?"A thread you enjoy: "+match.replace(/-/g," "):seen.has(item.url)?"A familiar stop on your reading trail":"A fresh corner to explore";
    const link=document.createElement("a");link.href=item.url;link.textContent=seen.has(item.url)?"REVISIT THIS ↗":"STEP INSIDE ↗";
    const feedback=document.createElement("div");feedback.className="mlc-discover-feedback";
    [["more","MORE LIKE THIS"],["less","LESS LIKE THIS"]].forEach(([value,label])=>{
@@ -164,17 +182,18 @@ function setupHomeDiscover(){
     b.addEventListener("click",()=>{
      const data=readTrail();data.taste=data.taste||{topics:{},departments:{},feedback:{}};const tp=data.taste;tp.topics=tp.topics||{};tp.departments=tp.departments||{};tp.feedback=tp.feedback||{};
      const previous=tp.feedback[item.url],deltaFor=v=>v==="more"?2:v==="less"?-3:0,diff=deltaFor(value)-deltaFor(previous);
-     (TOPIC_MAP[item.url]||[]).forEach(tag=>{tp.topics[tag]=Math.max(0,(tp.topics[tag]||0)+diff)});
-     tp.departments[item.category]=Math.max(0,(tp.departments[item.category]||0)+diff);tp.feedback[item.url]=value;writeTrail(data);
-     renderFeed();taste.textContent="PREFERENCE SAVED  /  Your recommendations have been reshuffled.";
+     (TOPIC_MAP[item.url]||[]).forEach(t=>{tp.topics[t]=Math.max(0,(tp.topics[t]||0)+diff)});
+     tp.departments[item.category]=Math.max(0,(tp.departments[item.category]||0)+diff);tp.feedback[item.url]=value;writeTrail(data);renderFeed();
     });
     feedback.append(b);
    });
-   card.append(type,title,desc,link,feedback);stream.append(card);
+   card.append(type,title,desc,why,link,feedback);stream.append(card);
   });
-  foot.textContent="Recommendations learn from what you read and the feedback you give. Your profile stays on this device.";
+  foot.textContent="Your feed balances familiar interests with new discoveries. Reading history and feedback stay on this device.";
  }
- panel.append(header,stats,taste,stream,foot);if(!bubble.isConnected)document.body.append(bubble);document.body.append(panel);renderFeed();
+ panel.append(header,stats,taste,stream,foot);
+ if(!bubble.isConnected)document.body.append(bubble);
+ document.body.append(panel);renderFeed();
  function toggle(open){panel.hidden=!open;bubble.setAttribute("aria-expanded",String(open));if(open){const t=readTrail();t.recommendationOpens=(t.recommendationOpens||0)+1;writeTrail(t);renderFeed()}}
  bubble.addEventListener("click",()=>toggle(panel.hidden));close.addEventListener("click",()=>toggle(false));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)toggle(false)});
