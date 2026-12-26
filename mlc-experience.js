@@ -122,7 +122,7 @@ function setupHomeDiscover(){
  if(path!=="index.html")return;
  const bubble=document.createElement("button");
  bubble.id="mlc-home-discover";bubble.className="mlc-discover-bubble";bubble.type="button";
- bubble.innerHTML='<span class="mlc-discover-bubble-spark" aria-hidden="true">✳</span><span class="mlc-discover-bubble-copy"><strong>Discover</strong><small>DRAG TO MOVE · TAP TO EXPLORE</small></span><span class="mlc-discover-bubble-arrow" aria-hidden="true">↗</span>';
+ bubble.innerHTML='<span aria-hidden="true">✳</span>';bubble.setAttribute("aria-label","Open Discover");bubble.title="Discover · drag to move";
  bubble.setAttribute("aria-expanded","false");bubble.setAttribute("aria-controls","mlc-discover-popover");
  const panel=document.createElement("aside");panel.className="mlc-discover-popover";panel.id="mlc-discover-popover";panel.hidden=true;panel.setAttribute("aria-label","Your Discover feed");
  const header=document.createElement("div");header.className="mlc-discover-popover-head";
@@ -212,44 +212,48 @@ function setupHomeDiscover(){
   foot.textContent="Your feed balances familiar interests with new discoveries. Reading history and feedback stay on this device.";
  }
  panel.append(header,stats,taste,filters,stream,foot);
- document.body.append(bubble);
+ const anchor=document.querySelector(".archive-badge-wrap");
+ if(anchor){anchor.append(bubble)}else{document.body.append(bubble)}
  document.body.append(panel);renderFeed();
  function toggle(open){panel.hidden=!open;bubble.setAttribute("aria-expanded",String(open));if(open){const t=readTrail();t.recommendationOpens=(t.recommendationOpens||0)+1;writeTrail(t);renderFeed()}}
  
- // Drag the Discover chip without turning a drag into an accidental open.
- const positionKey="mlc_discover_position_v1";let suppressClickUntil=0,drag=null;
- try{const saved=JSON.parse(localStorage.getItem(positionKey)||"null");if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){bubble.style.left=saved.x+"px";bubble.style.top=saved.y+"px";bubble.style.right="auto";bubble.style.bottom="auto";bubble.style.transform="none"}}catch(e){}
- bubble.style.touchAction="none";bubble.style.cursor="grab";
+ // Small, reliable drag interaction. Default position is directly below the Archive badge.
+ const positionKey="mlc_discover_offset_v2";
+ let offset={x:0,y:0},drag=null,suppressNextClick=false;
+ try{const saved=JSON.parse(localStorage.getItem(positionKey)||"null");if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y))offset=saved}catch(e){}
+ function applyOffset(){bubble.style.transform="translate("+offset.x+"px,"+offset.y+"px)";}
+ applyOffset();
  bubble.addEventListener("pointerdown",e=>{
-  if(e.button!==0&&e.pointerType==="mouse")return;
-  const r=bubble.getBoundingClientRect();drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,left:r.left,top:r.top,active:false};
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,baseX:offset.x,baseY:offset.y,moved:false};
   bubble.setPointerCapture(e.pointerId);
  });
  bubble.addEventListener("pointermove",e=>{
   if(!drag||drag.id!==e.pointerId)return;
-  const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
-  if(!drag.active&&Math.hypot(dx,dy)<7)return;
-  drag.active=true;bubble.style.left=Math.max(4,Math.min(innerWidth-bubble.offsetWidth-4,drag.left+dx))+"px";
-  bubble.style.top=Math.max(4,Math.min(innerHeight-bubble.offsetHeight-4,drag.top+dy))+"px";
-  bubble.style.right="auto";bubble.style.bottom="auto";bubble.style.transform="none";
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)<8)return;
+  drag.moved=true;
+  offset.x=drag.baseX+dx;offset.y=drag.baseY+dy;applyOffset();
  });
  function finishDrag(e){
   if(!drag||drag.id!==e.pointerId)return;
-  if(drag.active){const r=bubble.getBoundingClientRect();suppressClickUntil=Date.now()+350;try{localStorage.setItem(positionKey,JSON.stringify({x:r.left,y:r.top}))}catch(err){}}
+  if(drag.moved){suppressNextClick=true;try{localStorage.setItem(positionKey,JSON.stringify(offset))}catch(err){}}
   drag=null;
  }
- bubble.addEventListener("pointerup",finishDrag);bubble.addEventListener("pointercancel",finishDrag);
- bubble.addEventListener("click",e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
+ bubble.addEventListener("pointerup",finishDrag);
+ bubble.addEventListener("pointercancel",finishDrag);
+ bubble.addEventListener("click",e=>{
+  if(suppressNextClick){suppressNextClick=false;e.preventDefault();e.stopImmediatePropagation();return}
+  toggle(panel.hidden);
+ });
  bubble.addEventListener("keydown",e=>{
   if(!e.altKey||!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key))return;
-  e.preventDefault();const r=bubble.getBoundingClientRect(),step=24;
-  const x=Math.max(4,Math.min(innerWidth-bubble.offsetWidth-4,r.left+(e.key==="ArrowRight"?step:e.key==="ArrowLeft"?-step:0)));
-  const y=Math.max(4,Math.min(innerHeight-bubble.offsetHeight-4,r.top+(e.key==="ArrowDown"?step:e.key==="ArrowUp"?-step:0)));
-  bubble.style.left=x+"px";bubble.style.top=y+"px";bubble.style.right="auto";bubble.style.bottom="auto";bubble.style.transform="none";
-  try{localStorage.setItem(positionKey,JSON.stringify({x,y}))}catch(err){}
+  e.preventDefault();const step=20;
+  offset.x+=e.key==="ArrowRight"?step:e.key==="ArrowLeft"?-step:0;
+  offset.y+=e.key==="ArrowDown"?step:e.key==="ArrowUp"?-step:0;
+  applyOffset();try{localStorage.setItem(positionKey,JSON.stringify(offset))}catch(err){}
  });
-
- bubble.addEventListener("click",()=>toggle(panel.hidden));close.addEventListener("click",()=>toggle(false));
+close.addEventListener("click",()=>toggle(false));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)toggle(false)});
 }function renderTrail(){
  const trail=readTrail(),visited=document.querySelector("#mlc-visited-list"),saved=document.querySelector("#mlc-saved-list"),responses=document.querySelector("#mlc-response-list");
