@@ -330,18 +330,19 @@
 .mlc-discover-bubble{touch-action:none;user-select:none;-webkit-user-select:none}
 .mlc-discover-bubble:active{cursor:grabbing}
 
-/* Discover: compact circular control directly below the Archive badge */
-.archive-badge-wrap{display:flex;flex-direction:column;align-items:center}
+
+/* Discover control: keep Archive styling untouched; compact labelled circle below it */
 .mlc-discover-bubble{
- position:relative;inset:auto;z-index:30;display:grid;place-items:center;
- width:42px;height:42px;min-width:42px;padding:0;margin:9px auto 0;
+ position:relative!important;inset:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+ display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+ width:56px;height:56px;min-width:56px;padding:4px;margin:9px auto 0;
  border:1px solid #c49a43;border-radius:50%;background:#702c3b;color:#fff8eb;
- box-shadow:0 3px 9px rgba(41,37,31,.2);font:700 19px Georgia,serif;
- cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
- transition:box-shadow .15s ease,background .15s ease;
+ box-shadow:0 3px 9px rgba(41,37,31,.2);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
 }
-.mlc-discover-bubble:hover{box-shadow:0 5px 13px rgba(41,37,31,.24);background:#5d2330}
+.mlc-discover-bubble-label{display:block;color:#fff8eb;font:900 8px/1 'DM Sans',sans-serif;letter-spacing:.7px}
+.mlc-discover-bubble .mlc-discover-bubble-spark{display:grid;place-items:center;width:23px;height:23px;margin:0;background:#e9bd55;color:#702c3b;border-radius:50%;font-size:15px}
+.mlc-discover-bubble:hover{background:#5d2330;box-shadow:0 5px 13px rgba(41,37,31,.24)}
 .mlc-discover-bubble:active{cursor:grabbing}
 .mlc-discover-bubble:focus-visible{outline:3px solid #e9bd55;outline-offset:3px}
 .mlc-discover-popover{right:14px;bottom:18px;width:min(410px,calc(100vw - 28px));max-height:min(76vh,720px)}
-@media(max-width:520px){.mlc-discover-bubble{width:40px;height:40px;min-width:40px;margin-top:8px}.mlc-discover-popover{right:10px;bottom:12px;width:calc(100vw - 20px);max-height:78vh}}
+@media(max-width:520px){.mlc-discover-bubble{width:54px;height:54px;min-width:54px;margin-top:8px}.mlc-discover-popover{right:10px;bottom:12px;width:calc(100vw - 20px);max-height:78vh}}
