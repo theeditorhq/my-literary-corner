@@ -122,16 +122,20 @@ function setupHomeDiscover(){
  if(path!=="index.html")return;
  const bubble=document.createElement("button");
  bubble.id="mlc-home-discover";bubble.className="mlc-discover-bubble";bubble.type="button";
- bubble.innerHTML='<span class="mlc-discover-bubble-spark" aria-hidden="true">✳</span><span class="mlc-discover-bubble-copy"><strong>Discover</strong><small>A LITTLE RABBIT HOLE</small></span><span class="mlc-discover-bubble-arrow" aria-hidden="true">↗</span>';
+ bubble.innerHTML='<span class="mlc-discover-bubble-spark" aria-hidden="true">✳</span><span class="mlc-discover-bubble-copy"><strong>Discover</strong><small>DRAG TO MOVE · TAP TO EXPLORE</small></span><span class="mlc-discover-bubble-arrow" aria-hidden="true">↗</span>';
  bubble.setAttribute("aria-expanded","false");bubble.setAttribute("aria-controls","mlc-discover-popover");
  const panel=document.createElement("aside");panel.className="mlc-discover-popover";panel.id="mlc-discover-popover";panel.hidden=true;panel.setAttribute("aria-label","Your Discover feed");
  const header=document.createElement("div");header.className="mlc-discover-popover-head";
- const heading=document.createElement("div");heading.innerHTML='<span class="mlc-eyebrow">A CORNER OF THE INTERNET, CURATED FOR YOU</span><h2>Discover<span>.</span></h2><p>Follow a thread. Find a new favourite.</p>';
+ const heading=document.createElement("div");heading.innerHTML='<span class="mlc-eyebrow">THE MLC READING FEED</span><h2>Discover<span>.</span></h2><p>Find stories by department. Pick a card and step inside.</p>';
  const close=document.createElement("button");close.type="button";close.className="mlc-discover-close";close.textContent="×";close.setAttribute("aria-label","Close Discover");header.append(heading,close);
  const stats=document.createElement("div");stats.className="mlc-discover-stats";
  const total=document.createElement("strong");total.textContent=FYP_ITEMS.length+" hand-picked discoveries";
  const explored=document.createElement("span");stats.append(total,explored);
  const taste=document.createElement("p");taste.className="mlc-discover-taste";
+ let activeCategory="all";
+ const filters=document.createElement("nav");filters.className="mlc-discover-filters";filters.setAttribute("aria-label","Filter Discover by department");
+ const filterOptions=[["all","ALL"],["review","THE LIBRARY"],["character","THE STUDY"],["debate","THE COURTROOM"],["community","COMMUNITY"]];
+ filterOptions.forEach(([value,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.filter=value;b.setAttribute("aria-pressed",String(value==="all"));b.addEventListener("click",()=>{activeCategory=value;filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.filter===value)));stream.querySelectorAll(".mlc-discover-item").forEach(card=>{card.hidden=value!=="all"&&card.dataset.category!==value})});filters.append(b)});
  const stream=document.createElement("div");stream.className="mlc-discover-stream";
  const foot=document.createElement("div");foot.className="mlc-discover-foot";
  function getProfile(){
@@ -182,7 +186,7 @@ function setupHomeDiscover(){
   stream.replaceChildren();
   rankDiverse(FYP_ITEMS,p).forEach((item,index)=>{
    const tags=TOPIC_MAP[item.url]||[],match=tags.filter(t=>(topics[t]||0)>0).sort((a,b)=>(topics[b]||0)-(topics[a]||0))[0];
-   const card=document.createElement("article");card.className="mlc-discover-item "+(seen.has(item.url)?"is-read":"");card.classList.add("mlc-discover-"+item.category);
+   const card=document.createElement("article");card.className="mlc-discover-item "+(seen.has(item.url)?"is-read":"");card.classList.add("mlc-discover-"+item.category);card.dataset.category=item.category;card.hidden=activeCategory!=="all"&&activeCategory!==item.category;
    const art=document.createElement("div");art.className="mlc-discover-art";
    if(item.image){const img=document.createElement("img");img.src=item.image;img.alt="";img.loading="lazy";img.onerror=()=>{img.remove();const fallback=document.createElement("span");fallback.className="mlc-discover-art-mark";fallback.textContent=item.category==="debate"?"THE CASE IS OPEN":item.category==="character"?"CHARACTER FILE":"FROM THE CORNER";art.prepend(fallback)};art.append(img)}
    else{const mark=document.createElement("span");mark.className="mlc-discover-art-mark";mark.textContent=item.category==="debate"?"THE CASE IS OPEN":item.category==="character"?"CHARACTER FILE":item.category==="community"?"THE COMMUNITY BOARD":"FROM THE CORNER";art.append(mark)}
@@ -207,7 +211,7 @@ function setupHomeDiscover(){
   });
   foot.textContent="Your feed balances familiar interests with new discoveries. Reading history and feedback stay on this device.";
  }
- panel.append(header,stats,taste,stream,foot);
+ panel.append(header,stats,taste,filters,stream,foot);
  document.body.append(bubble);
  document.body.append(panel);renderFeed();
  function toggle(open){panel.hidden=!open;bubble.setAttribute("aria-expanded",String(open));if(open){const t=readTrail();t.recommendationOpens=(t.recommendationOpens||0)+1;writeTrail(t);renderFeed()}}
@@ -225,7 +229,7 @@ function setupHomeDiscover(){
   if(!drag||drag.id!==e.pointerId)return;
   const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
   if(!drag.active&&Math.hypot(dx,dy)<7)return;
-  drag.active=true;moved=true;bubble.style.left=Math.max(4,Math.min(innerWidth-bubble.offsetWidth-4,drag.left+dx))+"px";
+  drag.active=true;bubble.style.left=Math.max(4,Math.min(innerWidth-bubble.offsetWidth-4,drag.left+dx))+"px";
   bubble.style.top=Math.max(4,Math.min(innerHeight-bubble.offsetHeight-4,drag.top+dy))+"px";
   bubble.style.right="auto";bubble.style.bottom="auto";bubble.style.transform="none";
  });
