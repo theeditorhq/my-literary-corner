@@ -195,3 +195,82 @@
 .mlc-discover-item.is-read{opacity:.82}
 .mlc-discover-item.is-read .mlc-discover-art img{filter:grayscale(.28) saturate(.65)}
 @media(prefers-reduced-motion:reduce){.mlc-discover-bubble{transition:none}}
+
+
+/* DISCOVER REDESIGN — bold, varied editorial collage */
+.mlc-discover-popover{
+  width:min(500px,calc(100vw - 24px));
+  border:2px solid #29251f;
+  border-radius:5px 18px 7px 16px;
+  background:#e8decb;
+  box-shadow:9px 10px 0 rgba(41,37,31,.2),0 22px 60px rgba(31,25,22,.3);
+}
+.mlc-discover-popover-head{
+  min-height:118px;
+  padding:22px 20px 18px;
+  background:#702c3b;
+  color:#fff8eb;
+  border-bottom:4px solid #e9bd55;
+}
+.mlc-discover-popover-head h2{font-size:43px;color:#fff8eb;letter-spacing:-1.5px}
+.mlc-discover-popover-head h2 span{color:#e9bd55}
+.mlc-discover-popover-head p{color:#f2dfcb;font-style:italic}
+.mlc-discover-popover-head .mlc-eyebrow{color:#e9bd55}
+.mlc-discover-popover-head:after{content:'✳  READ\A WANDER\A REPEAT';white-space:pre;right:48px;top:17px;bottom:auto;color:rgba(255,248,235,.16);font:900 17px/1.45 'DM Sans',sans-serif;letter-spacing:2px;text-align:center;transform:rotate(8deg)}
+.mlc-discover-close{position:relative;z-index:2;color:#fff8eb}
+.mlc-discover-stats{padding:11px 17px;background:#f8f0e2;border-bottom:1px dashed #a99b85}
+.mlc-discover-stats strong{font-size:10px;color:#702c3b}
+.mlc-discover-taste{background:#e9bd55;color:#34291f;font-weight:700;font-style:normal}
+.mlc-discover-stream{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:start;
+  gap:13px 11px;
+  padding:18px 17px 22px;
+  background-color:#e8decb;
+  background-image:radial-gradient(#b8a98f 0.7px,transparent 0.7px);
+  background-size:13px 13px;
+}
+.mlc-discover-item{
+  min-width:0;
+  margin:0;
+  padding:0 0 12px;
+  border:1px solid #b8a98f;
+  border-radius:2px 10px 3px 8px;
+  box-shadow:4px 5px 0 rgba(55,42,32,.16);
+  transform:rotate(-1.2deg);
+}
+.mlc-discover-item:nth-child(4n+2){transform:rotate(1.6deg);margin-top:16px}
+.mlc-discover-item:nth-child(4n+3){transform:rotate(1deg);background:#f4e5dc;margin-top:-5px}
+.mlc-discover-item:nth-child(4n){transform:rotate(-1.8deg);margin-top:12px}
+.mlc-discover-item:nth-child(3n+2){border-left:1px solid #b8a98f}
+.mlc-discover-item:nth-child(3n){border-left:1px solid #b8a98f}
+.mlc-discover-art{height:142px;background:#d9cbb5}
+.mlc-discover-art img{object-fit:cover;filter:saturate(1.05) contrast(1.03)}
+.mlc-discover-art-tag{left:7px;bottom:7px;max-width:calc(100% - 14px);font-size:7px;padding:5px 6px}
+.mlc-discover-art-mark{
+  width:78%;height:76%;
+  font-size:clamp(10px,2.5vw,13px);
+  background:repeating-linear-gradient(135deg,rgba(112,44,59,.06) 0 5px,transparent 5px 10px),#f5ead8;
+  box-shadow:4px 4px 0 rgba(112,44,59,.12);
+}
+.mlc-discover-debate .mlc-discover-art{background:#d9c4bc}
+.mlc-discover-character .mlc-discover-art{background:#d8cfb4}
+.mlc-discover-review .mlc-discover-art{background:#cdd2c2}
+.mlc-discover-community .mlc-discover-art{background:#e2c9c6}
+.mlc-discover-item .mlc-discover-dept{margin:11px 10px 0;font-size:7px;letter-spacing:1px}
+.mlc-discover-item h3{margin:6px 10px 7px;font-size:clamp(16px,3.8vw,20px);line-height:1.12}
+.mlc-discover-item p{margin:0 10px 10px;font-size:12px;line-height:1.45}
+.mlc-discover-item>a{display:inline-block;margin:0 10px;font-size:8px}
+.mlc-discover-feedback{margin:10px 8px 0;padding-top:8px;gap:5px}
+.mlc-discover-feedback button{font-size:7px;padding:6px 7px}
+.mlc-discover-item.is-read{opacity:.9}
+.mlc-discover-item.is-read:before{content:'READ';position:absolute;z-index:3;right:7px;top:7px;padding:4px 6px;background:#65704b;color:white;font:900 7px 'DM Sans',sans-serif;letter-spacing:1px;transform:rotate(5deg)}
+.mlc-discover-foot{background:#29251f;color:#f2dfcb;font-size:9px}
+@media(max-width:380px){
+ .mlc-discover-stream{gap:10px 8px;padding:14px 11px}
+ .mlc-discover-art{height:118px}
+ .mlc-discover-item h3{font-size:15px}
+ .mlc-discover-item p{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.mlc-discover-item{transform:none}}
