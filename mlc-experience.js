@@ -121,7 +121,7 @@ function setupDiscover(){
 function setupHomeDiscover(){
  if(path!=="index.html")return;
  const trail=readTrail(),visited=new Set(trail.visited.map(x=>x.url));
- const profile=trail.taste||{topics:{},departments:{},feedback:{}};
+ let profile=trail.taste||{topics:{},departments:{},feedback:{}};
  profile.topics=profile.topics||{};profile.departments=profile.departments||{};profile.feedback=profile.feedback||{};
  const scoreItem=item=>{
   const tags=TOPIC_MAP[item.url]||[];
@@ -143,7 +143,7 @@ function setupHomeDiscover(){
  const foot=document.createElement("div");foot.className="mlc-discover-foot";
  function renderFeed(){
   const t=readTrail(),seen=new Set(t.visited.map(x=>x.url)),tasteProfile=t.taste||{topics:{},departments:{},feedback:{}};
-  const topics=tasteProfile.topics||{},feedbackMap=tasteProfile.feedback||{};
+  profile=tasteProfile;const topics=tasteProfile.topics||{},feedbackMap=tasteProfile.feedback||{};
   const strongest=Object.entries(topics).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0].replace(/-/g," "));
   explored.textContent=seen.size+" of "+FYP_ITEMS.length+" explored · "+(t.recommendationOpens||0)+" visits";
   taste.textContent=strongest.length?"YOUR READING DNA  /  "+strongest.join("  ·  "):"YOUR READING DNA  /  Explore a few stories and tell us what you want more of.";
