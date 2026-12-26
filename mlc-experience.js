@@ -213,7 +213,7 @@ function setupHomeDiscover(){
  function toggle(open){panel.hidden=!open;bubble.setAttribute("aria-expanded",String(open));if(open){const t=readTrail();t.recommendationOpens=(t.recommendationOpens||0)+1;writeTrail(t);renderFeed()}}
  
  // Drag the Discover chip without turning a drag into an accidental open.
- const positionKey="mlc_discover_position_v1";let moved=false,drag=null;
+ const positionKey="mlc_discover_position_v1";let suppressClickUntil=0,drag=null;
  try{const saved=JSON.parse(localStorage.getItem(positionKey)||"null");if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){bubble.style.left=saved.x+"px";bubble.style.top=saved.y+"px";bubble.style.right="auto";bubble.style.bottom="auto";bubble.style.transform="none"}}catch(e){}
  bubble.style.touchAction="none";bubble.style.cursor="grab";
  bubble.addEventListener("pointerdown",e=>{
@@ -231,11 +231,11 @@ function setupHomeDiscover(){
  });
  function finishDrag(e){
   if(!drag||drag.id!==e.pointerId)return;
-  if(drag.active){const r=bubble.getBoundingClientRect();try{localStorage.setItem(positionKey,JSON.stringify({x:r.left,y:r.top}))}catch(err){}}
+  if(drag.active){const r=bubble.getBoundingClientRect();suppressClickUntil=Date.now()+350;try{localStorage.setItem(positionKey,JSON.stringify({x:r.left,y:r.top}))}catch(err){}}
   drag=null;
  }
  bubble.addEventListener("pointerup",finishDrag);bubble.addEventListener("pointercancel",finishDrag);
- bubble.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false}},true);
+ bubble.addEventListener("click",e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
  bubble.addEventListener("keydown",e=>{
   if(!e.altKey||!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key))return;
   e.preventDefault();const r=bubble.getBoundingClientRect(),step=24;
