@@ -64,3 +64,31 @@
 .mlc-layer-feedback{padding:8px 10px;background:#edf0e5;border-left:3px solid #65704b}
 
 /* Discover is a simple, stationary shortcut directly below the Archive link. */
+
+
+/* HOMEPAGE — compact, personalised editorial recommendation shelf */
+.mlc-you-may-like{position:relative;max-width:1100px;margin:30px auto 52px;padding:20px 22px 17px;background:#fff8ec;border:1.5px solid #261f1d;box-shadow:6px 7px 0 rgba(75,31,45,.16);overflow:hidden}
+.mlc-you-may-like:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:#65704b}
+.mlc-yml-topline,.mlc-yml-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#75665d;font:900 8px/1.4 'DM Sans',sans-serif;letter-spacing:1.25px}
+.mlc-yml-topline span:last-child{color:#65704b}
+.mlc-yml-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:12px 0 16px}
+.mlc-yml-kicker{color:#65704b;font:900 9px 'DM Sans',sans-serif;letter-spacing:1.8px}
+.mlc-yml-heading h2{margin:3px 0 4px;padding:0;border:0;color:#261f1d;font:700 clamp(28px,4vw,39px)/1.1 'Playfair Display',Georgia,serif}
+.mlc-yml-heading h2 em{color:#702c3b}
+.mlc-yml-heading h2:after{display:none}
+.mlc-yml-heading p{margin:0;color:#65594f;font:13px/1.5 'DM Sans',sans-serif}
+.mlc-yml-sticker{flex:0 0 auto;display:grid;place-items:center;width:66px;height:66px;border:1px dashed #702c3b;border-radius:50%;color:#702c3b;text-align:center;font:900 8px/1.4 'DM Sans',sans-serif;letter-spacing:.7px;transform:rotate(8deg)}
+.mlc-yml-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mlc-yml-card{position:relative;display:flex;flex-direction:column;min-height:155px;padding:15px 14px 12px;background:#f3e8d8;border:1px solid #bda98f;color:#261f1d!important;text-decoration:none!important;transition:transform .2s,box-shadow .2s}
+.mlc-yml-card:nth-child(2){background:#f7f0e5;transform:rotate(.35deg)}
+.mlc-yml-card:nth-child(3){background:#e9dfcf;transform:rotate(-.35deg)}
+.mlc-yml-card:hover{transform:translateY(-4px) rotate(0);box-shadow:3px 4px 0 rgba(75,31,45,.14)}
+.mlc-yml-card-label{color:#65704b;font:900 8px 'DM Sans',sans-serif;letter-spacing:1.3px}
+.mlc-yml-card-number{position:absolute;right:12px;top:10px;color:#bda98f;font:italic 18px Georgia,serif}
+.mlc-yml-card strong{display:block;max-width:90%;margin:9px 0 5px;color:#702c3b;font:700 17px/1.2 'Playfair Display',Georgia,serif}
+.mlc-yml-card p{margin:0 0 13px;color:#51453d;font:11px/1.55 'DM Sans',sans-serif}
+.mlc-yml-card-link{margin-top:auto;color:#702c3b;font:900 8px 'DM Sans',sans-serif;letter-spacing:1px}
+.mlc-yml-footer{margin-top:14px;padding-top:11px;border-top:1px dashed #bda98f}
+.mlc-yml-footer button{padding:8px 10px;border:1px solid #702c3b;background:#702c3b;color:#fff8ec;box-shadow:none;font:900 8px 'DM Sans',sans-serif;letter-spacing:.9px}
+.mlc-yml-footer button:hover{background:#e9bd55;color:#261f1d;transform:none}
+@media(max-width:700px){.mlc-you-may-like{margin:25px 0 40px;padding:17px 15px 14px}.mlc-yml-grid{grid-template-columns:1fr;gap:9px}.mlc-yml-card{min-height:0;padding:13px 13px 11px}.mlc-yml-card strong{font-size:16px}.mlc-yml-card p{margin-bottom:9px}.mlc-yml-topline span:last-child{display:none}.mlc-yml-sticker{width:56px;height:56px;font-size:7px}}
