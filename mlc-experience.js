@@ -134,7 +134,7 @@ function setupHomeDiscover(){
  if(path!=="index.html")return;
  const bubble=document.createElement("button");
  bubble.id="mlc-home-discover";bubble.className="mlc-discover-bubble";bubble.type="button";
- bubble.innerHTML='<span class="mlc-discover-bubble-spark" aria-hidden="true">✳</span><span class="mlc-discover-bubble-label">DISCOVER</span>';bubble.setAttribute("aria-label","Open Discover");bubble.title="Discover · tap to open, long-press to move";
+ bubble.innerHTML='<span class="mlc-discover-bubble-spark" aria-hidden="true">✳</span>';bubble.setAttribute("aria-label","Open Discover");bubble.title="Discover";
  bubble.setAttribute("aria-expanded","false");bubble.setAttribute("aria-controls","mlc-discover-popover");
  const panel=document.createElement("aside");panel.className="mlc-discover-popover";panel.id="mlc-discover-popover";panel.hidden=true;panel.setAttribute("aria-label","Your Discover feed");
  const header=document.createElement("div");header.className="mlc-discover-popover-head";
@@ -229,34 +229,7 @@ function setupHomeDiscover(){
  document.body.append(panel);renderFeed();
  function toggle(open){panel.hidden=!open;bubble.setAttribute("aria-expanded",String(open));if(open){const t=readTrail();t.recommendationOpens=(t.recommendationOpens||0)+1;writeTrail(t);renderFeed()}}
  
- // Tap opens Discover. Long-press, then move, to reposition it.
- const positionKey="mlc_discover_offset_v4";
- let offset={x:0,y:0},press=null,dragging=false,suppressNextClick=false;
- try{const saved=JSON.parse(localStorage.getItem(positionKey)||"null");if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y))offset=saved}catch(e){}
- function applyOffset(){bubble.style.transform="translate("+offset.x+"px,"+offset.y+"px)";}
- applyOffset();
- bubble.addEventListener("pointerdown",e=>{
-  if(e.pointerType==="mouse"&&e.button!==0)return;
-  press={id:e.pointerId,x:e.clientX,y:e.clientY,baseX:offset.x,baseY:offset.y,timer:setTimeout(()=>{
-   if(!press)return;
-   dragging=true;
-   try{bubble.setPointerCapture(e.pointerId)}catch(err){}
-  },380)};
- });
- bubble.addEventListener("pointermove",e=>{
-  if(!press||press.id!==e.pointerId)return;
-  const dx=e.clientX-press.x,dy=e.clientY-press.y;
-  if(!dragging&&Math.hypot(dx,dy)>9){clearTimeout(press.timer);return}
-  if(dragging){offset.x=press.baseX+dx;offset.y=press.baseY+dy;applyOffset()}
- });
- function finishPress(e){
-  if(!press||press.id!==e.pointerId)return;
-  clearTimeout(press.timer);
-  if(dragging){suppressNextClick=true;try{localStorage.setItem(positionKey,JSON.stringify(offset))}catch(err){}}
-  press=null;dragging=false;
- }
- bubble.addEventListener("pointerup",finishPress);
- bubble.addEventListener("pointercancel",finishPress);
+ // Discover stays fixed beneath the Archive link; tap to open.
  bubble.addEventListener("click",e=>{
   if(suppressNextClick){suppressNextClick=false;e.preventDefault();e.stopImmediatePropagation();return}
   toggle(panel.hidden);
