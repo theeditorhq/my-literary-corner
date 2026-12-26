@@ -276,7 +276,7 @@ function setupHomeDiscover(){
  render(visited,trail.visited,"Your reading trail starts here. Explore an article and it will appear here.");
  render(saved,trail.saved,"Save a discovery from any article and find it here later.");
  render(responses,trail.responses.map(x=>({title:x.choice+" · "+x.title,url:x.url,kind:"Your take"})),"Your revealed choices will appear here.");
- render(games,trail.games,"Your played games will appear here.");
+ render(document.querySelector("#mlc-game-list"),trail.games,"Your played games will appear here.");
  const clear=document.querySelector("#mlc-clear-trail");if(clear)clear.onclick=()=>{if(confirm("Clear your local MLC Trail?")){localStorage.removeItem(TRAIL_KEY);renderTrail()}};
 }
 document.addEventListener("click",e=>{
