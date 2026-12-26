@@ -119,21 +119,56 @@ function setupDiscover(){
 }
 function setupHomeDiscover(){
  if(path!=="index.html")return;
- const trail=readTrail(),visited=new Set(trail.visited.map(x=>x.url));
- const counts={};trail.visited.forEach(x=>{const item=FYP_ITEMS.find(y=>y.url===x.url);if(item)counts[item.category]=(counts[item.category]||0)+1});
- const ordered=[...FYP_ITEMS].sort((a,b)=>{const av=visited.has(a.url)?1:0,bv=visited.has(b.url)?1:0;if(av!==bv)return av-bv;return (counts[b.category]||0)-(counts[a.category]||0)});
+ const trail=readTrail();
+ const visited=new Set(trail.visited.map(x=>x.url));
+ const profile=trail.taste||{topics:{},departments:{},feedback:{}};
+ const topicMap={
+  "americanah.html":["identity","belonging","migration","african-literature","character"],
+  "ugwu.html":["character","morality","growth","african-literature","war"],
+  "debate-001.html":["character","morality","ethics","debate"],
+  "half-of-a-yellow-sun.html":["african-literature","history","war","relationships","character"],
+  "purple-hibiscus.html":["african-literature","family","identity","voice","relationships"],
+  "debate-003.html":["pacing","writing","reading-habits","debate"],
+  "percy-jackson-heroes-of-olympus.html":["fantasy","mythology","friendship","identity","series"],
+  "debate-002.html":["relationships","loyalty","debate","character"],
+  "debate-004.html":["popular-fiction","literary-merit","reading-culture","debate"],
+  "community.html":["community","conversation","reading-culture"]
+ };
+ profile.topics=profile.topics||{};profile.departments=profile.departments||{};profile.feedback=profile.feedback||{};
+ const scoreItem=item=>{
+  const tags=topicMap[item.url]||[];
+  let score=tags.reduce((sum,tag)=>sum+(profile.topics[tag]||0),0);
+  score+=profile.departments[item.category]||0;
+  if(profile.feedback[item.url]==="less")score-=100;
+  if(profile.feedback[item.url]==="more")score+=8;
+  if(visited.has(item.url))score-=2;
+  return score;
+ };
+ const ranked=FYP_ITEMS.map(item=>({...item,score:scoreItem(item)})).sort((a,b)=>b.score-a.score);
+ const seenCategories=new Set(),ordered=[];
+ ranked.forEach(item=>{if(!seenCategories.has(item.category)){seenCategories.add(item.category);ordered.push(item)}});
+ ranked.forEach(item=>{if(!ordered.some(x=>x.url===item.url))ordered.push(item)});
  const bubble=document.createElement("button");bubble.className="mlc-discover-bubble";bubble.type="button";bubble.innerHTML='<span class="mlc-discover-bubble-spark">✳</span><span>Discover</span><small>YOUR NEXT READ</small>';bubble.setAttribute("aria-expanded","false");bubble.setAttribute("aria-controls","mlc-discover-popover");
  const panel=document.createElement("aside");panel.className="mlc-discover-popover";panel.id="mlc-discover-popover";panel.hidden=true;panel.setAttribute("aria-label","Your Discover feed");
- const header=document.createElement("div");header.className="mlc-discover-popover-head";const heading=document.createElement("div");heading.innerHTML='<span class="mlc-eyebrow">A LITTLE RABBIT HOLE</span><h2>Discover<span>.</span></h2><p>Stories picked from around your Corner.</p>';
+ const header=document.createElement("div");header.className="mlc-discover-popover-head";const heading=document.createElement("div");heading.innerHTML='<span class="mlc-eyebrow">A LITTLE RABBIT HOLE</span><h2>Discover<span>.</span></h2><p>Learning what you love, one read at a time.</p>';
  const close=document.createElement("button");close.type="button";close.className="mlc-discover-close";close.textContent="×";close.setAttribute("aria-label","Close Discover");header.append(heading,close);
  const stats=document.createElement("div");stats.className="mlc-discover-stats";const total=document.createElement("strong");total.textContent=FYP_ITEMS.length+" recommended articles";const explored=document.createElement("span");explored.textContent=FYP_ITEMS.filter(x=>visited.has(x.url)).length+" of "+FYP_ITEMS.length+" explored on this device";stats.append(total,explored);
+ const taste=document.createElement("p");taste.className="mlc-discover-taste";const strongest=Object.entries(profile.topics).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0].replace(/-/g," "));taste.textContent=strongest.length?"Your reading trail is leaning towards "+strongest.join(" and ")+".":"Your feed will take shape as you explore and react.";
  const stream=document.createElement("div");stream.className="mlc-discover-stream";
- ordered.forEach(item=>{const card=document.createElement("article");card.className="mlc-discover-item "+(visited.has(item.url)?"is-read":"");const dept=document.createElement("span");dept.className="mlc-discover-dept";dept.textContent=item.dept+" · "+item.type;const title=document.createElement("h3");title.textContent=item.title;const desc=document.createElement("p");desc.textContent=item.desc;const link=document.createElement("a");link.href=item.url;link.textContent=visited.has(item.url)?"REVISIT ↗":"READ THIS ↗";card.append(dept,title,desc,link);stream.append(card)});
- const foot=document.createElement("div");foot.className="mlc-discover-foot";foot.textContent="Your reading activity stays on this device.";panel.append(header,stats,stream,foot);document.body.append(bubble,panel);
+ ordered.forEach(item=>{
+  const card=document.createElement("article");card.className="mlc-discover-item "+(visited.has(item.url)?"is-read":"");
+  const dept=document.createElement("span");dept.className="mlc-discover-dept";dept.textContent=item.dept+" · "+item.type;
+  const title=document.createElement("h3");title.textContent=item.title;
+  const desc=document.createElement("p");desc.textContent=item.desc;
+  const link=document.createElement("a");link.href=item.url;link.textContent=visited.has(item.url)?"REVISIT ↗":"READ THIS ↗";
+  const feedback=document.createElement("div");feedback.className="mlc-discover-feedback";
+  [["more","MORE LIKE THIS"],["less","LESS LIKE THIS"]].forEach(([value,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",String(profile.feedback[item.url]===value));b.addEventListener("click",()=>{const t=readTrail();t.taste=t.taste||{topics:{},departments:{},feedback:{}};t.taste.feedback=t.taste.feedback||{};t.taste.feedback[item.url]=value;const delta=value==="more"?2:-3;(topicMap[item.url]||[]).forEach(tag=>{t.taste.topics[tag]=(t.taste.topics[tag]||0)+delta});t.taste.departments[item.category]=(t.taste.departments[item.category]||0)+delta;writeTrail(t);panel.remove();bubble.remove();setupHomeDiscover()});feedback.append(b)});
+  card.append(dept,title,desc,link,feedback);stream.append(card);
+ });
+ const foot=document.createElement("div");foot.className="mlc-discover-foot";foot.textContent="Your taste profile is private and stored on this device. Your feedback reshapes the next feed.";panel.append(header,stats,taste,stream,foot);document.body.append(bubble,panel);
  function toggle(open){panel.hidden=!open;bubble.setAttribute("aria-expanded",String(open));if(open){const t=readTrail();t.recommendationOpens=(t.recommendationOpens||0)+1;writeTrail(t)}}
  bubble.addEventListener("click",()=>toggle(panel.hidden));close.addEventListener("click",()=>toggle(false));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)toggle(false)});
-}
-function renderTrail(){
+}function renderTrail(){
  const trail=readTrail(),visited=document.querySelector("#mlc-visited-list"),saved=document.querySelector("#mlc-saved-list"),responses=document.querySelector("#mlc-response-list");
  function render(list,items,empty){if(!list)return;list.replaceChildren();if(!items.length){const p=document.createElement("p");p.className="mlc-trail-empty";p.textContent=empty;list.append(p);return}items.forEach(item=>{const row=document.createElement("div");row.className="mlc-trail-item";const a=document.createElement("a");a.href=item.url||"index.html";a.textContent=item.title;const meta=document.createElement("small");meta.textContent=item.kind||"Discovery";a.append(meta);row.append(a);if(item.key){const b=document.createElement("button");b.className="mlc-trail-clear";b.textContent="REMOVE";b.addEventListener("click",()=>{const t=readTrail();t.saved=t.saved.filter(x=>x.key!==item.key);writeTrail(t);renderTrail()});row.append(b)}list.append(row)})}
  render(visited,trail.visited,"Your reading trail starts here. Explore an article and it will appear here.");
