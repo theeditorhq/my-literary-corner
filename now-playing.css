@@ -1,0 +1,32 @@
+/* MLC NOW PLAYING — optional, no-autoplay editorial listening notes */
+.now-playing {
+  --np-ink:#292522; --np-paper:#f7f0e4; --np-line:#cbbba5;
+  position:relative; margin:34px 0 12px; padding:22px 22px 18px;
+  color:var(--np-ink); background:var(--np-paper);
+  border:1px solid var(--np-line); border-left:5px solid #65704B;
+  box-shadow:5px 5px 0 rgba(112,44,59,.13);
+}
+.now-playing::before {
+  content:"A LISTENING NOTE"; position:absolute; top:-10px; right:14px;
+  padding:5px 9px; color:#fff8ec; background:#702C3B;
+  font:900 8px Arial,sans-serif; letter-spacing:1.5px;
+}
+.now-playing-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:5px; }
+.now-playing-kicker { display:block; margin:0 0 5px; color:#65704B; font:900 8px Arial,sans-serif; letter-spacing:1.7px; }
+.now-playing h2 { margin:0!important; padding:0 0 8px!important; border:0!important; color:#702C3B!important; font:700 clamp(24px,4vw,32px)/1.1 'Playfair Display',Georgia,serif!important; }
+.now-playing h2::after { content:none!important; }
+.now-playing-intro { margin:5px 0 15px!important; color:#75665D; font:italic 13px/1.55 Georgia,serif!important; }
+.now-playing-list { display:grid; gap:0; margin:0; padding:0; list-style:none; }
+.now-playing-track { display:grid; grid-template-columns:26px minmax(0,1fr) auto; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #ded2c1; }
+.now-playing-number { color:#9a8b77; font:italic 12px Georgia,serif; }
+.now-playing-track strong { display:block; color:#292522; font:700 14px/1.35 Georgia,serif; }
+.now-playing-track span { display:block; margin-top:2px; color:#75665D; font:10px/1.4 Arial,sans-serif; letter-spacing:.35px; }
+.now-playing-track a { color:#702C3B; font:900 8px Arial,sans-serif; letter-spacing:1px; text-decoration:none; white-space:nowrap; }
+.now-playing-track a:hover,.now-playing-track a:focus-visible { text-decoration:underline; text-underline-offset:3px; }
+.now-playing-foot { margin:13px 0 0!important; padding-top:10px; border-top:1px dashed #cbbba5; color:#81776c; font:10px/1.5 Arial,sans-serif!important; }
+@media(max-width:520px) {
+ .now-playing { padding:19px 15px 15px; }
+ .now-playing-track { grid-template-columns:20px minmax(0,1fr); gap:7px; }
+ .now-playing-track a { grid-column:2; justify-self:start; margin-top:2px; }
+ .now-playing-track strong { font-size:13px; }
+}
