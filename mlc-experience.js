@@ -128,7 +128,7 @@ function setupHomeDiscover(){
   return tags.reduce((sum,tag)=>sum+(profile.topics[tag]||0),0)+(profile.departments[item.category]||0)+(profile.feedback[item.url]==="more"?9:profile.feedback[item.url]==="less"?-100:0)+(visited.has(item.url)?-1:2);
  };
  const ranked=()=>FYP_ITEMS.map(item=>({...item,score:scoreItem(item)})).sort((a,b)=>b.score-a.score);
- const bubble=document.createElement("button");bubble.className="mlc-discover-bubble";bubble.type="button";
+ const bubble=document.querySelector("#mlc-home-discover")||document.createElement("button");bubble.id="mlc-home-discover";bubble.className="mlc-discover-bubble";bubble.type="button";
  bubble.innerHTML='<span class="mlc-discover-bubble-spark">✳</span><span class="mlc-discover-bubble-copy"><strong>Discover</strong><small>FIND YOUR NEXT OBSESSION</small></span><span class="mlc-discover-bubble-arrow">↗</span>';
  bubble.setAttribute("aria-expanded","false");bubble.setAttribute("aria-controls","mlc-discover-popover");
  const panel=document.createElement("aside");panel.className="mlc-discover-popover";panel.id="mlc-discover-popover";panel.hidden=true;panel.setAttribute("aria-label","Your Discover feed");
@@ -174,7 +174,7 @@ function setupHomeDiscover(){
   });
   foot.textContent="Recommendations learn from what you read and the feedback you give. Your profile stays on this device.";
  }
- panel.append(header,stats,taste,stream,foot);document.body.append(bubble,panel);renderFeed();
+ panel.append(header,stats,taste,stream,foot);if(!bubble.isConnected)document.body.append(bubble);document.body.append(panel);renderFeed();
  function toggle(open){panel.hidden=!open;bubble.setAttribute("aria-expanded",String(open));if(open){const t=readTrail();t.recommendationOpens=(t.recommendationOpens||0)+1;writeTrail(t);renderFeed()}}
  bubble.addEventListener("click",()=>toggle(panel.hidden));close.addEventListener("click",()=>toggle(false));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)toggle(false)});
