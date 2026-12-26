@@ -274,3 +274,74 @@
  .mlc-discover-item p{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.mlc-discover-item{transform:none}}
+
+
+/* SITE-WIDE PAPER FINISH — texture and collage without adding bulk */
+body{
+ background-image:
+  radial-gradient(rgba(122,99,70,.18) .65px,transparent .8px),
+  repeating-linear-gradient(0deg,rgba(112,44,59,.018) 0 1px,transparent 1px 5px),
+  linear-gradient(90deg,transparent 49.8%,rgba(107,48,46,.022) 50%,transparent 50.2%);
+ background-size:13px 13px,100% 5px,100% 100%;
+}
+.book,.review-post-card,.ugwu-article,.debate-post-body,.mlc-layer,
+.department-card,.featured-article,.manifesto-section,.reading-room-promo,
+.about-section,.mlc-trail-panel,.feature-section{
+ border-color:rgba(105,83,60,.42);
+ box-shadow:5px 6px 0 rgba(72,32,31,.10),inset 0 0 0 1px rgba(255,255,255,.24);
+ background-blend-mode:multiply;
+}
+.book,.review-post-card,.ugwu-article,.debate-post-body,.mlc-layer,.mlc-trail-panel{
+ background-image:repeating-linear-gradient(0deg,rgba(112,44,59,.018) 0 1px,transparent 1px 4px);
+}
+.department-card,.featured-article,.manifesto-section,.reading-room-promo,.about-section{
+ position:relative;
+}
+.department-card:before,.manifesto-section:before,.about-section:before{
+ content:"";position:absolute;top:-7px;left:28px;width:54px;height:15px;
+ background:rgba(233,189,85,.72);border:1px solid rgba(41,37,31,.12);
+ transform:rotate(-4deg);pointer-events:none;
+}
+.department-card:nth-child(2):before{left:auto;right:24px;transform:rotate(5deg);background:rgba(101,112,75,.42)}
+.department-card:nth-child(3):before{left:45%;transform:rotate(2deg);background:rgba(112,44,59,.24)}
+.book:nth-of-type(even),.review-post-card:nth-of-type(even){transform:rotate(.25deg)}
+.book:nth-of-type(odd),.review-post-card:nth-of-type(odd){transform:rotate(-.25deg)}
+.mlc-layer{background-color:#fffdf7;background-image:repeating-linear-gradient(0deg,rgba(112,44,59,.025) 0 1px,transparent 1px 5px),linear-gradient(135deg,#fffdf7,#f0eadc)}
+.mlc-layer:after{content:"";position:absolute;top:0;right:24px;width:42px;height:10px;background:rgba(233,189,85,.55);transform:rotate(4deg);pointer-events:none}
+@media(max-width:650px){
+ .department-card:before,.manifesto-section:before,.about-section:before{width:42px;height:12px;top:-6px}
+}
+
+/* Discover should be unmistakable, not tucked in a corner */
+.mlc-discover-bubble{
+ left:50%;right:auto;bottom:16px;transform:translateX(-50%);
+ min-width:224px;justify-content:space-between;gap:12px;
+ padding:10px 16px 10px 11px;border:2px solid #29251f;border-radius:7px 18px 7px 18px;
+ background:#702c3b;color:#fff8eb;
+ box-shadow:5px 6px 0 #29251f,0 12px 28px rgba(41,37,31,.25);
+}
+.mlc-discover-bubble-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.mlc-discover-bubble-copy strong{color:#fff8eb;font:900 14px 'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase}
+.mlc-discover-bubble-copy small{color:#f0d8c6;font:800 8px 'DM Sans',sans-serif;letter-spacing:1.1px}
+.mlc-discover-bubble-spark{width:34px;height:34px;background:#e9bd55;color:#702c3b;font-size:20px}
+.mlc-discover-bubble-arrow{font-size:21px;color:#e9bd55}
+.mlc-discover-bubble:hover{transform:translateX(-50%) translateY(-4px) rotate(-1deg);box-shadow:7px 9px 0 #29251f,0 15px 32px rgba(41,37,31,.28)}
+.mlc-discover-bubble:focus-visible{outline:3px solid #e9bd55;outline-offset:4px}
+.mlc-discover-popover{bottom:82px}
+@media(max-width:520px){
+ .mlc-discover-bubble{left:50%;right:auto;bottom:12px;min-width:210px}
+ .mlc-discover-popover{right:10px;bottom:72px}
+}
+
+/* Click-to-discover: make the extra reading layers feel interactive */
+.mlc-layer{border-radius:3px 11px 4px 8px;box-shadow:5px 6px 0 rgba(72,32,31,.13)}
+.mlc-layer-trigger{min-height:82px;padding:17px 19px 17px 23px}
+.mlc-layer-kicker{display:inline-flex;align-items:center;gap:6px}
+.mlc-layer-kicker:before{content:"✳";font-size:12px}
+.mlc-layer-hint{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border:1px dashed #b9ad98;background:#fffaf0;color:#702c3b}
+.mlc-layer-trigger:hover .mlc-layer-hint{background:#e9bd55;border-color:#29251f}
+.mlc-layer-trigger[aria-expanded=true]{background:#f2eadc}
+.mlc-layer-reveal{padding:3px 22px 20px 23px}
+.mlc-layer-actions{padding-top:11px;border-top:1px dashed #c9bba7}
+.mlc-layer-feedback{padding:8px 10px;background:#edf0e5;border-left:3px solid #65704b}
+@media(prefers-reduced-motion:reduce){.mlc-discover-bubble{transition:none}.mlc-layer-reveal{animation:none}}
