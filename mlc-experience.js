@@ -101,7 +101,20 @@ function setupDiscover(){
  const search=document.querySelector("#mlc-discover-search"),filters=[...document.querySelectorAll("[data-mlc-filter]")],cards=[...document.querySelectorAll("[data-mlc-card]")];let category="all";
  function apply(){const q=(search?.value||"").toLowerCase().trim();cards.forEach(card=>{const tags=(card.dataset.category||"").toLowerCase(),hay=(card.dataset.search||card.textContent).toLowerCase();card.hidden=!(category==="all"||tags.includes(category))||!hay.includes(q)})}
  search?.addEventListener("input",apply);filters.forEach(b=>b.addEventListener("click",()=>{category=b.dataset.mlcFilter;filters.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));apply()}));
- const visited=new Set(readTrail().visited.map(x=>x.url));cards.forEach(c=>{if(visited.has(c.dataset.url))c.classList.add("mlc-visited")});
+ const trail=readTrail();const visited=new Set(trail.visited.map(x=>x.url));cards.forEach(c=>{if(visited.has(c.dataset.url))c.classList.add("mlc-visited")});
+ const pick=document.querySelector("#mlc-personal-pick"),pickTitle=document.querySelector("#mlc-pick-title"),pickCopy=document.querySelector("#mlc-pick-copy"),pickLink=document.querySelector("#mlc-pick-link");
+ const last=trail.visited[0]?.url;const suggestions={
+  "americanah.html":{title:"Stay with the question of belonging.",copy:"Kambili's story in Purple Hibiscus explores identity and voice from a very different angle.",url:"purple-hibiscus.html"},
+  "ugwu.html":{title:"Return to the world behind the character.",copy:"The Half of a Yellow Sun review connects Ugwu's journey to the novel's wider cast and history.",url:"half-of-a-yellow-sun.html"},
+  "half-of-a-yellow-sun.html":{title:"Follow one character a little further.",copy:"Open Ugwu's character file for a closer look at his complicated transformation.",url:"ugwu.html"},
+  "purple-hibiscus.html":{title:"Try another story about finding home.",copy:"Americanah takes the question of identity across borders and back again.",url:"americanah.html"},
+  "percy-jackson-heroes-of-olympus.html":{title:"Trade prophecies for character drama.",copy:"Explore the Ugwu file for another layered character study.",url:"ugwu.html"},
+  "debate-001.html":{title:"Keep the verdicts coming.",copy:"The Detour has more literary dilemmas waiting, including the existing Verdict game.",url:"reading-room.html"},
+  "debate-002.html":{title:"Take the argument somewhere new.",copy:"Try the existing Hot Take Desk in The Detour.",url:"reading-room.html"},
+  "debate-003.html":{title:"Put another literary opinion on trial.",copy:"Explore the other open cases in the Courtroom.",url:"literary-debates.html"},
+  "debate-004.html":{title:"See what readers are discussing next.",copy:"Move from literary merit to the wider community conversation.",url:"community.html"}
+ };
+ const next=suggestions[last];if(next&&pick){pick.hidden=false;pickTitle.textContent=next.title;pickCopy.textContent=next.copy;pickLink.href=next.url;}
 }
 function renderTrail(){
  const trail=readTrail(),visited=document.querySelector("#mlc-visited-list"),saved=document.querySelector("#mlc-saved-list"),responses=document.querySelector("#mlc-response-list");
