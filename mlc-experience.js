@@ -7,7 +7,7 @@ function readTrail(){try{return JSON.parse(localStorage.getItem(TRAIL_KEY))||{vi
 function writeTrail(data){try{localStorage.setItem(TRAIL_KEY,JSON.stringify(data))}catch(e){}}
 function addUnique(list,item,key){const old=list.filter(x=>x[key]!==item[key]);old.unshift(item);return old.slice(0,40)}
 function trackPage(){
- const articlePages=["americanah.html","ugwu.html","half-of-a-yellow-sun.html","purple-hibiscus.html","percy-jackson-heroes-of-olympus.html","debate-001.html","debate-002.html","debate-003.html","debate-004.html"];
+ const articlePages=["americanah.html","ugwu.html","half-of-a-yellow-sun.html","purple-hibiscus.html","percy-jackson-heroes-of-olympus.html","debate-001.html","debate-002.html","debate-003.html","debate-004.html","character-studies.html","book-reviews.html","literary-debates.html","community.html","reading-room.html"];
  if(!articlePages.includes(path))return;
  const title=document.querySelector("main h1")?.textContent.trim()||document.title;
  const trail=readTrail();trail.visited=addUnique(trail.visited,{title,url:path,kind:"Article",date:new Date().toISOString()},"url");writeTrail(trail);
