@@ -120,7 +120,7 @@ function setupDiscover(){
 }
 function setupHomeDiscover(){
  if(path!=="index.html")return;
- const bubble=document.querySelector("#mlc-home-discover")||document.createElement("button");
+ const bubble=document.createElement("button");
  bubble.id="mlc-home-discover";bubble.className="mlc-discover-bubble";bubble.type="button";
  bubble.innerHTML='<span class="mlc-discover-bubble-spark" aria-hidden="true">✳</span><span class="mlc-discover-bubble-copy"><strong>Discover</strong><small>A LITTLE RABBIT HOLE</small></span><span class="mlc-discover-bubble-arrow" aria-hidden="true">↗</span>';
  bubble.setAttribute("aria-expanded","false");bubble.setAttribute("aria-controls","mlc-discover-popover");
@@ -134,27 +134,43 @@ function setupHomeDiscover(){
  const taste=document.createElement("p");taste.className="mlc-discover-taste";
  const stream=document.createElement("div");stream.className="mlc-discover-stream";
  const foot=document.createElement("div");foot.className="mlc-discover-foot";
- function getProfile(){const t=readTrail(),p=t.taste||{};return {trail:t,topics:p.topics||{},departments:p.departments||{},feedback:p.feedback||{}}}
+ function getProfile(){
+  const t=readTrail(),p=t.taste||{},topics={...(p.topics||{})},departments={...(p.departments||{})},feedback=p.feedback||{};
+  const now=Date.now(),recent=(t.visited||[]).slice(0,24);
+  const recencyTopics={},recencyDepartments={},visitCounts={};
+  recent.forEach((v,index)=>{
+   const tags=TOPIC_MAP[v.url]||[],age=v.date?Math.max(0,(now-Date.parse(v.date))/86400000):index*3;
+   const weight=Math.exp(-age/35)*Math.pow(.94,index);
+   tags.forEach(tag=>recencyTopics[tag]=(recencyTopics[tag]||0)+weight);
+   const item=FYP_ITEMS.find(x=>x.url===v.url);
+   if(item)recencyDepartments[item.category]=(recencyDepartments[item.category]||0)+weight;
+   visitCounts[v.url]=(visitCounts[v.url]||0)+1;
+  });
+  return {trail:t,topics,departments,feedback,recencyTopics,recencyDepartments,visitCounts};
+ }
  function score(item,p){
-  const tags=TOPIC_MAP[item.url]||[],topicTotal=tags.reduce((n,k)=>n+(p.topics[k]||0),0);
-  const topicFit=tags.length?topicTotal/Math.sqrt(tags.length):0;
-  const deptFit=(p.departments[item.category]||0)*1.35;
-  const explicit=p.feedback[item.url]==="more"?8:p.feedback[item.url]==="less"?-12:0;
-  const visits=p.trail.visited.filter(v=>v.url===item.url).length;
-  const freshness=visits===0?2.4:Math.max(-5,-2.2*visits);
-  const last=p.trail.visited[0],related=last&&last.url!==item.url?(TOPIC_MAP[last.url]||[]).filter(t=>tags.includes(t)).length*.8:0;
-  const day=new Date().toISOString().slice(0,10),seed=[...day+item.url].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,7);
-  const exploration=(seed%100)/100*1.15;
-  return topicFit*1.7+deptFit+explicit+freshness+related+exploration;
+  const tags=TOPIC_MAP[item.url]||[];
+  const longTerm=tags.reduce((n,k)=>n+Math.log1p(Math.max(0,p.topics[k]||0)),0)/(Math.sqrt(tags.length)||1);
+  const recentFit=tags.reduce((n,k)=>n+(p.recencyTopics[k]||0),0)/(Math.sqrt(tags.length)||1);
+  const deptLong=Math.log1p(Math.max(0,p.departments[item.category]||0));
+  const deptRecent=p.recencyDepartments[item.category]||0;
+  const explicit=p.feedback[item.url]==="more"?10:p.feedback[item.url]==="less"?-16:0;
+  const visits=p.visitCounts[item.url]||0;
+  const freshness=visits===0?2.8:Math.max(-8,-2.4*visits);
+  const last=(p.trail.visited||[])[0],lastTags=last?TOPIC_MAP[last.url]||[]:[];
+  const connection=lastTags.filter(t=>tags.includes(t)).length*.65;
+  const seed=[...new Date().toISOString().slice(0,7)+item.url].reduce((n,c)=>(n*33+c.charCodeAt(0))>>>0,11);
+  const exploration=(seed%100)/100*1.4;
+  return longTerm*1.35+recentFit*2.2+deptLong*.8+deptRecent*.9+explicit+freshness+connection+exploration;
  }
  function rankDiverse(items,p){
-  const pool=items.map(item=>({...item,_score:score(item,p)})),out=[],used={};
+  const pool=items.map(item=>({...item,_score:score(item,p)})),out=[];
   while(pool.length){
    pool.sort((a,b)=>{
-    const da=used[a.category]||0,db=used[b.category]||0;
-    return (b._score-db*2.7)-(a._score-da*2.7);
+    const diversityPenalty=item=>out.reduce((n,chosen)=>n+(chosen.category===item.category?2.1:0)+(TOPIC_MAP[chosen.url]||[]).filter(t=>(TOPIC_MAP[item.url]||[]).includes(t)).length*.22,0);
+    return (b._score-diversityPenalty(b))-(a._score-diversityPenalty(a));
    });
-   const next=pool.shift();out.push(next);used[next.category]=(used[next.category]||0)+1;
+   out.push(pool.shift());
   }
   return out;
  }
@@ -192,9 +208,43 @@ function setupHomeDiscover(){
   foot.textContent="Your feed balances familiar interests with new discoveries. Reading history and feedback stay on this device.";
  }
  panel.append(header,stats,taste,stream,foot);
- if(!bubble.isConnected)document.body.append(bubble);
+ document.body.append(bubble);
  document.body.append(panel);renderFeed();
  function toggle(open){panel.hidden=!open;bubble.setAttribute("aria-expanded",String(open));if(open){const t=readTrail();t.recommendationOpens=(t.recommendationOpens||0)+1;writeTrail(t);renderFeed()}}
+ 
+ // Drag the Discover chip without turning a drag into an accidental open.
+ const positionKey="mlc_discover_position_v1";let moved=false,drag=null;
+ try{const saved=JSON.parse(localStorage.getItem(positionKey)||"null");if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){bubble.style.left=saved.x+"px";bubble.style.top=saved.y+"px";bubble.style.right="auto";bubble.style.bottom="auto";bubble.style.transform="none"}}catch(e){}
+ bubble.style.touchAction="none";bubble.style.cursor="grab";
+ bubble.addEventListener("pointerdown",e=>{
+  if(e.button!==0&&e.pointerType==="mouse")return;
+  const r=bubble.getBoundingClientRect();drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,left:r.left,top:r.top,active:false};
+  bubble.setPointerCapture(e.pointerId);
+ });
+ bubble.addEventListener("pointermove",e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
+  if(!drag.active&&Math.hypot(dx,dy)<7)return;
+  drag.active=true;moved=true;bubble.style.left=Math.max(4,Math.min(innerWidth-bubble.offsetWidth-4,drag.left+dx))+"px";
+  bubble.style.top=Math.max(4,Math.min(innerHeight-bubble.offsetHeight-4,drag.top+dy))+"px";
+  bubble.style.right="auto";bubble.style.bottom="auto";bubble.style.transform="none";
+ });
+ function finishDrag(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  if(drag.active){const r=bubble.getBoundingClientRect();try{localStorage.setItem(positionKey,JSON.stringify({x:r.left,y:r.top}))}catch(err){}}
+  drag=null;
+ }
+ bubble.addEventListener("pointerup",finishDrag);bubble.addEventListener("pointercancel",finishDrag);
+ bubble.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false}},true);
+ bubble.addEventListener("keydown",e=>{
+  if(!e.altKey||!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key))return;
+  e.preventDefault();const r=bubble.getBoundingClientRect(),step=24;
+  const x=Math.max(4,Math.min(innerWidth-bubble.offsetWidth-4,r.left+(e.key==="ArrowRight"?step:e.key==="ArrowLeft"?-step:0)));
+  const y=Math.max(4,Math.min(innerHeight-bubble.offsetHeight-4,r.top+(e.key==="ArrowDown"?step:e.key==="ArrowUp"?-step:0)));
+  bubble.style.left=x+"px";bubble.style.top=y+"px";bubble.style.right="auto";bubble.style.bottom="auto";bubble.style.transform="none";
+  try{localStorage.setItem(positionKey,JSON.stringify({x,y}))}catch(err){}
+ });
+
  bubble.addEventListener("click",()=>toggle(panel.hidden));close.addEventListener("click",()=>toggle(false));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)toggle(false)});
 }function renderTrail(){
