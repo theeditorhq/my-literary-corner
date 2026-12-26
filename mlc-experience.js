@@ -44,11 +44,11 @@ const layers={
  ],
  "debate-002.html":[
   {after:3,type:"LOOK AGAIN",title:"Notice what each side values",body:"The prosecution values stability and room to grow. The defence values devotion under pressure. The disagreement is partly about what love needs in order to thrive."},
-  {after:7,type:"YOUR TURN",title:"Pick your side",body:"Which makes a more compelling love story?",choices:["Love with room to breathe","Love tested by adversity"]}
+  {after:6,type:"YOUR TURN",title:"Pick your side",body:"Which makes a more compelling love story?",choices:["Love with room to breathe","Love tested by adversity"]}
  ],
  "debate-003.html":[
   {after:4,type:"ANOTHER READING",title:"Maybe the pace is part of the point",body:"A slower novel can ask readers to pay attention to atmosphere, voice and tiny shifts. That does not make every slow book successful—but it gives us another way to judge pacing."},
-  {after:8,type:"YOUR TURN",title:"Your reading deal-breaker",body:"What makes you put a book down?",choices:["Slow pacing","Writing that doesn't work for me","Characters I can't connect with"]}
+  {after:7,type:"YOUR TURN",title:"Your reading deal-breaker",body:"What makes you put a book down?",choices:["Slow pacing","Writing that doesn't work for me","Characters I can't connect with"]}
  ],
  "debate-004.html":[
   {after:4,type:"LOOK AGAIN",title:"Popularity tells us something—but not everything",body:"Sales reveal that a book has reached readers. They do not, by themselves, explain why it resonates or settle every question about its craft."},
