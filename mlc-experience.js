@@ -230,7 +230,7 @@ function setupHomeDiscover(){
  function toggle(open){panel.hidden=!open;bubble.setAttribute("aria-expanded",String(open));if(open){const t=readTrail();t.recommendationOpens=(t.recommendationOpens||0)+1;writeTrail(t);renderFeed()}}
  
  // Tap opens Discover. Long-press, then move, to reposition it.
- const positionKey="mlc_discover_offset_v3";
+ const positionKey="mlc_discover_offset_v4";
  let offset={x:0,y:0},press=null,dragging=false,suppressNextClick=false;
  try{const saved=JSON.parse(localStorage.getItem(positionKey)||"null");if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y))offset=saved}catch(e){}
  function applyOffset(){bubble.style.transform="translate("+offset.x+"px,"+offset.y+"px)";}
