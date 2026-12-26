@@ -349,3 +349,10 @@
 .mlc-discover-bubble:focus-visible{outline:3px solid #e9bd55;outline-offset:3px}
 .mlc-discover-popover{right:14px;bottom:18px;width:min(410px,calc(100vw - 28px));max-height:min(76vh,720px)}
 @media(max-width:520px){.mlc-discover-bubble{width:54px;height:54px;min-width:54px;margin-top:8px}.mlc-discover-popover{right:10px;bottom:12px;width:calc(100vw - 20px);max-height:78vh}}
+
+
+/* Discover is a simple, stationary shortcut directly below the Archive link. */
+.archive-badge-wrap #mlc-home-discover{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;display:grid!important;place-items:center!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;margin:9px auto 0!important;padding:0!important;gap:0!important;border-radius:50%!important;cursor:pointer!important;touch-action:manipulation!important;user-select:none!important;-webkit-user-select:none!important;}
+.archive-badge-wrap #mlc-home-discover .mlc-discover-bubble-spark{width:25px!important;height:25px!important;margin:0!important;font-size:16px!important;}
+.archive-badge-wrap #mlc-home-discover .mlc-discover-bubble-label{display:none!important;}
+.archive-badge-wrap #mlc-home-discover:hover{transform:none!important;}
