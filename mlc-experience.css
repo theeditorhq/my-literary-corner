@@ -92,3 +92,71 @@
 .mlc-yml-footer button{padding:8px 10px;border:1px solid #702c3b;background:#702c3b;color:#fff8ec;box-shadow:none;font:900 8px 'DM Sans',sans-serif;letter-spacing:.9px}
 .mlc-yml-footer button:hover{background:#e9bd55;color:#261f1d;transform:none}
 @media(max-width:700px){.mlc-you-may-like{margin:25px 0 40px;padding:17px 15px 14px}.mlc-yml-grid{grid-template-columns:1fr;gap:9px}.mlc-yml-card{min-height:0;padding:13px 13px 11px}.mlc-yml-card strong{font-size:16px}.mlc-yml-card p{margin-bottom:9px}.mlc-yml-topline span:last-child{display:none}.mlc-yml-sticker{width:56px;height:56px;font-size:7px}}
+
+
+/* YOU MAY LIKE — softer, maximalist scrapbook collage treatment */
+.mlc-you-may-like{
+  isolation:isolate;position:relative;overflow:hidden;
+  margin:38px auto 58px;padding:25px 27px 20px;
+  border:1px solid #8e7867;border-radius:4px 18px 5px 14px;
+  background:#f6ecdc;
+  box-shadow:8px 9px 0 rgba(75,31,45,.14);
+}
+.mlc-you-may-like:before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:
+    linear-gradient(112deg,rgba(255,250,239,.88) 0%,rgba(255,250,239,.72) 42%,rgba(255,250,239,.9) 100%),
+    radial-gradient(ellipse at 13% 12%,rgba(112,44,59,.28) 0 8%,transparent 8.5%),
+    radial-gradient(ellipse at 88% 20%,rgba(101,112,75,.28) 0 10%,transparent 10.5%),
+    linear-gradient(14deg,transparent 0 68%,rgba(233,189,85,.55) 68.2% 82%,transparent 82.2%),
+    linear-gradient(105deg,transparent 0 8%,rgba(112,44,59,.14) 8.2% 24%,transparent 24.2%),
+    repeating-linear-gradient(0deg,rgba(85,65,47,.045) 0 1px,transparent 1px 5px),
+    #eadcc8;
+  opacity:.96;
+}
+.mlc-you-may-like:after{
+  content:"";position:absolute;z-index:-1;right:-28px;top:-34px;width:230px;height:190px;
+  pointer-events:none;opacity:.55;transform:rotate(9deg);
+  background:
+    radial-gradient(circle at 50% 50%,transparent 0 21%,rgba(255,248,236,.82) 22% 23%,transparent 24%),
+    radial-gradient(circle at 50% 50%,rgba(112,44,59,.18) 0 2px,transparent 3px),
+    repeating-conic-gradient(from 8deg,rgba(101,112,75,.14) 0 8deg,transparent 8deg 16deg);
+  mask-image:radial-gradient(ellipse,black 0 40%,transparent 72%);
+}
+.mlc-yml-topline{position:relative;padding-bottom:10px;border-bottom:1px dashed rgba(112,44,59,.35)}
+.mlc-yml-topline span:first-child{font-family:'Caveat',cursive;font-size:15px;letter-spacing:.3px;text-transform:none;color:#702c3b}
+.mlc-yml-topline span:last-child{padding:5px 8px;background:rgba(255,248,236,.78);border:1px solid rgba(101,112,75,.4);transform:rotate(2deg)}
+.mlc-yml-heading{position:relative;margin:18px 0 19px}
+.mlc-yml-kicker{display:inline-block;padding:4px 8px;background:#e9bd55;color:#3a3028;transform:rotate(-1.5deg);font-size:8px}
+.mlc-yml-heading h2{font-size:clamp(34px,4.4vw,46px);letter-spacing:-1.2px}
+.mlc-yml-heading p{font-family:Georgia,serif;font-style:italic;font-size:14px;color:#65564b}
+.mlc-yml-sticker{width:76px;height:76px;border:0;border-radius:0;background:#702c3b;color:#fff8ec;clip-path:polygon(50% 0,61% 10%,76% 5%,83% 20%,98% 28%,91% 44%,100% 58%,85% 69%,86% 86%,67% 87%,52% 100%,39% 87%,20% 94%,16% 76%,0 66%,10% 49%,2% 33%,20% 23%,22% 7%,40% 12%);font-family:'Caveat',cursive;font-size:13px;line-height:1.1;transform:rotate(8deg)}
+.mlc-yml-grid{position:relative;gap:15px}
+.mlc-yml-card{
+  min-height:178px;padding:17px 16px 14px;
+  border:1px solid rgba(75,31,45,.42);border-radius:2px 12px 3px 7px;
+  background:rgba(255,250,240,.91);
+  box-shadow:3px 4px 0 rgba(75,31,45,.12);
+}
+.mlc-yml-card:before{content:"";position:absolute;top:-7px;left:26px;width:48px;height:13px;background:rgba(233,189,85,.8);border:1px solid rgba(75,31,45,.2);transform:rotate(-4deg)}
+.mlc-yml-card:nth-child(2){background:rgba(241,235,220,.94);transform:rotate(1deg)}
+.mlc-yml-card:nth-child(3){background:rgba(247,229,218,.94);transform:rotate(-1deg)}
+.mlc-yml-card strong{font-size:19px;line-height:1.18}
+.mlc-yml-card p{font-size:12px;line-height:1.55}
+.mlc-yml-card-link{display:inline-block;width:max-content;padding:6px 8px;background:#702c3b;color:#fff8ec;border-radius:1px;font-size:8px}
+.mlc-yml-footer{position:relative;margin-top:17px;padding-top:13px}
+.mlc-yml-footer>span{font-family:'Caveat',cursive;font-size:15px;letter-spacing:.2px;color:#702c3b}
+.mlc-yml-footer button{border-radius:2px 8px 2px 7px;padding:10px 13px;background:#65704b;border-color:#3b3c2c;box-shadow:3px 3px 0 rgba(38,31,29,.18)}
+.mlc-yml-footer button:hover{background:#e9bd55;color:#261f1d}
+@media(max-width:700px){
+ .mlc-you-may-like{margin:28px 0 42px;padding:19px 16px 16px}
+ .mlc-yml-heading{align-items:flex-start}
+ .mlc-yml-sticker{width:62px;height:62px;font-size:11px}
+ .mlc-yml-grid{gap:12px}
+ .mlc-yml-card{min-height:0;padding:15px 14px 13px}
+ .mlc-yml-card:nth-child(2),.mlc-yml-card:nth-child(3){transform:none}
+ .mlc-yml-card:before{left:18px}
+ .mlc-yml-footer{align-items:flex-start}
+ .mlc-yml-footer>span{max-width:48%}
+}
+@media(prefers-reduced-motion:reduce){.mlc-yml-card{transition:none}}
