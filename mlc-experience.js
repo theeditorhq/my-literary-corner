@@ -3,7 +3,6 @@
 "use strict";
 const TRAIL_KEY="mlc_reader_trail_v1";
 
-const TOPIC_MAP={"americanah.html":["identity","belonging","migration","african-literature","character"],"ugwu.html":["character","morality","growth","african-literature","war"],"debate-001.html":["character","morality","ethics","debate"],"half-of-a-yellow-sun.html":["african-literature","history","war","relationships","character"],"purple-hibiscus.html":["african-literature","family","identity","voice","relationships"],"debate-003.html":["pacing","writing","reading-habits","debate"],"percy-jackson-heroes-of-olympus.html":["fantasy","mythology","friendship","identity","series"],"debate-002.html":["relationships","loyalty","debate","character"],"debate-004.html":["popular-fiction","literary-merit","reading-culture","debate"],"community.html":["community","conversation","reading-culture"]};
 const path=(location.pathname.split("/").pop()||"index.html").toLowerCase();
 function readTrail(){
  const empty=()=>({visited:[],saved:[],games:[],responses:[],taste:{topics:{},departments:{},feedback:{}},recommendationOpens:0});
@@ -24,7 +23,7 @@ function trackPage(){
  const articlePages=["americanah.html","ugwu.html","half-of-a-yellow-sun.html","purple-hibiscus.html","percy-jackson-heroes-of-olympus.html","debate-001.html","debate-002.html","debate-003.html","debate-004.html","character-studies.html","book-reviews.html","literary-debates.html","community.html","reading-room.html"];
  if(!articlePages.includes(path))return;
  const title=document.querySelector("main h1")?.textContent.trim()||document.title;
- const trail=readTrail();trail.visited=addUnique(trail.visited,{title,url:path,kind:"Article",date:new Date().toISOString()},"url");trail.taste=trail.taste||{topics:{},departments:{},feedback:{}};trail.taste.topics=trail.taste.topics||{};trail.taste.topics=trail.taste.topics||{};(TOPIC_MAP[path]||[]).forEach(tag=>{trail.taste.topics[tag]=(trail.taste.topics[tag]||0)+1});writeTrail(trail);
+ const trail=readTrail();trail.visited=addUnique(trail.visited,{title,url:path,kind:"Article",date:new Date().toISOString()},"url");writeTrail(trail);
 }
 const layers={
  "americanah.html":[
