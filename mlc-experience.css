@@ -210,3 +210,21 @@
  .mlc-yml-heading{padding-right:78px}
  .mlc-yml-topline:after{right:4px;top:34px;font-size:7px;padding:5px 6px}
 }
+
+
+/* ACTUAL PHOTO COLLAGE LAYER — overlapping existing book-cover artwork */
+.mlc-you-may-like{isolation:isolate;position:relative;overflow:hidden;background:#e9ddca}
+.mlc-yml-photo-collage{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.mlc-yml-photo{position:absolute;display:block;object-fit:cover;width:clamp(118px,17vw,205px);height:clamp(160px,23vw,270px);padding:7px 7px 22px;background:#fffaf0;border:1px solid rgba(56,39,31,.45);box-shadow:4px 7px 17px rgba(36,25,20,.24);opacity:.43;filter:sepia(.22) saturate(.82)}
+.mlc-yml-photo-one{left:-25px;top:-56px;transform:rotate(-13deg)}
+.mlc-yml-photo-two{right:-28px;top:-62px;transform:rotate(12deg)}
+.mlc-yml-photo-three{right:7%;bottom:-178px;transform:rotate(-8deg)}
+.mlc-you-may-like:before{z-index:1;content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(246,236,220,.66),rgba(246,236,220,.80) 45%,rgba(246,236,220,.68))}
+.mlc-you-may-like:after{z-index:1}
+.mlc-you-may-like>*:not(.mlc-yml-photo-collage){position:relative;z-index:2}
+@media(max-width:700px){
+ .mlc-yml-photo{width:108px;height:148px;padding:5px 5px 16px;opacity:.31}
+ .mlc-yml-photo-one{left:-24px;top:-38px}
+ .mlc-yml-photo-two{right:-22px;top:-37px}
+ .mlc-yml-photo-three{right:4%;bottom:-100px}
+}
