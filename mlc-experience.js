@@ -7,7 +7,8 @@ function readTrail(){try{return JSON.parse(localStorage.getItem(TRAIL_KEY))||{vi
 function writeTrail(data){try{localStorage.setItem(TRAIL_KEY,JSON.stringify(data))}catch(e){}}
 function addUnique(list,item,key){const old=list.filter(x=>x[key]!==item[key]);old.unshift(item);return old.slice(0,40)}
 function trackPage(){
- if(["index.html","discover.html","my-trail.html"].includes(path))return;
+ const articlePages=["americanah.html","ugwu.html","half-of-a-yellow-sun.html","purple-hibiscus.html","percy-jackson-heroes-of-olympus.html","debate-001.html","debate-002.html","debate-003.html","debate-004.html"];
+ if(!articlePages.includes(path))return;
  const title=document.querySelector("main h1")?.textContent.trim()||document.title;
  const trail=readTrail();trail.visited=addUnique(trail.visited,{title,url:path,kind:"Article",date:new Date().toISOString()},"url");writeTrail(trail);
 }
@@ -43,7 +44,7 @@ const layers={
  ],
  "debate-002.html":[
   {after:3,type:"LOOK AGAIN",title:"Notice what each side values",body:"The prosecution values stability and room to grow. The defence values devotion under pressure. The disagreement is partly about what love needs in order to thrive."},
-  {after:8,type:"YOUR TURN",title:"Pick your side",body:"Which makes a more compelling love story?",choices:["Love with room to breathe","Love tested by adversity"]}
+  {after:7,type:"YOUR TURN",title:"Pick your side",body:"Which makes a more compelling love story?",choices:["Love with room to breathe","Love tested by adversity"]}
  ],
  "debate-003.html":[
   {after:4,type:"ANOTHER READING",title:"Maybe the pace is part of the point",body:"A slower novel can ask readers to pay attention to atmosphere, voice and tiny shifts. That does not make every slow book successful—but it gives us another way to judge pacing."},
@@ -108,7 +109,8 @@ function renderTrail(){
  render(visited,trail.visited,"Your reading trail starts here. Explore an article and it will appear here.");
  render(saved,trail.saved,"Save a discovery from any article and find it here later.");
  render(responses,trail.responses.map(x=>({title:x.choice+" · "+x.title,url:x.url,kind:"Your take"})),"Your revealed choices will appear here.");
- document.querySelector("#mlc-clear-trail")?.addEventListener("click",()=>{if(confirm("Clear your local MLC Trail?")){localStorage.removeItem(TRAIL_KEY);renderTrail()}},{once:true});
+ render(games,trail.games,"Your played games will appear here.");
+ const clear=document.querySelector("#mlc-clear-trail");if(clear)clear.onclick=()=>{if(confirm("Clear your local MLC Trail?")){localStorage.removeItem(TRAIL_KEY);renderTrail()}};
 }
 document.addEventListener("click",e=>{
  const save=e.target.closest("[data-mlc-save]");if(save){e.preventDefault();saveItem(save)}
