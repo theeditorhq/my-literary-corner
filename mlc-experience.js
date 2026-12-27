@@ -72,7 +72,8 @@ function renderYouMayLike(){
   pool.sort((a,b)=>{
    const aScore=a.score-(ranked.some(x=>x.item.department===a.item.department)?2.4:0);
    const bScore=b.score-(ranked.some(x=>x.item.department===b.item.department)?2.4:0);
-   const turn=(trail.recommendationOpens||0)%Math.max(1,pool.length);\n   return bScore-aScore||((a.index-turn+pool.length)%pool.length)-((b.index-turn+pool.length)%pool.length);
+   const turn=(trail.recommendationOpens||0)%Math.max(1,pool.length);
+   return bScore-aScore||((a.index-turn+pool.length)%pool.length)-((b.index-turn+pool.length)%pool.length);
   });
   ranked.push(pool.shift());
  }
