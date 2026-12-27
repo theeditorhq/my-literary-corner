@@ -32,42 +32,76 @@ const recommendationShelf=[
 function renderYouMayLike(){
  const grid=document.querySelector("#mlc-yml-grid");if(!grid)return;
  const trail=readTrail(),history=[...trail.visited,...trail.saved];
- const visited=new Set(history.map(x=>(x.url||"").toLowerCase()));
+ const shelf=[
+  {title:"Ifemelu and the question of belonging",label:"CHARACTER FILE",url:"americanah.html",description:"Identity, home and the complicated feeling of being seen.",tags:["identity","belonging","character","african-lit"],department:"characters"},
+  {title:"Half of a Yellow Sun",label:"BOOK REVIEW",url:"half-of-a-yellow-sun.html",description:"Love, history and ordinary lives changed by extraordinary events.",tags:["african-lit","history","war","characters","relationships"],department:"reviews"},
+  {title:"Purple Hibiscus",label:"BOOK REVIEW",url:"purple-hibiscus.html",description:"Voice, family, silence and the possibility of change.",tags:["african-lit","family","identity","characters"],department:"reviews"},
+  {title:"Ugwu",label:"CHARACTER FILE",url:"ugwu.html",description:"A complicated journey that asks readers to hold more than one truth.",tags:["character","african-lit","war","morality","growth"],department:"characters"},
+  {title:"Percy Jackson & the Heroes of Olympus",label:"BOOK REVIEW",url:"percy-jackson-heroes-of-olympus.html",description:"Friendship, identity and finding your people beneath the mythology.",tags:["fantasy","friendship","identity","characters","adventure"],department:"reviews"},
+  {title:"Who gets to decide if a character is good?",label:"THE COURTROOM",url:"debate-001.html",description:"Intentions, actions or consequences? Put your standards on the record.",tags:["characters","morality","debate","ethics"],department:"debates"},
+  {title:"Love should leave room to breathe",label:"THE COURTROOM",url:"debate-002.html",description:"A debate about devotion, independence and what makes love compelling.",tags:["relationships","love","debate","characters"],department:"debates"},
+  {title:"Is a slow story always a boring story?",label:"THE COURTROOM",url:"debate-003.html",description:"Pacing, atmosphere and what makes a story worth staying for.",tags:["writing","pacing","debate","books"],department:"debates"},
+  {title:"Can a popular book still be ambitious?",label:"THE COURTROOM",url:"debate-004.html",description:"Popularity and craft go head-to-head in a literary argument.",tags:["books","writing","debate","culture"],department:"debates"},
+  {title:"The Library",label:"EXPLORE A DEPARTMENT",url:"book-reviews.html",description:"Browse reviews of stories that move, challenge and stay with us.",tags:["books","reviews","african-lit","fantasy"],department:"reviews"},
+  {title:"The Study",label:"EXPLORE A DEPARTMENT",url:"character-studies.html",description:"Spend more time with the characters you can't stop thinking about.",tags:["character","morality","identity","growth"],department:"characters"},
+  {title:"The Courtroom",label:"EXPLORE A DEPARTMENT",url:"literary-debates.html",description:"Take a side, question an opinion and join the argument.",tags:["debate","books","writing","morality"],department:"debates"},
+  {title:"The Detour",label:"EXPLORE A DEPARTMENT",url:"reading-room.html",description:"Games, playful challenges and bookish distractions.",tags:["games","play","books","discovery"],department:"interactive"},
+  {title:"The Community Board",label:"EXPLORE MLC",url:"community.html",description:"See what readers are thinking and join the conversation.",tags:["community","discussion","books","culture"],department:"community"}
+ ];
+ const key=x=>(x.url||"").toLowerCase();
+ const visited=new Set((trail.visited||[]).map(key));
+ const saved=new Set((trail.saved||[]).map(key));
+ const feedback=trail.taste.feedback||{};
  const interests={};
- history.forEach(item=>{
-  const found=recommendationShelf.find(x=>x.url.toLowerCase()===(item.url||"").toLowerCase());
-  if(found)found.tags.forEach(tag=>interests[tag]=(interests[tag]||0)+1);
- });
- const ranked=recommendationShelf.filter(x=>!visited.has(x.url.toLowerCase())).map((item,index)=>({
-  item,index,score:item.tags.reduce((sum,tag)=>sum+(interests[tag]||0),0)
- })).sort((a,b)=>b.score-a.score||a.index-b.index);
+ function addTags(item,weight){if(!item)return;item.tags.forEach(tag=>interests[tag]=(interests[tag]||0)+weight)}
+ (trail.visited||[]).forEach(x=>{const item=shelf.find(y=>key(y)===key(x));addTags(item,Math.min(3,1+(Number(x.count)||1)*.35))});
+ (trail.saved||[]).forEach(x=>addTags(shelf.find(y=>key(y)===key(x)),4));
+ shelf.forEach(item=>{if(feedback[key(item)]==="like")addTags(item,5)});
  const intro=document.querySelector("#mlc-yml-intro");
- if(intro)intro.textContent=history.length?"A few more stories, picked around the things you've explored.":"A few editor-picked places to start exploring.";
- const pageSize=3;let offset=0;
- function paint(){
-  const batch=[];
-  for(let i=0;i<pageSize;i++)batch.push(ranked[(offset+i)%ranked.length]);
-  grid.replaceChildren();
-  batch.filter(Boolean).forEach(({item},i)=>{
-   const a=document.createElement("a");a.className="mlc-yml-card";a.href=item.url;
-   const top=document.createElement("span");top.className="mlc-yml-card-label";top.textContent=item.label;
-   const number=document.createElement("span");number.className="mlc-yml-card-number";number.textContent="0"+(i+1);
-   const title=document.createElement("strong");title.textContent=item.title;
-   const desc=document.createElement("p");desc.textContent=item.description;
-   const link=document.createElement("span");link.className="mlc-yml-card-link";link.textContent="TAKE A LOOK ↗";
-   a.append(top,number,title,desc,link);grid.append(a);
+ const hasSignals=Object.keys(interests).length>0;
+ if(intro)intro.textContent=hasSignals?"Shaped by the stories and subjects you've spent time with. Tell us what feels right and we'll keep learning.":"A little editor-curated starting point. Save stories and share your taste to make this shortlist yours.";
+ const candidates=shelf.filter(item=>key(item)!==path&&!visited.has(key(item))&&!saved.has(key(item))&&feedback[key(item)]!=="skip").map((item,index)=>{
+  const overlap=item.tags.reduce((sum,tag)=>sum+(interests[tag]||0),0);
+  const matched=item.tags.filter(tag=>(interests[tag]||0)>0).length;
+  const score=hasSignals?(overlap+(matched*.8)):0;
+  return {item,index,score,matched};
+ });
+ const ranked=[];
+ const pool=candidates.slice();
+ while(pool.length&&ranked.length<3){
+  pool.sort((a,b)=>{
+   const aScore=a.score-(ranked.some(x=>x.item.department===a.item.department)?2.4:0);
+   const bScore=b.score-(ranked.some(x=>x.item.department===b.item.department)?2.4:0);
+   return bScore-aScore||a.index-b.index;
   });
+  ranked.push(pool.shift());
  }
- if(!ranked.length){grid.textContent="You've explored the whole shortlist. Have a wander through the Archive for more."}
- else paint();
+ grid.replaceChildren();
+ if(!ranked.length){
+  const p=document.createElement("p");p.className="mlc-yml-empty";p.textContent="You've explored this shortlist. Try the Archive for another little rabbit hole.";grid.append(p);
+ } else ranked.forEach(({item},i)=>{
+  const card=document.createElement("article");card.className="mlc-yml-card";
+  const top=document.createElement("span");top.className="mlc-yml-card-label";top.textContent=item.label;
+  const number=document.createElement("span");number.className="mlc-yml-card-number";number.textContent="0"+(i+1);
+  const title=document.createElement("strong");title.textContent=item.title;
+  const desc=document.createElement("p");desc.textContent=item.description;
+  const link=document.createElement("a");link.className="mlc-yml-card-link";link.href=item.url;link.textContent="TAKE A LOOK ↗";
+  const actions=document.createElement("div");actions.className="mlc-yml-feedback";
+  const like=document.createElement("button");like.type="button";like.textContent=feedback[key(item)]==="like"?"✓ MORE LIKE THIS":"♡ MORE LIKE THIS";like.setAttribute("aria-pressed",String(feedback[key(item)]==="like"));
+  like.addEventListener("click",()=>{const t=readTrail();t.taste.feedback[key(item)]="like";writeTrail(t);renderYouMayLike()});
+  const skip=document.createElement("button");skip.type="button";skip.textContent="NOT FOR ME";skip.addEventListener("click",()=>{const t=readTrail();t.taste.feedback[key(item)]="skip";writeTrail(t);renderYouMayLike()});
+  actions.append(like,skip);card.append(top,number,title,desc,link,actions);grid.append(card);
+ });
  const refresh=document.querySelector("#mlc-yml-refresh");
- if(refresh){refresh.onclick=()=>{if(ranked.length>pageSize){offset=(offset+pageSize)%ranked.length;paint()}else{offset=0;paint()}};refresh.hidden=ranked.length<=pageSize}
+ if(refresh){refresh.textContent="REFINE MY PICKS ↻";refresh.onclick=()=>{const t=readTrail();t.recommendationOpens=(t.recommendationOpens||0)+1;writeTrail(t);renderYouMayLike()};refresh.hidden=!ranked.length}
 }
 function trackPage(){
  const articlePages=["americanah.html","ugwu.html","half-of-a-yellow-sun.html","purple-hibiscus.html","percy-jackson-heroes-of-olympus.html","debate-001.html","debate-002.html","debate-003.html","debate-004.html","character-studies.html","book-reviews.html","literary-debates.html","community.html","reading-room.html"];
  if(!articlePages.includes(path))return;
  const title=document.querySelector("main h1")?.textContent.trim()||document.title;
- const trail=readTrail();trail.visited=addUnique(trail.visited,{title,url:path,kind:"Article",date:new Date().toISOString()},"url");writeTrail(trail);
+ const trail=readTrail(),existing=trail.visited.find(x=>(x.url||"").toLowerCase()===path);
+ const visit={title,url:path,kind:"Article",count:(existing?.count||0)+1,date:new Date().toISOString()};
+ trail.visited=addUnique(trail.visited,visit,"url");writeTrail(trail);
 }
 const layers={
  "americanah.html":[
