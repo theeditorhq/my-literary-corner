@@ -157,3 +157,37 @@
       linear-gradient(130deg,#fff0e8,#ffe2e9 40%,#eee4ff 75%,#e4f4ed);
   }
 }
+
+
+/* MLC RESTORE — signature palette, with a picture-led scrapbook collage */
+.now-playing-compact {
+ --np-ink:#211d1a;--np-paper:#fff8ec;--np-red:#702C3B;--np-olive:#65704B;
+ grid-template-columns:minmax(210px,.92fr) minmax(250px,1.08fr);
+ gap:clamp(18px,3vw,32px);padding:34px 26px 25px;
+ background:
+ radial-gradient(circle at 8% 12%,rgba(233,189,85,.20) 0 2px,transparent 3px),
+ repeating-linear-gradient(0deg,rgba(70,52,38,.035) 0 1px,transparent 1px 5px),
+ linear-gradient(125deg,#fff8ec 0%,#f0e7d7 54%,#e7e5d7 100%);
+ border:1px solid #b9a88e;border-radius:18px;
+ box-shadow:8px 9px 0 rgba(33,29,26,.14),0 16px 32px rgba(33,29,26,.08);
+}
+.now-playing-compact::before{content:"MLC · THE FEELING ARCHIVE";color:#fff8ec;background:#702C3B;border:1px solid #211d1a;border-radius:4px}
+.now-playing-compact::after{content:"SIDE A\A FEEL IT.";color:#211d1a;background:#E9BD55;border:2px solid #211d1a;border-radius:50%}
+.now-playing-compact .now-playing-note strong{color:#702C3B}
+.now-playing-compact .now-playing-kicker{color:#65704B}
+.now-playing-compact .now-playing-note::before{color:rgba(112,44,59,.12)}
+.now-playing-compact .now-playing-caption{color:#51453d}
+.now-playing-compact .now-playing-caption::before,.now-playing-compact .now-playing-caption::after{color:#702C3B}
+.now-playing-compact .now-playing-sticker-burst{color:#fff8ec;background:#65704B;outline-color:#65704B;border-radius:3px}
+.now-playing-compact .now-playing-sticker-note{color:#211d1a;background:#E9BD55;border:1px dashed #702C3B;border-radius:3px}
+.now-playing-compact iframe{border:6px solid #fffaf1!important;border-radius:10px!important;box-shadow:6px 7px 0 rgba(101,112,75,.28),0 0 0 1px #c9b99f;transform:rotate(1deg)}
+.now-playing-compact .now-playing-collage{position:absolute;z-index:2;left:clamp(12px,3vw,30px);bottom:-28px;width:150px;height:116px;pointer-events:none}
+.now-playing-compact .now-playing-collage img{position:absolute;display:block;object-fit:cover;border:5px solid #fffaf0;box-shadow:3px 4px 8px rgba(33,29,26,.22)}
+.now-playing-compact .now-playing-collage img:nth-child(1){left:5px;top:12px;width:70px;height:88px;transform:rotate(-10deg)}
+.now-playing-compact .now-playing-collage img:nth-child(2){left:56px;top:0;width:78px;height:92px;transform:rotate(7deg);object-position:center 25%}
+.now-playing-compact .now-playing-collage::before{content:"✂";position:absolute;z-index:3;right:0;bottom:0;display:grid;place-items:center;width:34px;height:34px;color:#fff8ec;background:#702C3B;border:2px solid #fff8ec;border-radius:50%;font:20px Georgia,serif;transform:rotate(12deg)}
+.now-playing-compact .now-playing-collage::after{content:"SOUNDTRACK\A SCRAPS";white-space:pre;position:absolute;z-index:4;left:78px;bottom:-8px;padding:5px 7px;color:#211d1a;background:#E9BD55;border:1px solid #211d1a;font:900 7px/1.15 Arial,sans-serif;letter-spacing:1px;transform:rotate(-5deg)}
+.now-playing-compact .ugwu-listening-collage .scrap-photo{position:absolute;display:grid;place-content:center;width:72px;height:86px;padding:5px;color:#211d1a;background:#eee5d5;border:5px solid #fffaf0;box-shadow:3px 4px 8px rgba(33,29,26,.22);text-align:center;font:900 9px/1.4 Georgia,serif;letter-spacing:1px}
+.now-playing-compact .ugwu-listening-collage .scrap-photo:first-child{left:7px;top:12px;transform:rotate(-10deg)}
+.now-playing-compact .ugwu-listening-collage .scrap-photo:last-child{left:60px;top:0;background:#E9BD55;transform:rotate(7deg)}
+@media(max-width:650px){.now-playing-compact{padding-bottom:104px;background:linear-gradient(135deg,#fff8ec,#f0e7d7 62%,#e7e5d7)}.now-playing-compact .now-playing-collage{left:16px;bottom:-26px;transform:scale(.9);transform-origin:left bottom}.now-playing-compact .now-playing-sticker-burst{top:82px;right:16px;bottom:auto}.now-playing-compact .now-playing-sticker-note{right:20px;bottom:180px}}
